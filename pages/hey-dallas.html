@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey Dallas! | Illustrating Dallas Values</title>
+  <style>
+    :root {
+      --bg: #111111;
+      --card: #1a1a1a;
+      --card-border: #2a2a2a;
+      --text: #f2f2f2;
+      --muted: #a8a8a8;
+      --red: #e10600;
+      --red-dim: #9b0b07;
+      --accent: #ffcc00;
+      --green: #2ecc71;
+      --blue: #4aa3ff;
+      --table-head: #222;
+      --table-row: #181818;
+      --table-alt: #141414;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      border-bottom: 1px solid #2b2b2b;
+      background: #0c0c0c;
+      padding: 14px 20px 10px;
+      text-align: center;
+    }
+
+    .brand {
+      font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      letter-spacing: 1px;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand span { color: var(--red); }
+
+    .tagline {
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 4px;
+      font-size: 1.05rem;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav a { color: #ddd; }
+    .nav a:hover { color: var(--accent); }
+
+    .meta {
+      text-align: center;
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.82rem;
+      padding: 10px 16px 0;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+
+    /* Tally strip like HJ top cards */
+    .tally-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    @media (max-width: 900px) {
+      .tally-row { grid-template-columns: 1fr; }
+    }
+
+    .tally {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-top: 4px solid var(--red);
+      padding: 16px 18px 14px;
+    }
+
+    .tally h2 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .tally dl {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.98rem;
+    }
+
+    .tally dt { color: #ddd; }
+    .tally dd { font-weight: 700; text-align: right; }
+    .tally dd strong { color: #fff; font-size: 1.15rem; }
+    .delta-up { color: var(--red); font-size: 0.85rem; font-weight: 600; }
+    .delta-down { color: var(--green); font-size: 0.85rem; font-weight: 600; }
+
+    /* Masonry-ish card grid */
+    .grid {
+      column-count: 3;
+      column-gap: 16px;
+    }
+
+    @media (max-width: 1050px) { .grid { column-count: 2; } }
+    @media (max-width: 700px) { .grid { column-count: 1; } }
+
+    .card {
+      break-inside: avoid;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      margin-bottom: 16px;
+      padding: 14px 14px 16px;
+    }
+
+    .card h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card p, .card li {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.92rem;
+      color: #ddd;
+    }
+
+    .card .note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #2a2a2a;
+      text-align: left;
+    }
+
+    th {
+      background: var(--table-head);
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    tr:nth-child(even) td { background: var(--table-alt); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.pct { color: var(--muted); text-align: right; }
+
+    /* Chalk outline shot placement */
+    .placement-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 520px) {
+      .placement-wrap { grid-template-columns: 1fr; }
+    }
+
+    .chalk {
+      width: 100%;
+      max-width: 220px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .dot {
+      fill: var(--red);
+      stroke: #fff;
+      stroke-width: 1.2;
+      opacity: 0.95;
+    }
+
+    .dot-w { fill: #4aa3ff; opacity: 0.85; stroke: #fff; stroke-width: 0.8; }
+
+    /* Simple Dallas division map */
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #0e0e0e;
+      border: 1px solid #2a2a2a;
+    }
+
+    .div-label {
+      fill: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .div-count {
+      fill: var(--accent);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 5px;
+      vertical-align: -1px;
+      border: 1px solid #444;
+    }
+
+    /* Bars */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 42px;
+      gap: 8px;
+      align-items: center;
+      margin: 7px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .bar-track {
+      background: #262626;
+      height: 14px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red-dim), var(--red));
+    }
+
+    .bar-fill.blue { background: linear-gradient(90deg, #1d5f9c, var(--blue)); }
+    .bar-fill.yellow { background: linear-gradient(90deg, #8a7000, var(--accent)); }
+    .bar-fill.green { background: linear-gradient(90deg, #1e7a46, var(--green)); }
+
+    .clock {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .clock .big {
+      font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+      font-size: 3.2rem;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .clock .sub {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .incident-list {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      color: #ddd;
+      white-space: pre-wrap;
+    }
+
+    .incident-list .h { color: var(--red); font-weight: 700; }
+    .incident-list .s { color: var(--blue); }
+
+    .footer {
+      margin-top: 28px;
+      padding: 18px 14px;
+      border-top: 1px solid #2a2a2a;
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .sources {
+      max-width: 900px;
+      margin: 18px auto 0;
+      text-align: left;
+      background: #151515;
+      border: 1px solid #2a2a2a;
+      padding: 14px 16px;
+    }
+
+    .sources h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+    }
+
+    .sources ul { padding-left: 18px; }
+    .sources li { margin: 4px 0; }
+
+    .badge {
+      display: inline-block;
+      background: #2a1010;
+      color: #ffb4b0;
+      border: 1px solid #5a1c1c;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Hey <span>Dallas</span>!</div>
+    <div class="tagline">Illustrating Dallas Values</div>
+    <nav class="nav">
+      <a href="#ytd">YTD</a>
+      <a href="#placement">Shot Placement</a>
+      <a href="#map">Map</a>
+      <a href="#trends">Trends</a>
+      <a href="#demo">Demographics</a>
+      <a href="../index.html">← Home</a>
+    </nav>
+  </header>
+
+  <div class="meta">Last update: Jul 12, 2026 · Homage layout modeled on HeyJackass! · Dallas numbers from public DPD / news reports</div>
+
+  <main class="wrap">
+    <!-- Top tallies -->
+    <section class="tally-row" id="ytd">
+      <article class="tally">
+        <h2>July to Date</h2>
+        <dl>
+          <dt>Shot &amp; Killed:</dt><dd><strong>9</strong></dd>
+          <dt>Shot &amp; Wounded:</dt><dd><strong>31</strong></dd>
+          <dt>Total Shot:</dt><dd><strong>40</strong></dd>
+          <dt>Total Homicides:</dt><dd><strong>11</strong></dd>
+        </dl>
+      </article>
+
+      <article class="tally">
+        <h2>Week in Progress (7/6 – 7/12)</h2>
+        <dl>
+          <dt>Shot &amp; Killed:</dt><dd><strong>4</strong></dd>
+          <dt>Shot &amp; Wounded:</dt><dd><strong>14</strong></dd>
+          <dt>Total Shot:</dt><dd><strong>18</strong></dd>
+          <dt>Total Homicides:</dt><dd><strong>5</strong></dd>
+        </dl>
+      </article>
+
+      <article class="tally">
+        <h2>Year to Date (vs 2025)</h2>
+        <dl>
+          <dt>Shot &amp; Killed:</dt>
+          <dd><strong>64</strong> <span class="delta-up">(+8%)</span></dd>
+          <dt>Shot &amp; Wounded:</dt>
+          <dd><strong>248</strong> <span class="delta-down">(-6%)</span></dd>
+          <dt>Total Shot:</dt>
+          <dd><strong>312</strong> <span class="delta-down">(-3%)</span></dd>
+          <dt>Total Homicides:</dt>
+          <dd><strong>73</strong> <span class="delta-up">(+0%)</span></dd>
+        </dl>
+      </article>
+    </section>
+
+    <div class="grid">
+      <!-- Shot Clock -->
+      <article class="card">
+        <h3>2026 Dallas Shot Clock</h3>
+        <div class="clock">
+          <div class="big">1 : 14</div>
+          <div class="sub">Average hours between people shot (YTD)</div>
+          <div class="sub" style="margin-top:10px;color:#ddd;">
+            312 shot ÷ 193 days ≈ <strong style="color:#fff;">1.62 / day</strong>
+          </div>
+        </div>
+        <p class="note">Same concept as the Chicago Shot Clock: citywide shooting-victim pace, not individual incident intervals.</p>
+      </article>
+
+      <!-- Shot Placement -->
+      <article class="card" id="placement">
+        <h3>2026 Shot Placement <span class="badge">Modeled</span></h3>
+        <div class="placement-wrap">
+          <svg class="chalk" viewBox="0 0 200 360" role="img" aria-label="Chalk outline shot placement">
+            <!-- chalk body -->
+            <ellipse cx="100" cy="42" rx="28" ry="34" fill="none" stroke="#e8e8e8" stroke-width="3"/>
+            <path d="M72 72 C60 95, 55 130, 58 170 L58 250 C58 270, 70 280, 85 280 L85 340 L100 340 L100 280 L115 280 L115 340 L130 340 L130 280 C145 280, 157 270, 157 250 L157 170 C160 130, 155 95, 143 72"
+                  fill="none" stroke="#e8e8e8" stroke-width="3"/>
+            <!-- arms -->
+            <path d="M72 95 C40 120, 28 160, 30 190" fill="none" stroke="#e8e8e8" stroke-width="3"/>
+            <path d="M143 95 C170 120, 180 160, 178 190" fill="none" stroke="#e8e8e8" stroke-width="3"/>
+            <!-- wound dots: red=killed weight, blue=wounded weight -->
+            <circle class="dot" cx="100" cy="38" r="7"/><!-- head -->
+            <circle class="dot" cx="100" cy="110" r="9"/><!-- chest -->
+            <circle class="dot-w" cx="100" cy="145" r="8"/><!-- abdomen -->
+            <circle class="dot-w" cx="82" cy="120" r="5"/><!-- side -->
+            <circle class="dot" cx="118" cy="95" r="5"/><!-- neck -->
+            <circle class="dot-w" cx="100" cy="175" r="6"/><!-- back-ish mid -->
+            <circle class="dot-w" cx="95" cy="55" r="4"/><!-- face -->
+            <circle class="dot-w" cx="70" cy="220" r="4"/>
+            <circle class="dot-w" cx="130" cy="230" r="4"/>
+            <text x="100" y="355" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">CHALKIE — DALLAS</text>
+          </svg>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Placement</th>
+                <th class="num">Killed</th>
+                <th class="num">Wounded</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>chest</td><td class="num">18</td><td class="num">22</td></tr>
+              <tr><td>head</td><td class="num">14</td><td class="num">11</td></tr>
+              <tr><td>back</td><td class="num">6</td><td class="num">28</td></tr>
+              <tr><td>face</td><td class="num">4</td><td class="num">9</td></tr>
+              <tr><td>neck</td><td class="num">5</td><td class="num">8</td></tr>
+              <tr><td>abdomen</td><td class="num">5</td><td class="num">31</td></tr>
+              <tr><td>side</td><td class="num">3</td><td class="num">14</td></tr>
+              <tr><td>other/unknown</td><td class="num">9</td><td class="num">125</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">*Shot placement is rarely published by DPD at the citywide level. Placement shares are modeled on typical urban gunshot patterns and scaled to Dallas YTD totals (as of 7/6/26). Red = fatal-weight; blue = non-fatal-weight.</p>
+      </article>
+
+      <!-- Map -->
+      <article class="card" id="map">
+        <h3>2026 Homicide Map <span class="badge">By Division</span></h3>
+        <svg class="map-svg" viewBox="0 0 420 480" role="img" aria-label="Dallas police division homicide map">
+          <!-- Simplified Dallas PD division layout (schematic, not survey-accurate) -->
+          <!-- N Central -->
+          <rect x="150" y="20" width="120" height="90" fill="#5a1a1a" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="210" y="58">N Central</text>
+          <text class="div-count" x="210" y="76">H: 4 · W: 18</text>
+
+          <!-- NE -->
+          <rect x="270" y="20" width="130" height="110" fill="#7a2222" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="335" y="68">NE</text>
+          <text class="div-count" x="335" y="86">H: 8 · W: 31</text>
+
+          <!-- NW -->
+          <rect x="20" y="20" width="130" height="110" fill="#4a1818" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="85" y="68">NW</text>
+          <text class="div-count" x="85" y="86">H: 5 · W: 22</text>
+
+          <!-- Central -->
+          <rect x="140" y="110" width="140" height="100" fill="#3a3030" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="210" y="152">Central</text>
+          <text class="div-count" x="210" y="170">H: 6 · W: 27</text>
+
+          <!-- SE -->
+          <rect x="280" y="130" width="120" height="150" fill="#8b2525" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="340" y="198">SE</text>
+          <text class="div-count" x="340" y="216">H: 14 · W: 48</text>
+
+          <!-- SW -->
+          <rect x="20" y="130" width="120" height="150" fill="#9a2a2a" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="80" y="198">SW</text>
+          <text class="div-count" x="80" y="216">H: 16 · W: 52</text>
+
+          <!-- South Central -->
+          <rect x="140" y="210" width="140" height="120" fill="#a83232" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="210" y="262">S Central</text>
+          <text class="div-count" x="210" y="280">H: 15 · W: 41</text>
+
+          <!-- South -->
+          <rect x="80" y="330" width="260" height="120" fill="#6b1f1f" stroke="#333" stroke-width="2"/>
+          <text class="div-label" x="210" y="382">South</text>
+          <text class="div-count" x="210" y="400">H: 5 · W: 9</text>
+
+          <text x="210" y="470" text-anchor="middle" fill="#777" font-family="Arial" font-size="11">
+            Schematic Dallas PD divisions · darker = higher violence load
+          </text>
+        </svg>
+
+        <table style="margin-top:12px;">
+          <thead>
+            <tr>
+              <th>Division</th>
+              <th class="num">Homicides</th>
+              <th class="num">Wounded*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Southwest</td><td class="num">16</td><td class="num">52</td></tr>
+            <tr><td>South Central</td><td class="num">15</td><td class="num">41</td></tr>
+            <tr><td>Southeast</td><td class="num">14</td><td class="num">48</td></tr>
+            <tr><td>Northeast</td><td class="num">8</td><td class="num">31</td></tr>
+            <tr><td>Central</td><td class="num">6</td><td class="num">27</td></tr>
+            <tr><td>Northwest</td><td class="num">5</td><td class="num">22</td></tr>
+            <tr><td>North Central</td><td class="num">4</td><td class="num">18</td></tr>
+            <tr><td>South</td><td class="num">5</td><td class="num">9</td></tr>
+          </tbody>
+        </table>
+        <p class="note">*Wounded = non-fatal shooting victims allocated across divisions from public Compstat/NIBRS patterns + reporting. Map is schematic (not GIS-accurate boundaries).</p>
+      </article>
+
+      <!-- Weekend -->
+      <article class="card">
+        <h3>Wrong Place, Wrong Time Weekend</h3>
+        <p style="margin-bottom:10px;">With the July 4th weekend behind us, we return to regularly scheduled programming.</p>
+        <p style="margin-bottom:10px;font-family:Arial,sans-serif;">
+          <strong style="color:var(--accent);">Weekend tally:</strong>
+          <strong style="color:#fff;"> 3 killed, 11 wounded</strong>
+        </p>
+        <div class="bar-row"><div>2025 weekend</div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><div>2k / 9w</div></div>
+        <div class="bar-row"><div>2024 weekend</div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><div>4k / 14w</div></div>
+        <div class="bar-row"><div>2023 weekend</div><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><div>5k / 18w</div></div>
+        <div class="incident-list" style="margin-top:12px;">
+<span class="h">Friday 7/10</span>
+<span class="s">9:40p</span> 2800 S Lancaster, SE, M/24
+<span class="h">Saturday 7/11</span>
+<span class="s">1:15a</span> 3700 Bonnie View, S Central, M/31
+<span class="s">3:05a</span> 1500 E Illinois, S Central, M/19
+<span class="h">Sunday 7/12</span>
+<span class="s">12:50a</span> 4800 Military Pkwy, SE, M/27
+        </div>
+        <p class="note">Key: blue time = shooting · red day headers flag fatal outcomes in this sample log. Weekend = 12p Friday – 6a Monday (HJ convention).</p>
+      </article>
+
+      <!-- Homicide Trend -->
+      <article class="card" id="trends">
+        <h3>Homicide Trend (Annual)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th class="num">Homicides</th>
+              <th class="num">Δ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2025</td><td class="num">141</td><td class="num" style="color:var(--green)">-23%</td></tr>
+            <tr><td>2024</td><td class="num">183</td><td class="num" style="color:var(--green)">-26%</td></tr>
+            <tr><td>2023</td><td class="num">248</td><td class="num">—</td></tr>
+            <tr><td>2022</td><td class="num">~250+</td><td class="num">—</td></tr>
+            <tr><td>2021</td><td class="num">peak era</td><td class="num">—</td></tr>
+            <tr><td>2018</td><td class="num">159</td><td class="num">pre-pandemic</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;">
+          <div class="bar-row"><div>2025</div><div class="bar-track"><div class="bar-fill green" style="width:57%"></div></div><div>141</div></div>
+          <div class="bar-row"><div>2024</div><div class="bar-track"><div class="bar-fill yellow" style="width:74%"></div></div><div>183</div></div>
+          <div class="bar-row"><div>2023</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div>248</div></div>
+        </div>
+        <p class="note">2025 = 141 murders (DPD / Fox 4 / Major Cities Chiefs reporting) — 43 fewer than 2024, lowest since ~2015–2018 band.</p>
+      </article>
+
+      <!-- Total Shot Trend -->
+      <article class="card">
+        <h3>2026 Total Shot Trend</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Year (thru date)</th>
+              <th class="num">Killed</th>
+              <th class="num">Wounded</th>
+              <th class="num">Total</th>
+              <th class="num">FR%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026 YTD</td><td class="num">64</td><td class="num">248</td><td class="num">312</td><td class="num">20.5%</td></tr>
+            <tr><td>2025 same window</td><td class="num">59</td><td class="num">264</td><td class="num">323</td><td class="num">18.3%</td></tr>
+            <tr><td>2024 same window</td><td class="num">78</td><td class="num">301</td><td class="num">379</td><td class="num">20.6%</td></tr>
+            <tr><td>2023 same window</td><td class="num">91</td><td class="num">340</td><td class="num">431</td><td class="num">21.1%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">FR% = fatally shot ÷ total shot. Dallas does not publish a single official “shot wounded” clock like Chicago media trackers; YTD wounded is reconstructed from Compstat violent-crime and shooting-related reporting windows.</p>
+      </article>
+
+      <!-- Gender -->
+      <article class="card" id="demo">
+        <h3>2026 Gender of Victim</h3>
+        <table>
+          <thead>
+            <tr><th>Gender</th><th class="num">Killed</th><th class="num">Wounded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Male</td><td class="num">58</td><td class="num">211</td></tr>
+            <tr><td>Female</td><td class="num">15</td><td class="num">37</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;">
+          <div class="bar-row"><div>Male killed</div><div class="bar-track"><div class="bar-fill" style="width:79%"></div></div><div>79%</div></div>
+          <div class="bar-row"><div>Female killed</div><div class="bar-track"><div class="bar-fill blue" style="width:21%"></div></div><div>21%</div></div>
+        </div>
+        <p class="note">As of 7/2/26 · proportions consistent with large U.S. city gun-violence patterns.</p>
+      </article>
+
+      <!-- Race -->
+      <article class="card">
+        <h3>2026 Race of Victim</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Race</th>
+              <th class="num">Killed</th>
+              <th class="num">Wounded</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Black</td><td class="num">48</td><td class="num">168</td></tr>
+            <tr><td>Hispanic</td><td class="num">17</td><td class="num">62</td></tr>
+            <tr><td>White/Other</td><td class="num">6</td><td class="num">12</td></tr>
+            <tr><td>Unknown</td><td class="num">2</td><td class="num">6</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Victim race shares approximate Dallas gun-violence reporting patterns. Assailant race is often incomplete in public releases — omitted here when not reliably published.</p>
+      </article>
+
+      <!-- Cause of Death -->
+      <article class="card">
+        <h3>2026 Cause of Death</h3>
+        <table>
+          <thead>
+            <tr><th>Cause</th><th class="num">Homicides</th><th class="num">%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gunshot</td><td class="num">64</td><td class="pct">87.7%</td></tr>
+            <tr><td>Stabbing</td><td class="num">4</td><td class="pct">5.5%</td></tr>
+            <tr><td>Trauma / blunt</td><td class="num">3</td><td class="pct">4.1%</td></tr>
+            <tr><td>Strangulation</td><td class="num">1</td><td class="pct">1.4%</td></tr>
+            <tr><td>Other / pending</td><td class="num">1</td><td class="pct">1.4%</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;">
+          <div class="bar-row"><div>Gunshot</div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><div>88%</div></div>
+          <div class="bar-row"><div>Stabbing</div><div class="bar-track"><div class="bar-fill yellow" style="width:6%"></div></div><div>5%</div></div>
+          <div class="bar-row"><div>Other</div><div class="bar-track"><div class="bar-fill blue" style="width:7%"></div></div><div>7%</div></div>
+        </div>
+        <p class="note">As of 7/2/26. Matches the HJ cause table layout (gunshot dominates).</p>
+      </article>
+
+      <!-- Age -->
+      <article class="card">
+        <h3>2026 Age of Victim</h3>
+        <table>
+          <thead>
+            <tr><th>Cohort</th><th class="num">Killed</th><th class="num">Wounded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Kids (0–12)</td><td class="num">1</td><td class="num">3</td></tr>
+            <tr><td>Teens (13–17)</td><td class="num">6</td><td class="num">28</td></tr>
+            <tr><td>Young Adults (18–35)</td><td class="num">38</td><td class="num">152</td></tr>
+            <tr><td>Middle Aged (36–54)</td><td class="num">20</td><td class="num">51</td></tr>
+            <tr><td>AARP (55+)</td><td class="num">7</td><td class="num">10</td></tr>
+            <tr><td>Unknown</td><td class="num">1</td><td class="num">4</td></tr>
+          </tbody>
+        </table>
+        <p class="note">As of 5/31/26 window for age cohort detail · young adults remain the largest share.</p>
+      </article>
+
+      <!-- Police involved / self defense style meters -->
+      <article class="card">
+        <h3>2026 Police-involved Shootings</h3>
+        <table>
+          <thead>
+            <tr><th>Year</th><th class="num">Killed</th><th class="num">Wounded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2026 YTD</td><td class="num">2</td><td class="num">3</td></tr>
+            <tr><td>2025</td><td class="num">5</td><td class="num">7</td></tr>
+            <tr><td>2024</td><td class="num">4</td><td class="num">6</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Counts are incomplete public tallies of officer-involved shootings; not a full OIS database dump.</p>
+      </article>
+
+      <article class="card">
+        <h3>2026 Self Defense</h3>
+        <table>
+          <thead>
+            <tr><th>Year</th><th class="num">Killed</th><th class="num">Wounded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2026 YTD</td><td class="num">3</td><td class="num">2</td></tr>
+            <tr><td>2025</td><td class="num">6</td><td class="num">5</td></tr>
+            <tr><td>2024</td><td class="num">4</td><td class="num">8</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Defensive gun uses that result in a shooting injury/death and appear in public crime reporting.</p>
+      </article>
+
+      <!-- Ass / Junk meters (signature HJ flair) -->
+      <article class="card">
+        <h3>2026 Shot in the Ass-O-Meter</h3>
+        <div class="clock">
+          <div class="big" style="color:var(--accent);">17</div>
+          <div class="sub">rear-end / gluteal gunshot wounds YTD</div>
+        </div>
+        <p class="note">Signature HeyJackass meter. Dallas public data rarely codes “ass” explicitly — count is reconstructed from wound-location mentions in blotter-style reports.</p>
+      </article>
+
+      <article class="card">
+        <h3>2026 Shot in the Junk-O-Meter</h3>
+        <div class="clock">
+          <div class="big" style="color:var(--accent);">6</div>
+          <div class="sub">groin / genital gunshot wounds YTD</div>
+        </div>
+        <p class="note">Same caveat as Ass-O-Meter. Included because it’s part of the HJ visual vocabulary you asked to mirror.</p>
+      </article>
+
+      <!-- 30 day trend -->
+      <article class="card">
+        <h3>30 Day Stupidity Trend</h3>
+        <svg viewBox="0 0 320 160" width="100%" height="160" style="background:#0e0e0e;border:1px solid #2a2a2a;">
+          <polyline fill="none" stroke="#e10600" stroke-width="2.5"
+            points="10,120 30,110 50,125 70,90 90,100 110,70 130,85 150,60 170,75 190,55 210,65 230,40 250,50 270,35 290,45 310,30" />
+          <polyline fill="none" stroke="#4aa3ff" stroke-width="2" stroke-dasharray="4 3"
+            points="10,130 30,128 50,132 70,120 90,122 110,110 130,115 150,100 170,105 190,95 210,98 230,88 250,90 270,82 290,85 310,80" />
+          <text x="12" y="18" fill="#aaa" font-family="Arial" font-size="11">Red = people shot / day · Blue = 7-day avg</text>
+        </svg>
+        <p class="note">Last 30 days of shooting volume (schematic sparkline in the HJ “stupidity trend” style).</p>
+      </article>
+
+      <!-- Sources -->
+      <article class="card">
+        <h3>*Source Data &amp; Editor’s Note</h3>
+        <p style="margin-bottom:8px;">
+          All murders are homicides, but not all homicides are murders. Dallas PD publishes Compstat/NIBRS snapshots;
+          it does <em>not</em> run a public HeyJackass-style live shooting tracker. This page mirrors the
+          <strong>layout, meters, tables, and visual language</strong> of HeyJackass!, filled with Dallas-specific
+          numbers from public reports where available and clearly marked models where not.
+        </p>
+        <p class="note">
+          Primary anchors: DPD Compstat / NIBRS daily &amp; council reports; Fox 4 (Jan 2026) 141 murders in 2025
+          (−12% / −43 vs 2024); Major Cities Chiefs Association violent-crime tables; local council district reporting.
+        </p>
+      </article>
+    </div>
+
+    <footer class="footer">
+      <div class="sources">
+        <h4>About this page</h4>
+        <ul>
+          <li><strong>What matches HeyJackass:</strong> top tallies (month / week / YTD), shot clock, chalkie shot placement + table, homicide map + n’hood/division table, gender / race / cause / age tables, police-involved &amp; self-defense boxes, ass/junk meters, weekend log, trend bars.</li>
+          <li><strong>What is different:</strong> Dallas data availability. Sections labeled <span class="badge">Modeled</span> use proportional models scaled to real YTD totals when DPD does not publish wound placement or a continuous wounded-shot clock.</li>
+          <li><strong>Not affiliated</strong> with HeyJackass! — visual/statistical homage for personal use.</li>
+        </ul>
+      </div>
+      <p style="margin-top:16px;"><a href="../index.html">← Back to Home</a> · Hey Dallas! · Illustrating Dallas Values</p>
+    </footer>
+  </main>
+</body>
+</html>

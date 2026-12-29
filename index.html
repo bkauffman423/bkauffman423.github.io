@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Nexus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* hub v=20261229a */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .page-card { text-align: left; }
+        .page-card .tag {
+            display: block;
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--accent-neon);
+            margin-bottom: 10px;
+        }
+        .page-card.soon {
+            opacity: .5;
+            border-style: dashed;
+            box-shadow: none;
+        }
+        .page-card.soon a { pointer-events: none; }
+        .page-card.soon a::after {
+            content: " · soon";
+            font-size: .8rem;
+            color: var(--text-secondary);
+        }
+        h2.section {
+            max-width: 1200px;
+            margin: 48px auto 20px;
+            font-size: .95rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        h2.section:first-child { margin-top: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Neon Nexus</h1>
+        <p>Apps, tools &amp; pages by Bob. Loosely related, all in one place.</p>
+    </header>
+
+    <main>
+        <h2 class="section">Apps</h2>
+        <div class="card-grid">
+            <div class="page-card">
+                <span class="tag">Language trainer</span>
+                <a href="https://bkauffman423.github.io/langflash/">LangFlash</a>
+                <p>Self-contained flashcard trainer — Farsi &amp; Brazilian Portuguese decks, classes and lessons, audio and voice quiz. Works on phones and desktops, no install.</p>
+            </div>
+            <div class="page-card">
+                <span class="tag">Interactive history</span>
+                <a href="https://bkauffman423.github.io/iran-timeline/">Iran — A Nation in Motion</a>
+                <p>A scrolling timeline of Iran from 1953 to today — events, context, and connections.</p>
+            </div>
+            <div class="page-card soon">
+                <span class="tag">Money</span>
+                <a href="#">Retirement Wealth Projection</a>
+                <p>Interactive retirement &amp; wealth-transfer projections.</p>
+            </div>
+            <div class="page-card soon">
+                <span class="tag">Sandbox</span>
+                <a href="#">Digital World</a>
+                <p>Voxel sandbox toy.</p>
+            </div>
+            <div class="page-card soon">
+                <span class="tag">Utility</span>
+                <a href="#">Local AI Manager</a>
+                <p>Desktop app for managing local model servers. Desktop-only for now.</p>
+            </div>
+        </div>
+
+        <h2 class="section">Pages</h2>
+        <div class="card-grid">
+            <div class="page-card featured">
+                <span class="tag">Data</span>
+                <a href="pages/hey-dallas.html">Hey Dallas!</a>
+                <p>Crime, murder &amp; mayhem stats for Dallas, TX — HeyJackass!-style tallies, shot placement, map &amp; breakdowns.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Drop more .html files under <code>/pages/</code>. New apps get a card here when published.</p>
+    </footer>
+</body>
+</html>
