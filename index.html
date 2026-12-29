@@ -4,96 +4,418 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neon Nexus</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Apps, tools & pages by Bob. Loosely related, all in one place.">
     <style>
-        /* hub v=20261229a */
+        /* hub v=20270101a — self-contained (css/style.css no longer linked) */
+        :root {
+            --bg: #05060f;
+            --bg-card: rgba(17, 23, 46, 0.55);
+            --text: #f8fafc;
+            --muted: #8b96b3;
+            --cyan: #22d3ee;
+            --magenta: #e879f9;
+            --red: #ff4d5e;
+            --border: rgba(34, 211, 238, 0.16);
+            --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ---------- background layers ---------- */
+        .aurora {
+            position: fixed; inset: 0; z-index: -3; pointer-events: none;
+            background:
+                radial-gradient(60% 45% at 18% 12%, rgba(34, 211, 238, 0.14), transparent 60%),
+                radial-gradient(55% 45% at 85% 22%, rgba(232, 121, 249, 0.12), transparent 60%),
+                radial-gradient(70% 55% at 50% 110%, rgba(99, 102, 241, 0.16), transparent 60%);
+            animation: drift 16s ease-in-out infinite alternate;
+        }
+        @keyframes drift {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to   { transform: translate3d(0, -3%, 0) scale(1.08); }
+        }
+
+        .grid-floor {
+            position: fixed; z-index: -2; pointer-events: none;
+            left: -60%; right: -60%; bottom: -22%; height: 78%;
+            background:
+                linear-gradient(transparent 0%, rgba(34, 211, 238, 0.05) 60%, transparent 100%),
+                repeating-linear-gradient(90deg, rgba(34, 211, 238, 0.10) 0 1px, transparent 1px 90px),
+                repeating-linear-gradient(0deg, rgba(232, 121, 249, 0.08) 0 1px, transparent 1px 64px);
+            transform: perspective(680px) rotateX(60deg);
+            transform-origin: 50% 100%;
+            mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 72%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 72%);
+            animation: crawl 9s linear infinite;
+        }
+        @keyframes crawl { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 0, 0 90px, 0 64px; } }
+
+        #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+        /* ---------- layout ---------- */
+        main { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; }
+
+        header { text-align: center; padding: 84px 20px 56px; position: relative; }
+
+        .hero3d { perspective: 900px; display: inline-block; }
+
+        h1 {
+            font-size: clamp(2.8rem, 8vw, 4.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            transform-style: preserve-3d;
+            background: linear-gradient(115deg, #ffffff 15%, var(--cyan) 45%, var(--magenta) 75%, var(--cyan) 100%);
+            background-size: 220% 220%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 7s ease-in-out infinite;
+            filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.35));
+        }
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 1.18rem;
+            margin-top: 14px;
+        }
+        header p b {
+            color: var(--cyan);
+            font-weight: 600;
+            text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+        }
+
+        .hero-line {
+            width: min(720px, 86vw);
+            height: 1px;
+            margin: 40px auto 0;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+        }
+
+        h2.section {
+            margin: 56px 0 22px;
+            font-size: .86rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        h2.section::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+
+        /* ---------- cards ---------- */
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 26px;
+            perspective: 1400px;
         }
-        .page-card { text-align: left; }
-        .page-card .tag {
-            display: block;
-            font-size: .72rem;
-            letter-spacing: .08em;
+
+        .page-card {
+            --gx: 50%; --gy: 0%; --rx: 0deg; --ry: 0deg;
+            position: relative;
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px 26px 22px;
+            transform: rotateX(var(--rx)) rotateY(var(--ry));
+            transform-style: preserve-3d;
+            transition: transform .18s ease-out, border-color .3s, box-shadow .3s;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+        .page-card:hover {
+            border-color: rgba(34, 211, 238, 0.55);
+            box-shadow:
+                0 22px 48px rgba(0, 0, 0, 0.55),
+                0 0 34px rgba(34, 211, 238, 0.16),
+                inset 0 0 24px rgba(34, 211, 238, 0.05);
+        }
+        .page-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(34, 211, 238, 0.16), transparent 65%);
+            opacity: 0;
+            transition: opacity .3s;
+            pointer-events: none;
+        }
+        .page-card:hover::before { opacity: 1; }
+        .page-card::after {
+            content: '';
+            position: absolute; top: 0; left: -110%;
+            width: 60%; height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+            transform: skewX(-18deg);
+            transition: left .65s ease;
+            pointer-events: none;
+        }
+        .page-card:hover::after { left: 160%; }
+
+        .tag {
+            display: inline-block;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .14em;
             text-transform: uppercase;
-            color: var(--accent-neon);
-            margin-bottom: 10px;
+            color: var(--cyan);
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            border-radius: 999px;
+            padding: 4px 12px;
+            margin-bottom: 16px;
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.12), inset 0 0 10px rgba(34, 211, 238, 0.06);
         }
+
+        .page-card a.title {
+            display: block;
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transform: translateZ(34px);
+            transition: color .2s, text-shadow .2s;
+        }
+        .page-card:hover a.title {
+            color: var(--cyan);
+            text-shadow: 0 0 18px rgba(34, 211, 238, 0.65);
+        }
+        .page-card p {
+            color: var(--muted);
+            font-size: .95rem;
+            line-height: 1.55;
+            transform: translateZ(18px);
+        }
+        .page-card .go {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--cyan);
+            transform: translateZ(28px);
+            opacity: 0;
+            transition: opacity .25s;
+        }
+        .page-card:hover .go { opacity: 1; }
+
+        .page-card.featured { border-color: rgba(255, 77, 94, 0.45); }
+        .page-card.featured .tag {
+            color: var(--red);
+            border-color: rgba(255, 77, 94, 0.45);
+            text-shadow: 0 0 10px rgba(255, 77, 94, 0.6);
+            box-shadow: 0 0 14px rgba(255, 77, 94, 0.15), inset 0 0 10px rgba(255, 77, 94, 0.06);
+        }
+        .page-card.featured:hover {
+            border-color: rgba(255, 77, 94, 0.75);
+            box-shadow: 0 22px 48px rgba(0,0,0,.55), 0 0 34px rgba(255, 77, 94, 0.18), inset 0 0 24px rgba(255, 77, 94, 0.05);
+        }
+        .page-card.featured:hover a.title { color: var(--red); text-shadow: 0 0 18px rgba(255, 77, 94, 0.65); }
+        .page-card.featured .go { color: var(--red); }
+        .page-card.featured::before { background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(255, 77, 94, 0.14), transparent 65%); }
+
         .page-card.soon {
-            opacity: .5;
+            opacity: .45;
             border-style: dashed;
             box-shadow: none;
+            backdrop-filter: none;
         }
-        .page-card.soon a { pointer-events: none; }
-        .page-card.soon a::after {
+        .page-card.soon * { transform: none !important; }
+        .page-card.soon a.title { pointer-events: none; }
+        .page-card.soon a.title::after {
             content: " · soon";
-            font-size: .8rem;
-            color: var(--text-secondary);
+            font-size: .78rem;
+            color: var(--muted);
+            font-weight: 500;
         }
-        h2.section {
-            max-width: 1200px;
-            margin: 48px auto 20px;
-            font-size: .95rem;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            font-weight: 600;
+
+        /* ---------- entrance reveals ---------- */
+        .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+
+        footer {
+            text-align: center;
+            margin-top: 88px;
+            color: var(--muted);
+            font-size: .9rem;
         }
-        h2.section:first-child { margin-top: 0; }
+        footer code {
+            background: rgba(34, 211, 238, 0.08);
+            border: 1px solid var(--border);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-family: 'Cascadia Code', 'Courier New', monospace;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aurora, .grid-floor, #stars { animation: none; }
+            h1 { animation: none; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .page-card { transform: none !important; }
+        }
     </style>
 </head>
 <body>
+    <div class="aurora"></div>
+    <div class="grid-floor"></div>
+    <canvas id="stars"></canvas>
+
     <header>
-        <h1>Neon Nexus</h1>
-        <p>Apps, tools &amp; pages by Bob. Loosely related, all in one place.</p>
+        <div class="hero3d" id="hero3d">
+            <h1>NEON NEXUS</h1>
+        </div>
+        <p>Apps, tools &amp; pages by Bob. <b>Loosely related, all in one place.</b></p>
+        <div class="hero-line"></div>
     </header>
 
     <main>
-        <h2 class="section">Apps</h2>
+        <h2 class="section reveal">Apps</h2>
         <div class="card-grid">
-            <div class="page-card">
+            <div class="page-card tilt reveal">
                 <span class="tag">Language trainer</span>
-                <a href="https://bkauffman423.github.io/langflash/">LangFlash</a>
+                <a class="title" href="https://bkauffman423.github.io/langflash/">LangFlash</a>
                 <p>Self-contained flashcard trainer — Farsi &amp; Brazilian Portuguese decks, classes and lessons, audio and voice quiz. Works on phones and desktops, no install.</p>
+                <span class="go">Open →</span>
             </div>
-            <div class="page-card">
+            <div class="page-card tilt reveal">
                 <span class="tag">Interactive history</span>
-                <a href="https://bkauffman423.github.io/iran-timeline/">Iran — A Nation in Motion</a>
+                <a class="title" href="https://bkauffman423.github.io/iran-timeline/">Iran — A Nation in Motion</a>
                 <p>A scrolling timeline of Iran from 1953 to today — events, context, and connections.</p>
+                <span class="go">Open →</span>
             </div>
-            <div class="page-card soon">
+            <div class="page-card tilt reveal">
                 <span class="tag">Money</span>
-                <a href="#">Retirement Wealth Projection</a>
+                <a class="title" href="#">Retirement Wealth Projection</a>
                 <p>Interactive retirement &amp; wealth-transfer projections.</p>
+                <span class="go">Open →</span>
             </div>
-            <div class="page-card soon">
+            <div class="page-card soon tilt reveal">
                 <span class="tag">Sandbox</span>
-                <a href="#">Digital World</a>
+                <a class="title" href="#">Digital World</a>
                 <p>Voxel sandbox toy.</p>
             </div>
-            <div class="page-card soon">
+            <div class="page-card soon tilt reveal">
                 <span class="tag">Utility</span>
-                <a href="#">Local AI Manager</a>
+                <a class="title" href="#">Local AI Manager</a>
                 <p>Desktop app for managing local model servers. Desktop-only for now.</p>
             </div>
         </div>
 
-        <h2 class="section">Pages</h2>
+        <h2 class="section reveal">Pages</h2>
         <div class="card-grid">
-            <div class="page-card featured">
+            <div class="page-card featured tilt reveal">
                 <span class="tag">Data</span>
-                <a href="pages/hey-dallas.html">Hey Dallas!</a>
+                <a class="title" href="pages/hey-dallas.html">Hey Dallas!</a>
                 <p>Crime, murder &amp; mayhem stats for Dallas, TX — HeyJackass!-style tallies, shot placement, map &amp; breakdowns.</p>
+                <span class="go">Open →</span>
             </div>
         </div>
+
+        <footer>
+            <p>Drop more .html files under <code>/pages/</code>. New apps get a card here when published.</p>
+        </footer>
     </main>
 
-    <footer>
-        <p>Drop more .html files under <code>/pages/</code>. New apps get a card here when published.</p>
-    </footer>
+    <script>
+    (() => {
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---- starfield with slow drift + twinkle ---- */
+        const cv = document.getElementById('stars');
+        const ctx = cv.getContext('2d');
+        let stars = [], W, H;
+        function resize() {
+            W = cv.width = innerWidth * devicePixelRatio;
+            H = cv.height = innerHeight * devicePixelRatio;
+            stars = Array.from({ length: Math.min(140, (innerWidth * innerHeight) / 12000) }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                r: (Math.random() * 1.4 + 0.3) * devicePixelRatio,
+                s: Math.random() * 0.35 + 0.05,
+                p: Math.random() * Math.PI * 2,
+                c: Math.random() < 0.35 ? '232,121,249' : '34,211,238'
+            }));
+        }
+        addEventListener('resize', resize); resize();
+        let t = 0;
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            for (const st of stars) {
+                st.y += st.s * devicePixelRatio;
+                if (st.y > H) { st.y = -2; st.x = Math.random() * W; }
+                const a = 0.25 + 0.55 * Math.abs(Math.sin(st.p + t * 0.02));
+                ctx.beginPath();
+                ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${st.c},${a.toFixed(3)})`;
+                ctx.fill();
+            }
+            t++;
+            if (!reduced) requestAnimationFrame(draw);
+        }
+        draw();
+
+        /* ---- 3D tilt cards w/ pointer glow ---- */
+        if (!reduced && matchMedia('(pointer:fine)').matches) {
+            const MAX = 9;
+            document.querySelectorAll('.tilt').forEach(card => {
+                card.addEventListener('pointermove', e => {
+                    const r = card.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+                    card.style.setProperty('--ry', ((px - 0.5) * 2 * MAX).toFixed(2) + 'deg');
+                    card.style.setProperty('--rx', ((0.5 - py) * 2 * MAX).toFixed(2) + 'deg');
+                    card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+                    card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.setProperty('--rx', '0deg');
+                    card.style.setProperty('--ry', '0deg');
+                });
+            });
+
+            /* ---- hero parallax tilt ---- */
+            const hero = document.getElementById('hero3d');
+            addEventListener('pointermove', e => {
+                const x = (e.clientX / innerWidth - 0.5), y = (e.clientY / innerHeight - 0.5);
+                hero.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+            }, { passive: true });
+        }
+
+        /* ---- staggered scroll reveals ---- */
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                const el = en.target;
+                const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+                el.style.transitionDelay = (sibs.indexOf(el) * 90) + 'ms';
+                el.classList.add('in');
+                io.unobserve(el);
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    })();
+    </script>
 </body>
 </html>
