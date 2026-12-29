@@ -6,7 +6,7 @@
     <title>Neon Nexus</title>
     <meta name="description" content="Apps, tools & pages by Bob. Loosely related, all in one place.">
     <style>
-        /* hub v=20270102b — self-contained, no deps */
+        /* hub v=20270102c — self-contained, no deps */
         :root {
             --bg: #05060f;
             --bg-card: rgba(17, 23, 46, 0.55);
@@ -97,6 +97,11 @@
         header { text-align: center; padding: 92px 20px 56px; position: relative; }
 
         .hero3d { perspective: 900px; display: inline-block; position: relative; }
+        #hero-title { animation: shimmer 7s ease-in-out infinite, floaty 6s ease-in-out infinite; }
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-10px) rotateX(4deg); }
+        }
         #torus {
             position: absolute; left: 50%; top: 50%;
             transform: translate(-50%, -50%);
@@ -321,7 +326,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .grid-floor { animation: none; }
-            h1, header p b { animation: none; }
+            h1, #hero-title, header p b { animation: none; }
             .reveal { opacity: 1; transform: none; transition: none; }
             .page-card { transform: none !important; }
             body { cursor: auto; }
@@ -422,11 +427,11 @@
                 'void main(){',
                 '  vec2 p=(gl_FragCoord.xy-.5*R)/R.y;',
                 '  vec2 m=(M-.5*R)/R.y;',
-                '  float t=T*.07;',
-                '  p+=.10*vec2(fbm(p*2.+t),fbm(p*2.-t));',
+                '  float t=T*.16;',
+                '  p+=.16*vec2(fbm(p*2.+t),fbm(p*2.-t));',
                 '  float d=length(p-m);',
                 '  p+=m*(.06/(d*d+.4));',
-                '  float f=fbm(p*1.7+t*.5),g=fbm(p*2.6-t*.4+f);',
+                '  float f=fbm(p*1.7+t*.8),g=fbm(p*2.6-t*.65+f);',
                 '  vec3 c=mix(vec3(.015,.02,.06),vec3(.08,.03,.15),g);',
                 '  c+=vec3(.0,.65,.92)*pow(f,3.)*.22;',
                 '  c+=vec3(.92,.25,.86)*pow(g,3.)*.18;',
@@ -544,9 +549,9 @@
         function drawTorus(t) {
             const cw = torus.width, ch = torus.height;
             tctx.clearRect(0, 0, cw, ch);
-            const cx = cw / 2, cy = ch / 2, S = Math.min(cw, ch) * 0.36;
+            const cx = cw / 2, cy = ch / 2, S = Math.min(cw, ch) * 0.44;
             const mx = (mouse.x / innerWidth - .5) * 1.1, my = (mouse.y / innerHeight - .5) * 0.8;
-            const ax = t * 0.34 + my * 0.7 + 0.5, ay = t * 0.52 + mx * 0.9, az = t * 0.11;
+            const ax = t * 0.55 + my * 0.7 + 0.5, ay = t * 0.85 + mx * 0.9, az = t * 0.18;
             const ca = Math.cos(ax), sa = Math.sin(ax), cb = Math.cos(ay), sb = Math.sin(ay), cc = Math.cos(az), sc = Math.sin(az);
             tctx.globalCompositeOperation = 'lighter';
             const zb = [];
@@ -561,9 +566,9 @@
             for (const [px, py, z] of zb) {
                 const depth = (z + 1.7) / 3.4;
                 const hue = 182 + (1 - depth) * 100;
-                const alpha = 0.10 + (1 - depth) * 0.5;
+                const alpha = 0.16 + (1 - depth) * 0.6;
                 tctx.beginPath();
-                tctx.arc(px, py, 0.9 + (1 - depth) * 1.8, 0, Math.PI * 2);
+                tctx.arc(px, py, 1.1 + (1 - depth) * 2.1, 0, Math.PI * 2);
                 tctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',95%,62%,' + alpha.toFixed(3) + ')';
                 tctx.fill();
             }
