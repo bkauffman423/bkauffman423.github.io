@@ -6,7 +6,7 @@
     <title>Neon Nexus</title>
     <meta name="description" content="Apps, tools & pages by Bob. Loosely related, all in one place.">
     <style>
-        /* hub v=20270101a — self-contained (css/style.css no longer linked) */
+        /* hub v=20270102a — self-contained, no deps */
         :root {
             --bg: #05060f;
             --bg-card: rgba(17, 23, 46, 0.55);
@@ -15,35 +15,39 @@
             --cyan: #22d3ee;
             --magenta: #e879f9;
             --red: #ff4d5e;
+            --violet: #818cf8;
             --border: rgba(34, 211, 238, 0.16);
             --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
-
         body {
             font-family: var(--font);
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
             overflow-x: hidden;
+            cursor: none;
         }
+        @media (pointer: coarse) { body { cursor: auto; } }
 
-        /* ---------- background layers ---------- */
-        .aurora {
-            position: fixed; inset: 0; z-index: -3; pointer-events: none;
+        /* ---------- WebGL nebula background ---------- */
+        #gl {
+            position: fixed; inset: 0; z-index: -4;
+            width: 100%; height: 100%;
+            pointer-events: none;
+        }
+        .gl-fallback {
+            position: fixed; inset: 0; z-index: -4; pointer-events: none;
             background:
                 radial-gradient(60% 45% at 18% 12%, rgba(34, 211, 238, 0.14), transparent 60%),
                 radial-gradient(55% 45% at 85% 22%, rgba(232, 121, 249, 0.12), transparent 60%),
                 radial-gradient(70% 55% at 50% 110%, rgba(99, 102, 241, 0.16), transparent 60%);
-            animation: drift 16s ease-in-out infinite alternate;
         }
-        @keyframes drift {
-            from { transform: translate3d(0, 0, 0) scale(1); }
-            to   { transform: translate3d(0, -3%, 0) scale(1.08); }
-        }
+
+        /* ---------- FX canvas (stars, trail, sparks, shockwaves) ---------- */
+        #fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
         .grid-floor {
             position: fixed; z-index: -2; pointer-events: none;
@@ -60,19 +64,50 @@
         }
         @keyframes crawl { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 0, 0 90px, 0 64px; } }
 
-        #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        /* ---------- neon scroll progress ---------- */
+        #progress {
+            position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+            transform-origin: 0 50%;
+            transform: scaleX(0);
+            background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--violet));
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.8), 0 0 30px rgba(232, 121, 249, 0.5);
+        }
+
+        /* ---------- custom cursor ---------- */
+        #cursor {
+            position: fixed; z-index: 70; pointer-events: none;
+            width: 10px; height: 10px; border-radius: 50%;
+            left: 0; top: 0;
+            background: radial-gradient(circle, #fff 0%, var(--cyan) 55%, transparent 75%);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.9), 0 0 34px rgba(34, 211, 238, 0.5);
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+        }
+        #cursor.hovering {
+            width: 26px; height: 26px;
+            background: transparent;
+            border: 1.5px solid var(--magenta);
+            box-shadow: 0 0 14px rgba(232, 121, 249, 0.8), inset 0 0 10px rgba(232, 121, 249, 0.35);
+        }
+        @media (pointer: coarse) { #cursor { display: none; } }
 
         /* ---------- layout ---------- */
-        main { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; }
+        main { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; position: relative; z-index: 1; }
 
-        header { text-align: center; padding: 84px 20px 56px; position: relative; }
+        header { text-align: center; padding: 92px 20px 56px; position: relative; }
 
-        .hero3d { perspective: 900px; display: inline-block; }
+        .hero3d { perspective: 900px; display: inline-block; position: relative; }
+        #torus {
+            position: absolute; left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            width: 640px; height: 420px; max-width: 130vw;
+            pointer-events: none; z-index: -1;
+        }
 
         h1 {
             font-size: clamp(2.8rem, 8vw, 4.6rem);
             font-weight: 800;
-            letter-spacing: -0.02em;
+            letter-spacing: 0.06em;
             transform-style: preserve-3d;
             background: linear-gradient(115deg, #ffffff 15%, var(--cyan) 45%, var(--magenta) 75%, var(--cyan) 100%);
             background-size: 220% 220%;
@@ -80,7 +115,7 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: shimmer 7s ease-in-out infinite;
-            filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.35));
+            filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.4));
         }
         @keyframes shimmer {
             0%, 100% { background-position: 0% 50%; }
@@ -96,6 +131,12 @@
             color: var(--cyan);
             font-weight: 600;
             text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+            animation: flicker 6s linear infinite;
+        }
+        @keyframes flicker {
+            0%, 91%, 93%, 100% { opacity: 1; }
+            92% { opacity: .4; }
+            92.6% { opacity: .85; }
         }
 
         .hero-line {
@@ -116,6 +157,8 @@
             display: flex;
             align-items: center;
             gap: 14px;
+            position: relative;
+            z-index: 1;
         }
         h2.section::after {
             content: '';
@@ -130,6 +173,8 @@
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
             gap: 26px;
             perspective: 1400px;
+            position: relative;
+            z-index: 1;
         }
 
         .page-card {
@@ -151,13 +196,13 @@
             border-color: rgba(34, 211, 238, 0.55);
             box-shadow:
                 0 22px 48px rgba(0, 0, 0, 0.55),
-                0 0 34px rgba(34, 211, 238, 0.16),
+                0 0 34px rgba(34, 211, 238, 0.18),
                 inset 0 0 24px rgba(34, 211, 238, 0.05);
         }
         .page-card::before {
             content: '';
             position: absolute; inset: 0;
-            background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(34, 211, 238, 0.16), transparent 65%);
+            background: radial-gradient(380px circle at var(--gx) var(--gy), rgba(34, 211, 238, 0.18), transparent 60%);
             opacity: 0;
             transition: opacity .3s;
             pointer-events: none;
@@ -167,7 +212,7 @@
             content: '';
             position: absolute; top: 0; left: -110%;
             width: 60%; height: 100%;
-            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.10), transparent);
             transform: skewX(-18deg);
             transition: left .65s ease;
             pointer-events: none;
@@ -187,21 +232,22 @@
             margin-bottom: 16px;
             text-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
             box-shadow: 0 0 14px rgba(34, 211, 238, 0.12), inset 0 0 10px rgba(34, 211, 238, 0.06);
+            transform: translateZ(46px);
         }
 
         .page-card a.title {
-            display: block;
+            display: inline-block;
             font-size: 1.32rem;
             font-weight: 700;
             color: var(--text);
             text-decoration: none;
             margin-bottom: 10px;
-            transform: translateZ(34px);
+            transform: translateZ(34px) translate(0, 0);
             transition: color .2s, text-shadow .2s;
         }
         .page-card:hover a.title {
             color: var(--cyan);
-            text-shadow: 0 0 18px rgba(34, 211, 238, 0.65);
+            text-shadow: 0 0 18px rgba(34, 211, 238, 0.7), 0 0 46px rgba(34, 211, 238, 0.35);
         }
         .page-card p {
             color: var(--muted);
@@ -217,11 +263,11 @@
             font-size: .85rem;
             font-weight: 600;
             color: var(--cyan);
-            transform: translateZ(28px);
+            transform: translateZ(28px) translateX(0);
             opacity: 0;
-            transition: opacity .25s;
+            transition: opacity .25s, transform .25s;
         }
-        .page-card:hover .go { opacity: 1; }
+        .page-card:hover .go { opacity: 1; transform: translateZ(28px) translateX(6px); }
 
         .page-card.featured { border-color: rgba(255, 77, 94, 0.45); }
         .page-card.featured .tag {
@@ -232,11 +278,11 @@
         }
         .page-card.featured:hover {
             border-color: rgba(255, 77, 94, 0.75);
-            box-shadow: 0 22px 48px rgba(0,0,0,.55), 0 0 34px rgba(255, 77, 94, 0.18), inset 0 0 24px rgba(255, 77, 94, 0.05);
+            box-shadow: 0 22px 48px rgba(0,0,0,.55), 0 0 34px rgba(255, 77, 94, 0.2), inset 0 0 24px rgba(255, 77, 94, 0.05);
         }
-        .page-card.featured:hover a.title { color: var(--red); text-shadow: 0 0 18px rgba(255, 77, 94, 0.65); }
+        .page-card.featured::before { background: radial-gradient(380px circle at var(--gx) var(--gy), rgba(255, 77, 94, 0.16), transparent 60%); }
+        .page-card.featured:hover a.title { color: var(--red); text-shadow: 0 0 18px rgba(255, 77, 94, 0.7), 0 0 46px rgba(255, 77, 94, 0.35); }
         .page-card.featured .go { color: var(--red); }
-        .page-card.featured::before { background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(255, 77, 94, 0.14), transparent 65%); }
 
         .page-card.soon {
             opacity: .45;
@@ -262,6 +308,8 @@
             margin-top: 88px;
             color: var(--muted);
             font-size: .9rem;
+            position: relative;
+            z-index: 1;
         }
         footer code {
             background: rgba(34, 211, 238, 0.08);
@@ -272,21 +320,27 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .aurora, .grid-floor, #stars { animation: none; }
-            h1 { animation: none; }
+            .grid-floor { animation: none; }
+            h1, header p b { animation: none; }
             .reveal { opacity: 1; transform: none; transition: none; }
             .page-card { transform: none !important; }
+            body { cursor: auto; }
+            #cursor { display: none; }
         }
     </style>
 </head>
 <body>
-    <div class="aurora"></div>
+    <canvas id="gl"></canvas>
+    <div class="gl-fallback" id="gl-fallback" hidden></div>
     <div class="grid-floor"></div>
-    <canvas id="stars"></canvas>
+    <canvas id="fx"></canvas>
+    <div id="progress"></div>
+    <div id="cursor"></div>
 
     <header>
         <div class="hero3d" id="hero3d">
-            <h1>NEON NEXUS</h1>
+            <canvas id="torus" width="640" height="420"></canvas>
+            <h1 id="hero-title" data-text="NEON NEXUS">NEON NEXUS</h1>
         </div>
         <p>Apps, tools &amp; pages by Bob. <b>Loosely related, all in one place.</b></p>
         <div class="hero-line"></div>
@@ -343,67 +397,269 @@
     <script>
     (() => {
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fine = matchMedia('(pointer:fine)').matches;
+        const DPR = Math.min(devicePixelRatio || 1, 1.5);
+        const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
 
-        /* ---- starfield with slow drift + twinkle ---- */
-        const cv = document.getElementById('stars');
-        const ctx = cv.getContext('2d');
-        let stars = [], W, H;
-        function resize() {
-            W = cv.width = innerWidth * devicePixelRatio;
-            H = cv.height = innerHeight * devicePixelRatio;
-            stars = Array.from({ length: Math.min(140, (innerWidth * innerHeight) / 12000) }, () => ({
+        /* ============ WebGL nebula shader background ============ */
+        let glTick = null;
+        (function nebula() {
+            const cv = document.getElementById('gl');
+            const gl = cv.getContext('webgl', { antialias: false, alpha: false });
+            if (!gl) {
+                cv.remove();
+                document.getElementById('gl-fallback').hidden = false;
+                return;
+            }
+            const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+            const fs = [
+                'precision highp float;',
+                'uniform vec2 R;uniform float T;uniform vec2 M;',
+                'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+                'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+                '  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+                'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}',
+                'void main(){',
+                '  vec2 p=(gl_FragCoord.xy-.5*R)/R.y;',
+                '  vec2 m=(M-.5*R)/R.y;',
+                '  float t=T*.07;',
+                '  p+=.10*vec2(fbm(p*2.+t),fbm(p*2.-t));',
+                '  float d=length(p-m);',
+                '  p+=m*(.06/(d*d+.4));',
+                '  float f=fbm(p*1.7+t*.5),g=fbm(p*2.6-t*.4+f);',
+                '  vec3 c=mix(vec3(.015,.02,.06),vec3(.08,.03,.15),g);',
+                '  c+=vec3(.0,.65,.92)*pow(f,3.)*.22;',
+                '  c+=vec3(.92,.25,.86)*pow(g,3.)*.18;',
+                '  c+=vec3(.35,.32,.96)*pow(f*g*1.9,3.)*.4;',
+                '  c*=1.-.35*length(p);',
+                '  gl_FragColor=vec4(c,1.);',
+                '}'
+            ].join('\n');
+            function sh(type, src) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src); gl.compileShader(s);
+                if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+                return s;
+            }
+            const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+            if (!v || !f) { cv.remove(); document.getElementById('gl-fallback').hidden = false; return; }
+            const prog = gl.createProgram();
+            gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+            gl.useProgram(prog);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            const aLoc = gl.getAttribLocation(prog, 'a');
+            gl.enableVertexAttribArray(aLoc);
+            gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+            const uR = gl.getUniformLocation(prog, 'R'), uT = gl.getUniformLocation(prog, 'T'), uM = gl.getUniformLocation(prog, 'M');
+            function size() {
+                cv.width = Math.floor(innerWidth * DPR * 0.75);   // nebula is smooth: 3/4 res
+                cv.height = Math.floor(innerHeight * DPR * 0.75);
+                gl.viewport(0, 0, cv.width, cv.height);
+            }
+            addEventListener('resize', size); size();
+            glTick = t => {
+                gl.uniform2f(uR, cv.width, cv.height);
+                gl.uniform1f(uT, t);
+                gl.uniform2f(uM, mouse.x * DPR * 0.75, (innerHeight - mouse.y) * DPR * 0.75);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+            };
+        })();
+
+        /* ============ FX canvas: stars + comet trail + sparks + shockwaves ============ */
+        const fx = document.getElementById('fx');
+        const ctx = fx.getContext('2d');
+        let W, H, stars = [];
+        const parts = [];
+        const waves = [];
+
+        function sizeFx() {
+            W = fx.width = innerWidth * DPR;
+            H = fx.height = innerHeight * DPR;
+            stars = Array.from({ length: Math.min(150, (innerWidth * innerHeight) / 11000) }, () => ({
                 x: Math.random() * W, y: Math.random() * H,
-                r: (Math.random() * 1.4 + 0.3) * devicePixelRatio,
+                r: (Math.random() * 1.4 + 0.3) * DPR,
                 s: Math.random() * 0.35 + 0.05,
                 p: Math.random() * Math.PI * 2,
                 c: Math.random() < 0.35 ? '232,121,249' : '34,211,238'
             }));
         }
-        addEventListener('resize', resize); resize();
-        let t = 0;
-        function draw() {
-            ctx.clearRect(0, 0, W, H);
-            for (const st of stars) {
-                st.y += st.s * devicePixelRatio;
-                if (st.y > H) { st.y = -2; st.x = Math.random() * W; }
-                const a = 0.25 + 0.55 * Math.abs(Math.sin(st.p + t * 0.02));
-                ctx.beginPath();
-                ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${st.c},${a.toFixed(3)})`;
-                ctx.fill();
-            }
-            t++;
-            if (!reduced) requestAnimationFrame(draw);
-        }
-        draw();
+        addEventListener('resize', sizeFx); sizeFx();
 
-        /* ---- 3D tilt cards w/ pointer glow ---- */
-        if (!reduced && matchMedia('(pointer:fine)').matches) {
-            const MAX = 9;
+        function spawnTrail(x, y, strong) {
+            if (parts.length > 420) return;
+            const n = strong ? 3 : 1;
+            for (let i = 0; i < n; i++) {
+                parts.push({
+                    x: x * DPR + (Math.random() - .5) * 6, y: y * DPR + (Math.random() - .5) * 6,
+                    vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 - .12,
+                    r: (Math.random() * 2.2 + 1) * DPR, life: 1, decay: .020 + Math.random() * .02,
+                    c: Math.random() < .3 ? '232,121,249' : '34,211,238'
+                });
+            }
+        }
+        function spawnSparks(x, y, color) {
+            if (parts.length > 460) return;
+            for (let i = 0; i < 9; i++) {
+                const a = Math.random() * Math.PI * 2, sp = Math.random() * 2.4 + .6;
+                parts.push({
+                    x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - .3,
+                    r: (Math.random() * 1.8 + .8) * DPR, life: 1, decay: .03 + Math.random() * .03,
+                    c: color
+                });
+            }
+        }
+        addEventListener('pointerdown', e => {
+            waves.push({ x: e.clientX * DPR, y: e.clientY * DPR, r: 4 * DPR, v: 7 * DPR, life: 1 });
+            spawnSparks(e.clientX * DPR, e.clientY * DPR, '232,121,249');
+        });
+        if (fine && !reduced) {
+            addEventListener('pointermove', e => {
+                mouse.x = e.clientX; mouse.y = e.clientY;
+                spawnTrail(e.clientX, e.clientY, mouse.down);
+            }, { passive: true });
+            addEventListener('pointerdown', () => { mouse.down = true; });
+            addEventListener('pointerup', () => { mouse.down = false; });
+        }
+
+        /* ============ 3D wireframe torus behind hero ============ */
+        const torus = document.getElementById('torus');
+        const tctx = torus.getContext('2d');
+        const pts = [];
+        const R = 1.15, r = 0.46;
+        for (let i = 0; i < 44; i++) {
+            const u = (i / 44) * Math.PI * 2;
+            for (let j = 0; j < 18; j++) {
+                const v = (j / 18) * Math.PI * 2;
+                pts.push([
+                    (R + r * Math.cos(v)) * Math.cos(u),
+                    (R + r * Math.cos(v)) * Math.sin(u),
+                    r * Math.sin(v)
+                ]);
+            }
+        }
+
+        function drawTorus(t) {
+            const cw = torus.width, ch = torus.height;
+            tctx.clearRect(0, 0, cw, ch);
+            const cx = cw / 2, cy = ch / 2, S = Math.min(cw, ch) * 0.36;
+            const mx = (mouse.x / innerWidth - .5) * 1.1, my = (mouse.y / innerHeight - .5) * 0.8;
+            const ax = t * 0.34 + my * 0.7 + 0.5, ay = t * 0.52 + mx * 0.9, az = t * 0.11;
+            const ca = Math.cos(ax), sa = Math.sin(ax), cb = Math.cos(ay), sb = Math.sin(ay), cc = Math.cos(az), sc = Math.sin(az);
+            tctx.globalCompositeOperation = 'lighter';
+            const zb = [];
+            for (const [x0, y0, z0] of pts) {
+                let x1 = x0 * cc - y0 * sc, y1 = x0 * sc + y0 * cc, z1 = z0;
+                let y2 = y1 * ca - z1 * sa, z2 = y1 * sa + z1 * ca, x2 = x1;
+                let x3 = x2 * cb + z2 * sb, z3 = -x2 * sb + z2 * cb, y3 = y2;
+                const persp = 2.6 / (2.6 + z3);
+                zb.push([cx + x3 * S * persp, cy + y3 * S * persp * 0.62, z3, persp]);
+            }
+            zb.sort((a, b) => b[2] - a[2]);
+            for (const [px, py, z] of zb) {
+                const depth = (z + 1.7) / 3.4;
+                const hue = 182 + (1 - depth) * 100;
+                const alpha = 0.10 + (1 - depth) * 0.5;
+                tctx.beginPath();
+                tctx.arc(px, py, 0.9 + (1 - depth) * 1.8, 0, Math.PI * 2);
+                tctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',95%,62%,' + alpha.toFixed(3) + ')';
+                tctx.fill();
+            }
+            tctx.globalCompositeOperation = 'source-over';
+        }
+
+        /* ============ scramble-decode title ============ */
+        const heroTitle = document.getElementById('hero-title');
+        const GLYPHS = '▓▒░<>/\\{}[]#@$%&*+=—NEONXUS';
+        let scrambling = false;
+        function scramble(el) {
+            if (reduced || scrambling) return;
+            scrambling = true;
+            const text = el.dataset.text;
+            const queue = text.split('').map((ch, i) => ({
+                ch, from: Math.floor(Math.random() * 18), to: Math.floor(Math.random() * 18) + 22 + i * 3
+            }));
+            let frame = 0;
+            (function run() {
+                let out = '', done = 0;
+                for (const q of queue) {
+                    if (frame >= q.to) { done++; out += q.ch; }
+                    else if (frame >= q.from) {
+                        if (Math.random() < 0.3) q.c = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+                        out += q.c || GLYPHS[14 + Math.floor(Math.random() * 8)];
+                    } else out += '\u00a0';
+                }
+                el.textContent = out;
+                frame++;
+                if (done < queue.length) requestAnimationFrame(run);
+                else { el.textContent = text; scrambling = false; }
+            })();
+        }
+        scramble(heroTitle);
+        heroTitle.addEventListener('pointerenter', () => scramble(heroTitle));
+
+        /* ============ custom cursor ============ */
+        const cur = document.getElementById('cursor');
+        if (fine && !reduced && cur) {
+            addEventListener('pointermove', e => {
+                cur.style.left = e.clientX + 'px';
+                cur.style.top = e.clientY + 'px';
+            }, { passive: true });
+            document.addEventListener('pointerover', e => {
+                cur.classList.toggle('hovering', !!(e.target.closest && e.target.closest('a,.page-card,button')));
+            });
+        }
+
+        /* ============ scroll progress ============ */
+        const prog = document.getElementById('progress');
+        addEventListener('scroll', () => {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            prog.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0).toFixed(4) + ')';
+        }, { passive: true });
+
+        /* ============ 3D tilt + magnetic titles + hover sparks ============ */
+        if (!reduced && fine) {
+            const MAX = 10;
             document.querySelectorAll('.tilt').forEach(card => {
+                let lastSpark = 0;
                 card.addEventListener('pointermove', e => {
                     const r = card.getBoundingClientRect();
                     const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-                    card.style.setProperty('--ry', ((px - 0.5) * 2 * MAX).toFixed(2) + 'deg');
-                    card.style.setProperty('--rx', ((0.5 - py) * 2 * MAX).toFixed(2) + 'deg');
+                    card.style.setProperty('--ry', ((px - .5) * 2 * MAX).toFixed(2) + 'deg');
+                    card.style.setProperty('--rx', ((.5 - py) * 2 * MAX).toFixed(2) + 'deg');
                     card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
                     card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+                    const title = card.querySelector('a.title');
+                    if (title) {
+                        title.style.transform = 'translateZ(48px) translate(' + ((px - .5) * 18).toFixed(1) + 'px,' + ((py - .5) * 12).toFixed(1) + 'px)';
+                    }
+                    const now = performance.now();
+                    if (now - lastSpark > 130) {
+                        lastSpark = now;
+                        const isFeat = card.classList.contains('featured');
+                        spawnSparks(e.clientX * DPR, e.clientY * DPR, isFeat ? '255,77,94' : (Math.random() < .5 ? '34,211,238' : '232,121,249'));
+                    }
                 });
                 card.addEventListener('pointerleave', () => {
                     card.style.setProperty('--rx', '0deg');
                     card.style.setProperty('--ry', '0deg');
+                    const title = card.querySelector('a.title');
+                    if (title) title.style.transform = 'translateZ(34px) translate(0px,0px)';
+                });
+                card.addEventListener('pointerdown', e => {
+                    spawnSparks(e.clientX * DPR, e.clientY * DPR, '255,255,255');
                 });
             });
 
-            /* ---- hero parallax tilt ---- */
             const hero = document.getElementById('hero3d');
             addEventListener('pointermove', e => {
-                const x = (e.clientX / innerWidth - 0.5), y = (e.clientY / innerHeight - 0.5);
-                hero.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+                const x = (e.clientX / innerWidth - .5), y = (e.clientY / innerHeight - .5);
+                hero.style.transform = 'rotateY(' + (x * 14).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg)';
             }, { passive: true });
         }
 
-        /* ---- staggered scroll reveals ---- */
+        /* ============ scroll reveals ============ */
         const io = new IntersectionObserver(entries => {
             entries.forEach(en => {
                 if (!en.isIntersecting) return;
@@ -415,6 +671,58 @@
             });
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        /* ============ master loop ============ */
+        let t = 0;
+        function loop() {
+            t += 0.016;
+            ctx.clearRect(0, 0, W, H);
+            ctx.globalCompositeOperation = 'lighter';
+
+            for (const st of stars) {
+                st.y += st.s * DPR;
+                if (st.y > H) { st.y = -2; st.x = Math.random() * W; }
+                const a = 0.22 + 0.55 * Math.abs(Math.sin(st.p + t * 1.4));
+                ctx.beginPath();
+                ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(' + st.c + ',' + a.toFixed(3) + ')';
+                ctx.fill();
+            }
+
+            for (let i = parts.length - 1; i >= 0; i--) {
+                const p = parts[i];
+                p.x += p.vx * DPR; p.y += p.vy * DPR;
+                p.vx *= 0.985; p.vy *= 0.985;
+                p.life -= p.decay;
+                if (p.life <= 0) { parts.splice(i, 1); continue; }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, Math.max(0.1, p.r * p.life), 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(' + p.c + ',' + (p.life * 0.8).toFixed(3) + ')';
+                ctx.fill();
+            }
+
+            for (let i = waves.length - 1; i >= 0; i--) {
+                const w = waves[i];
+                w.r += w.v; w.v *= 0.94; w.life -= 0.028;
+                if (w.life <= 0) { waves.splice(i, 1); continue; }
+                ctx.beginPath();
+                ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(232,121,249,' + (w.life * 0.5).toFixed(3) + ')';
+                ctx.lineWidth = 2 * DPR * w.life;
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(w.x, w.y, w.r * 0.72, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(34,211,238,' + (w.life * 0.35).toFixed(3) + ')';
+                ctx.stroke();
+            }
+            ctx.globalCompositeOperation = 'source-over';
+
+            if (glTick) glTick(t);
+            drawTorus(t);
+
+            if (!reduced && !document.hidden) requestAnimationFrame(loop);
+        }
+        if (!reduced) loop();
     })();
     </script>
 </body>
