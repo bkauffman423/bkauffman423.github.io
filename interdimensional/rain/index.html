@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainfall Compliance Office — CH 18</title>
+<meta name="description" content="Rain is regulated. Set the intensity, file the complaint, mind the drizzle permit. All precipitation is logged.">
+<style>
+/* rainfall-compliance-office v=20261230a — self-contained */
+:root{--bg:#20303d;--panel:#2a3d4d;--ink:#dbe7ef;--dim:#8ba4b5;--steel:#6fa8c9;--warn:#ffd166;--line:rgba(111,168,201,.22);--mono:'Cascadia Code',Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+canvas#rain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 70px;position:relative;z-index:1}
+.topbar{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.topbar a{margin-left:auto;color:var(--dim);text-decoration:none}.topbar a:hover{color:var(--steel)}
+.hero{padding:58px 0 24px;text-align:center}
+.band{display:inline-block;font-family:var(--mono);font-size:.64rem;letter-spacing:.26em;color:var(--steel);border:1px solid var(--line);padding:6px 14px;text-transform:uppercase;margin-bottom:22px;border-radius:3px}
+h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:700;letter-spacing:-.01em}
+h1 b{color:var(--steel)}
+.hero p{color:var(--dim);max-width:620px;margin:20px auto 0;line-height:1.8}
+.console{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px}
+.console h2{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--steel);text-transform:uppercase;margin-bottom:18px}
+input[type=range]{width:100%;height:26px;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#1a2733,var(--steel))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid var(--steel);margin-top:-7px;cursor:grab}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#1a2733,var(--steel))}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--steel);cursor:grab}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.rd{background:#1d2c39;border-radius:6px;padding:12px;font-family:var(--mono)}
+.rd b{display:block;font-size:1.2rem;color:var(--steel)}
+.rd span{font-size:.6rem;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.tier{margin-top:6px;font-family:var(--mono);font-size:.7rem;color:var(--warn)}
+h2.sec{margin:44px 0 8px;font-size:1.2rem}
+h2.sec small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;color:var(--steel);text-transform:uppercase;margin-bottom:6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:.86rem;color:var(--dim);line-height:1.6}
+.rule b{display:block;color:var(--ink);font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);display:flex;font-family:var(--mono);font-size:.64rem;color:var(--dim)}
+footer a{margin-left:auto;color:var(--dim);text-decoration:none}footer a:hover{color:var(--steel)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}canvas#rain{display:none}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="wrap">
+  <div class="topbar">🌧 CH 18 · PRECIPITATION UNDER MANAGEMENT · DRIZZLE PERMITS CURRENT
+    <a href="../index.html">↩ Channel Guide</a></div>
+
+  <div class="hero">
+    <span class="band">Federal Bureau of Weather · Precipitation Division</span>
+    <h1>Rainfall <b>Compliance</b> Office</h1>
+    <p>Rain does not simply "happen." It is scheduled, metered, and audited. Your local forecast is a compliance document. Set the intensity dial to see today's authorized precipitation. Do not dance without Form D-2.</p>
+  </div>
+
+  <div class="console reveal">
+    <h2>Intensity Console — Sector 312-C</h2>
+    <input type="range" id="intensity" min="0" max="100" value="28">
+    <div class="tier" id="tier">TIER: PERMITTED DRIZZLE — DANCING PROVISIONALLY ALLOWED</div>
+    <div class="readout">
+      <div class="rd"><b id="mm">2.1</b><span>mm/hr authorized</span></div>
+      <div class="rd"><b id="drops">140</b><span>drops in your sector</span></div>
+      <div class="rd"><b>03:00–05:30</b><span>approved window</span></div>
+      <div class="rd"><b id="umb">12</b><span>umbrella violations</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec reveal"><small>STATUTES</small>Standing precipitation law</h2>
+  <div class="rules">
+    <div class="rule reveal"><b>§1 — Scheduling</b>All rain occurs within approved windows. Rain outside a window is called "surprise" and is litigated.</div>
+    <div class="rule reveal"><b>§2 — Drizzle Permits</b>Drizzle ≤0.5 mm/hr is permit-exempt. Drizzle with ambition is not drizzle; it is rain wearing a trench coat.</div>
+    <div class="rule reveal"><b>§3 — Dancing</b>Dancing in rain requires Form D-2 and at least one (1) witness who is not a child.</div>
+    <div class="rule reveal"><b>§4 — Puddles</b>Puddles are receipts. Stepping in them constitutes signing. Carpooling in puddles is a felony in three universes.</div>
+  </div>
+
+  <div class="rules" style="margin-top:14px">
+    <div class="rule reveal"><b>Enforcement notice</b>The Office has fined the ocean twice. The ocean has not paid. Collections are being explored.</div>
+  </div>
+
+  <footer>RAINFALL COMPLIANCE OFFICE · CH 18 · MIND THE PERMITTED DRIZZLE<a href="../index.html">↩ Channel Guide</a></footer>
+</div>
+<script>
+(function(){'use strict';
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rio.observe(el)});
+var cv=document.getElementById('rain'),cx=cv.getContext('2d');
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var sl=document.getElementById('intensity'),tier=document.getElementById('tier'),
+mm=document.getElementById('mm'),drops=document.getElementById('drops'),umb=document.getElementById('umb');
+var n=0,ds=[];
+function setN(v){n=Math.round(v*3.2);ds=[];for(var i=0;i<n;i++)ds.push({x:Math.random()*cv.width,y:Math.random()*cv.height,l:8+Math.random()*14,s:4+Math.random()*7*(1+v/40)})}
+function tierOf(v){return v===0?['TIER: DROUGHT COMPLIANCE — SKY ON STRIKE','#ff9b6b']:v<15?['TIER: MOISTURE ADVISORY (COURTEOUS)','#ffd166']:v<40?['TIER: PERMITTED DRIZZLE — DANCING PROVISIONALLY ALLOWED','#ffd166']:v<70?['TIER: STEADY RAIN — D-2 REQUIRED FOR DANCING','#9fd0ea']:['TIER: THE SKY IS FILING A BRIEF','#ff8f8f']}
+sl.addEventListener('input',function(){var v=+sl.value;setN(v);
+mm.textContent=(v*0.075).toFixed(1);drops.textContent=Math.round(v*5.4);umb.textContent=Math.round(v*0.42);
+var t=tierOf(v);tier.textContent=t[0];tier.style.color=t[1]});
+setN(28);
+function frame(){cx.clearRect(0,0,cv.width,cv.height);
+cx.strokeStyle='rgba(159,208,234,.5)';cx.lineWidth=1.2;
+ds.forEach(function(d){cx.beginPath();cx.moveTo(d.x,d.y);cx.lineTo(d.x-1.5,d.y+d.l);cx.stroke();
+d.y+=d.s;d.x-=.6;if(d.y>cv.height){d.y=-20;d.x=Math.random()*cv.width*(1+.3)+cv.width*.15;d.x%=cv.width*1.3}});
+if(!reduce)requestAnimationFrame(frame)}
+if(!reduce)frame();
+})();
+</script>
+</body>
+</html>

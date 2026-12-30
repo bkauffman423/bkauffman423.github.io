@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bureau of Lost Sounds — CH 11</title>
+<meta name="description" content="Every sound that ever faded away is archived here. Press play at your own risk.">
+<style>
+/* bureau-of-lost-sounds v=20261230a — self-contained */
+:root{--bg:#0b1420;--panel:#122031;--ink:#dceaf5;--dim:#7d93a8;--cyan:#4fd6ff;--amber:#ffcf5c;--line:rgba(79,214,255,.16);--mono:'Cascadia Code',Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(79,214,255,.08),transparent 60%)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px 70px;position:relative}
+.topbar{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.topbar a{margin-left:auto;color:var(--dim);text-decoration:none}.topbar a:hover{color:var(--cyan)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 2.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.hero{padding:64px 0 30px;text-align:center}
+.band{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;color:var(--cyan);border:1px solid var(--line);padding:6px 14px;border-radius:4px;text-transform:uppercase;margin-bottom:22px}
+h1{font-size:clamp(2.1rem,5.5vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+h1 b{color:var(--cyan);text-shadow:0 0 28px rgba(79,214,255,.4)}
+.hero p{color:var(--dim);max-width:600px;margin:20px auto 0;line-height:1.7}
+.scope{background:#08101a;border:1px solid var(--line);border-radius:12px;padding:18px;margin:34px 0 12px}
+canvas{width:100%;height:130px;display:block;border-radius:6px;background:#050b12}
+.scopebar{display:flex;gap:14px;font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.1em;margin-top:10px;text-transform:uppercase}
+.scopebar .playing{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:26px}
+.rec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;transition:transform .25s,border-color .25s}
+.rec:hover{transform:translateY(-3px);border-color:rgba(79,214,255,.5)}
+.rec h3{font-size:.98rem;margin-bottom:6px}
+.rec .id{font-family:var(--mono);font-size:.62rem;color:var(--amber);letter-spacing:.14em;margin-bottom:8px}
+.rec p{color:var(--dim);font-size:.82rem;line-height:1.55}
+.rec .play{margin-top:10px;font-family:var(--mono);font-size:.66rem;color:var(--cyan);letter-spacing:.12em}
+h2{font-size:1.15rem;margin:44px 0 4px}
+h2 small{font-family:var(--mono);font-size:.62rem;color:var(--amber);letter-spacing:.2em;display:block;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:var(--mono)}
+.stat b{display:block;font-size:1.5rem;color:var(--cyan)}
+.stat span{font-size:.64rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.notice{margin-top:40px;padding:18px 22px;border:1px dashed rgba(255,207,92,.35);border-radius:10px;color:var(--dim);font-size:.86rem;line-height:1.6;background:rgba(255,207,92,.03)}
+.notice b{color:var(--amber)}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;font-family:var(--mono);font-size:.66rem;color:var(--dim)}
+footer a{margin-left:auto;color:var(--dim);text-decoration:none}footer a:hover{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="dot"></span> CH 11 · LIVE · ARCHIVE ACCESS GRANTED
+    <a href="../index.html">↩ Channel Guide</a></div>
+
+  <div class="hero">
+    <span class="band">Federal Acoustics Archive · Est. before the first echo</span>
+    <h1>BUREAU OF <b>LOST SOUNDS</b></h1>
+    <p>Every sound that ever faded away ends up here: the last page-turn of a read-through book, the hum of a vending machine that closed in 1997, one (1) authentic dodo. The Bureau catalogs, preserves, and — on Tuesdays only — plays them.</p>
+  </div>
+
+  <div class="scope reveal">
+    <canvas id="wave" width="940" height="130"></canvas>
+    <div class="scopebar"><span id="status">STATUS: STANDBY — SELECT A RECORDING</span><span class="playing" id="now"></span></div>
+  </div>
+
+  <div class="grid" id="records">
+    <div class="rec" data-f="196" data-wave="sine"><div class="id">LS-0041</div><h3>A kettle that was never boiled</h3><p>Recovered from a kitchen in Universe 312-C. Still anticipatory.</p><div class="play">▶ PLAY (3 s)</div></div>
+    <div class="rec" data-f="82" data-wave="saw"><div class="id">LS-0117</div><h3>The specific hum of a mall at 9:40 PM</h3><p>Audio-only. No liability for nostalgia.</p><div class="play">▶ PLAY (3 s)</div></div>
+    <div class="rec" data-f="440" data-wave="triangle"><div class="id">LS-0233</div><h3>One (1) dodo, mid-call</h3><p>Cleared for playback by petition of 40,000 members.</p><div class="play">▶ PLAY (3 s)</div></div>
+    <div class="rec" data-f="1200" data-wave="square"><div class="id">LS-0512</div><h3>A phone ringing in an empty office, 1993</h3><p>It stops before anyone answers. That's the whole file.</p><div class="play">▶ PLAY (3 s)</div></div>
+    <div class="rec" data-f="61" data-wave="sine"><div class="id">LS-0871</div><h3>Your childhood screen door</h3><p>Records indicate it is not your childhood screen door. It is better.</p><div class="play">▶ PLAY (3 s)</div></div>
+    <div class="rec" data-f="311" data-wave="triangle"><div class="id">LS-1001</div><h3>The word "moist", isolated</h3><p>Removed from circulation in 2019. Playback constitutes a confession.</p><div class="play">▶ PLAY (3 s)</div></div>
+  </div>
+
+  <h2 class="reveal"><small>TRANSPARENCY</small>Archive statistics</h2>
+  <div class="stats reveal">
+    <div class="stat"><b>4,102,337</b><span>Sounds archived</span></div>
+    <div class="stat"><b>0</b><span>Sounds returned</span></div>
+    <div class="stat"><b>1</b><span>Dodo (intact)</span></div>
+    <div class="stat"><b>98.6%</b><span>Staff whisper-rating</span></div>
+  </div>
+
+  <div class="notice reveal"><b>Visitor advisory:</b> playback is real audio synthesized live in your browser. The Bureau is not responsible for memories acquired during listening. Requesting "the sound of your garage door, 2007" requires Form 11-S and a notarized childhood.</div>
+
+  <footer>BUREAU OF LOST SOUNDS · SIGNAL CH 11 · QUIET PLEASE<a href="../index.html">↩ Channel Guide</a></footer>
+</div>
+<script>
+(function(){'use strict';
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rio.observe(el)});
+var cv=document.getElementById('wave'),cx=cv.getContext('2d'),status=document.getElementById('status'),now=document.getElementById('now');
+var anim=null,ph=0,active=null;
+function draw(idle){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle=idle?'rgba(79,214,255,.28)':'#4fd6ff';cx.lineWidth=idle?1:2;cx.beginPath();
+for(var x=0;x<cv.width;x++){var t=x/cv.width;
+var y=idle?65+Math.sin(t*20+ph*.6)*3*(Math.sin(t*3.1+ph)*.5+1):65+Math.sin(t*40+ph*7)*28*Math.sin(t*Math.PI)*Math.sin(ph*9)+ (Math.random()*idle*0);
+cx.lineTo(x,y)}cx.stroke();
+cx.strokeStyle='rgba(79,214,255,.08)';cx.beginPath();cx.moveTo(0,65);cx.lineTo(cv.width,65);cx.stroke()}
+function loop(){ph+=.06;draw(active?1:0);anim=requestAnimationFrame(loop)}
+loop();
+var AC=null;
+document.querySelectorAll('.rec').forEach(function(r){r.addEventListener('click',function(){
+if(active===r)return;
+active=r;status.textContent='STATUS: PLAYING — DO NOT CLAP';
+now.textContent='NOW PLAYING: '+r.querySelector('h3').textContent;
+if(!AC){var A=window.AudioContext||window.webkitAudioContext;AC=new A()}
+var o=AC.createOscillator(),g=AC.createGain(),f=parseFloat(r.dataset.f);
+o.type=r.dataset.wave;o.frequency.setValueAtTime(f,AC.currentTime);
+o.frequency.exponentialRampToValueAtTime(Math.max(40,f*.6),AC.currentTime+3);
+g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.12,AC.currentTime+.15);
+g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+3);
+o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+3);
+setTimeout(function(){active=null;status.textContent='STATUS: STANDBY — SELECT A RECORDING';now.textContent=''},3000)})});
+var rm=matchMedia('(prefers-reduced-motion: reduce)');
+if(rm.matches){cancelAnimationFrame(anim);draw(0)}
+})();
+</script>
+</body>
+</html>

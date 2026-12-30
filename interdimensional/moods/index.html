@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department of Abandoned Moods — CH 19</title>
+<meta name="description" content="Moods get left behind. The Department keeps them. Turn the dial and take one home, responsibly.">
+<style>
+/* department-of-abandoned-moods v=20261230a — self-contained */
+:root{--ink:#e9e6f2;--dim:#a9a4c2;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--mono:'Cascadia Code',Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:Segoe UI,system-ui,sans-serif;color:var(--ink);
+background:linear-gradient(135deg,#241b3a,#3a2148,#1c2c4a);background-size:200% 200%;
+transition:background 1.2s ease}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,255,255,.06),transparent 60%)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 70px}
+.topbar{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.topbar a{margin-left:auto;color:var(--dim);text-decoration:none}.topbar a:hover{color:#fff}
+.hero{padding:60px 0 24px;text-align:center}
+.band{display:inline-block;font-family:var(--mono);font-size:.64rem;letter-spacing:.26em;border:1px solid var(--line);padding:6px 14px;border-radius:99px;text-transform:uppercase;margin-bottom:22px;color:var(--dim)}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:300}
+h1 b{font-weight:700}
+.hero p{color:var(--dim);max-width:600px;margin:20px auto 0;line-height:1.85}
+.dialcard{margin-top:38px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;backdrop-filter:blur(6px)}
+.dialcard h2{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.dialcard .now{font-size:1.5rem;font-weight:300;margin-bottom:18px}
+.dialcard .now b{font-weight:700}
+input[type=range]{width:100%;height:30px;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#4a3a7a,#b06a8f,#c99a5b,#5b9bc9,#6fae7a,#8a5bb0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;margin-top:-8px;cursor:grab;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#4a3a7a,#b06a8f,#c99a5b,#5b9bc9,#6fae7a,#8a5bb0)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:none;cursor:grab;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.takeaway{margin-top:22px;text-align:center}
+button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:12px 26px;border-radius:99px;font-size:.95rem;cursor:pointer;transition:background .25s,transform .15s}
+button:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.filed{display:none;margin-top:18px;padding:16px;border:1px dashed var(--line);border-radius:10px;font-size:.9rem;color:var(--dim);line-height:1.7;text-align:center}
+.filed.on{display:block}
+h2.sec{margin:46px 0 10px;font-size:1.2rem;font-weight:600}
+h2.sec small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-bottom:6px;font-weight:400}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.mood{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.mood .ic{font-size:1.5rem;margin-bottom:8px}
+.mood h3{font-size:.98rem;margin-bottom:6px}
+.mood p{color:var(--dim);font-size:.83rem;line-height:1.6}
+.mood .tag{margin-top:10px;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+footer{margin-top:54px;padding-top:16px;border-top:1px solid var(--line);display:flex;font-family:var(--mono);font-size:.64rem;color:var(--dim)}
+footer a{margin-left:auto;color:var(--dim);text-decoration:none}footer a:hover{color:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}body{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">☾ CH 19 · CLIMATE: INTERIOR · LEFTOVERS AVAILABLE
+    <a href="../index.html">↩ Channel Guide</a></div>
+
+  <div class="hero">
+    <span class="band">Mood custody &amp; rehoming</span>
+    <h1>Department of <b>Abandoned Moods</b></h1>
+    <p>Sunday-night dread gets abandoned Monday morning. Pre-concert glitter gets abandoned at the parking lot. The Department stores every mood anyone has ever left behind, and — on appointment — rehomes them. Turn the dial. The Department trusts you.</p>
+  </div>
+
+  <div class="dialcard reveal">
+    <h2>The Dial</h2>
+    <div class="now">Now dispensing: <b id="mname">Quiet Tuesday Acceptance</b></div>
+    <input type="range" id="dial" min="0" max="5" step="1" value="0">
+    <div class="takeaway">
+      <button id="take">Take this mood home (no appointment)</button>
+      <div class="filed" id="filed"></div>
+    </div>
+  </div>
+
+  <h2 class="sec reveal"><small>SHELF SAMPLES</small>Currently on the shelf</h2>
+  <div class="shelf">
+    <div class="mood reveal"><div class="ic">🌧</div><h3>Sunday-Night Dread</h3><p>The classic. Sourced from 600 million calendars. Best kept sealed.</p><div class="tag">Left behind · Mondays, 9 PM · restocked</div></div>
+    <div class="mood reveal"><div class="ic">✨</div><h3>Encore Glow</h3><p>What's left in the parking lot after the last song. Evaporates in 36 hours.</p><div class="tag">Left behind · concert lots · grab it</div></div>
+    <div class="mood reveal"><div class="ic">☕</div><h3>Bookstore Quiet</h3><p>Borrowed by thousands, claimed by none. The Department considers this the community tap.</p><div class="tag">Perpetual · do not jar</div></div>
+    <div class="mood reveal"><div class="ic">🚗</div><h3>Return-Home Feeling</h3><p>Arrives fully packed. Not for travel. Not for work.</p><div class="tag">Domestic only · label says "yours"</div></div>
+  </div>
+
+  <footer>DEPARTMENT OF ABANDONED MOODS · CH 19 · FEELINGS ARE LEASED, NOT OWNED<a href="../index.html">↩ Channel Guide</a></footer>
+</div>
+<script>
+(function(){'use strict';
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rio.observe(el)});
+var moods=[
+['Quiet Tuesday Acceptance','linear-gradient(135deg,#241b3a,#3a2148,#1c2c4a)'],
+['Sunday-Night Dread','linear-gradient(135deg,#1a1c26,#26232f,#141824)'],
+['Encore Glow','linear-gradient(135deg,#4a1f4e,#7a3357,#2f2150)'],
+['Bookstore Quiet','linear-gradient(135deg,#17303a,#25444a,#1b2e3f)'],
+['Unearned Energy','linear-gradient(135deg,#3d3212,#5c4315,#2b2b12)'],
+['Return-Home Feeling','linear-gradient(135deg,#173422,#2b4a2e,#19323e)']];
+var d=document.getElementById('dial'),nm=document.getElementById('mname');
+function upd(){var i=+d.value;nm.textContent=moods[i][0];document.body.style.background=moods[i][1]}
+d.addEventListener('input',upd);upd();
+var notes={0:'Filed to your tab. Tuesdays appreciate the patronage.',1:'Warning re-affixed: this mood is a rental. It leaves Sunday at 9 PM regardless.',2:'Handle open-jar. The Glow evaporates in 36 hours; tell your group chat before then.',3:'Community tap. Do not jar. Jarring voids the quiet.',4:'Unearned Energy expires at bedtime. Plan accordingly.',5:'This one was already yours. The Department merely held it.'};
+document.getElementById('take').addEventListener('click',function(){
+var f=document.getElementById('filed');f.textContent=notes[+d.value];f.classList.add('on')});
+})();
+</script>
+</body>
+</html>

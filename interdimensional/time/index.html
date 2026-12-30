@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office of Returned Time — CH 20</title>
+<meta name="description" content="Time you said you didn't have gets returned here. The clock runs backward. The counter only goes up.">
+<style>
+/* office-of-returned-time v=20261230a — self-contained */
+:root{--paper:#efe6d4;--ink:#33291d;--dim:#7c6f5c;--brass:#9a7b3f;--red:#8f3b2d;--line:#d8cdb6;--mono:'Courier New',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;
+background-image:radial-gradient(circle at 50% 8%,rgba(154,123,63,.10),transparent 45%)}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 70px}
+.topbar{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.topbar a{margin-left:auto;color:var(--dim);text-decoration:none}.topbar a:hover{color:var(--red)}
+.hero{padding:56px 0 20px;text-align:center}
+.hero .est{font-family:var(--mono);font-size:.64rem;letter-spacing:.26em;color:var(--brass);text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:400}
+h1 b{color:var(--brass);font-weight:700}
+.hero p{color:var(--dim);max-width:600px;margin:20px auto 0;line-height:1.85;font-style:italic}
+.clockcard{margin-top:38px;text-align:center;background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:34px 24px;box-shadow:0 14px 36px rgba(51,41,29,.10)}
+canvas{width:min(300px,70vw);height:min(300px,70vw)}
+.clockcard .cap{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:16px}
+.counter{font-size:2.4rem;color:var(--red);font-variant-numeric:tabular-nums;margin-top:14px}
+.counterlbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+button{margin-top:22px;background:var(--red);color:#f5ecdb;border:none;padding:13px 26px;border-radius:4px;font-family:Georgia,serif;font-size:1rem;cursor:pointer;box-shadow:0 4px 0 rgba(51,41,29,.35);transition:transform .12s}
+button:hover{transform:translateY(-1px)}
+h2{margin:48px 0 8px;font-weight:400;font-size:1.25rem}
+h2 small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;color:var(--brass);text-transform:uppercase;margin-bottom:6px}
+.inbox{list-style:none;margin-top:14px}
+.inbox li{background:#fffdf6;border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:4px;padding:13px 16px;margin-bottom:10px;font-size:.93rem;line-height:1.6;display:flex;gap:12px}
+.inbox .t{font-family:var(--mono);font-size:.64rem;color:var(--dim);white-space:nowrap;padding-top:3px}
+.inbox i{color:var(--red)}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.lg{background:#fffdf6;border:1px solid var(--line);border-radius:6px;padding:14px;text-align:center;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.lg b{display:block;font-size:1.35rem;color:var(--brass);font-family:Georgia,serif}
+footer{margin-top:54px;padding-top:16px;border-top:1px solid var(--line);display:flex;font-family:var(--mono);font-size:.62rem;color:var(--dim)}
+footer a{margin-left:auto;color:var(--dim);text-decoration:none}footer a:hover{color:var(--red)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">🕰 CH 20 · THE CLOCK RUNS BACKWARD · THE COUNTER ONLY GOES UP
+    <a href="../index.html">↩ Channel Guide</a></div>
+
+  <div class="hero">
+    <div class="est">Est. every time someone said "I don't have time"</div>
+    <h1>Office of <b>Returned</b> Time</h1>
+    <p>Every "I don't have time" deposits minutes with this Office, where they are held, inventoried, and occasionally returned to the sender — unopened, like a package. The lobby clock runs backward. It is not a trick. It is a policy.</p>
+  </div>
+
+  <div class="clockcard reveal">
+    <canvas id="clock" width="300" height="300"></canvas>
+    <div class="cap">LOBBY CLOCK · REVERSAL IN PROGRESS · DO NOT ADJUST</div>
+    <div class="counter" id="mins">0</div>
+    <div class="counterlbl">minutes currently held in your name</div>
+    <button id="claim">Claim 10 returned minutes</button>
+  </div>
+
+  <h2 class="sec reveal"><small>THE INBOX</small>Recently returned, unopened</h2>
+  <ul class="inbox">
+    <li class="reveal"><span class="t">07:12</span><span>One (1) uninterrupted morning, addressed to a person who keeps "finding time later." <i>Held at window 4.</i></span></li>
+    <li class="reveal"><span class="t">09:40</span><span>Forty minutes of a meeting that "could have been an email." Returned to the sender in a small, sad envelope.</span></li>
+    <li class="reveal"><span class="t">11:03</span><span>The first chapter of the book on the nightstand. It's been here for years. It's patient.</span></li>
+    <li class="reveal"><span class="t">14:55</span><span>A Saturday afternoon from 2019. Unsigned. Smells like a sprinkler.</span></li>
+  </ul>
+
+  <h2 class="sec reveal"><small>POLICY</small>Office statutes</h2>
+  <div class="ledger">
+    <div class="lg reveal"><b>NO FEES</b>Custody is free. Guilt is extra.</div>
+    <div class="lg reveal"><b>CLAIMS: 10</b>Minutes are dispensed in tens. The Office is theatrical.</div>
+    <div class="lg reveal"><b>BACKWARD</b>The clock keeps the original time of every returned minute.</div>
+    <div class="lg reveal"><b>0 EXPIRED</b>Time does not expire here. That's the entire point.</div>
+  </div>
+
+  <footer>OFFICE OF RETURNED TIME · CH 20 · YOU HAD THE TIME THE WHOLE TIME<a href="../index.html">↩ Channel Guide</a></footer>
+</div>
+<script>
+(function(){'use strict';
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rio.observe(el)});
+var cv=document.getElementById('clock'),cx=cv.getContext('2d');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t0=Date.now();
+function face(){
+var w=150,now=reduce?94200000:(t0-Date.now());/* backward: negative elapsed from 09:30 */
+cx.clearRect(0,0,300,300);
+cx.beginPath();cx.arc(w,w,140,0,7);cx.fillStyle='#f7efdd';cx.fill();cx.strokeStyle='#9a7b3f';cx.lineWidth=6;cx.stroke();
+for(var i=0;i<12;i++){var a=i/12*Math.PI*2-Math.PI/2;
+cx.beginPath();cx.moveTo(w+Math.cos(a)*122,w+Math.sin(a)*122);cx.lineTo(w+Math.cos(a)*132,w+Math.sin(a)*132);
+cx.strokeStyle='#33291d';cx.lineWidth=i%3===0?4:1.5;cx.stroke()}
+function hand(ms,frac,len,col,lw){var a=ms/1000/60/60/12*Math.PI*2*frac-Math.PI/2;
+cx.beginPath();cx.moveTo(w,w);cx.lineTo(w+Math.cos(a)*len,w+Math.sin(a)*len);cx.strokeStyle=col;cx.lineWidth=lw;cx.lineCap='round';cx.stroke()}
+var ms=Math.abs(now);
+hand(ms,1,112,'#8f3b2d',2);      /* seconds, reversed via negative sign in now */
+hand(ms,1/60,88,'#33291d',4);    /* minutes */
+hand(ms,1/720,62,'#33291d',5);   /* hours */
+cx.beginPath();cx.arc(w,w,6,0,7);cx.fillStyle='#8f3b2d';cx.fill();
+requestAnimationFrame(face)}
+face();
+var mins=0,el=document.getElementById('mins');
+document.getElementById('claim').addEventListener('click',function(){
+mins+=10;el.textContent=mins;
+el.style.transform='scale(1.15)';setTimeout(function(){el.style.transform=''},200);
+this.textContent=mins>=100?'The Office is impressed. 10 more.':'Claim 10 returned minutes'});
+})();
+</script>
+</body>
+</html>

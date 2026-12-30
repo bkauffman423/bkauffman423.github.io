@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ministry of Perpetual Motion — CH 17</title>
+<meta name="description" content="Perpetual motion is real; it is simply filed under Ministry work. Spin up the prototype. It's polite. It stops when you ask.">
+<style>
+/* ministry-of-perpetual-motion v=20261230a — self-contained */
+:root{--blue:#0e3a5c;--deep:#082840;--line:#7fb4d9;--ink:#dcebf7;--dim:#89aecb;--gold:#ffd27a;--mono:'Cascadia Code',Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--blue);color:var(--ink);font-family:Georgia,serif;min-height:100vh;
+background-image:linear-gradient(rgba(127,180,217,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(127,180,217,.10) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 70px}
+.topbar{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(127,180,217,.3);font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.topbar a{margin-left:auto;color:var(--dim);text-decoration:none}.topbar a:hover{color:var(--gold)}
+.hero{padding:60px 0 24px;text-align:center}
+.hero .stamp{display:inline-block;border:2px solid var(--line);color:var(--line);font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;padding:7px 16px;transform:rotate(-2deg);margin-bottom:22px;text-transform:uppercase}
+h1{font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:400}
+h1 b{color:var(--gold);font-weight:400}
+.hero p{color:var(--dim);max-width:620px;margin:20px auto 0;line-height:1.8;font-style:italic}
+.engine{margin-top:36px;background:var(--deep);border:1px solid rgba(127,180,217,.35);border-radius:6px;position:relative}
+canvas{display:block;width:100%;height:340px}
+.engine .caption{position:absolute;top:12px;left:16px;font-family:var(--mono);font-size:.62rem;color:var(--line);letter-spacing:.14em}
+.engine .rpms{position:absolute;top:12px;right:16px;font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:.14em}
+.ctl{display:flex;align-items:center;gap:16px;padding:18px 20px;border-top:1px solid rgba(127,180,217,.25)}
+.ctl label{font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+input[type=range]{flex:1;height:22px;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--gold);border:2px solid var(--deep);margin-top:-7px;cursor:grab}
+input[type=range]::-moz-range-track{height:4px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--gold);border:2px solid var(--deep);cursor:grab}
+h2{margin:48px 0 8px;font-weight:400;font-size:1.3rem}
+h2 small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+.spec{border:1px dashed rgba(127,180,217,.4);padding:16px;font-family:var(--mono);font-size:.72rem;color:var(--dim);line-height:1.8}
+.spec b{display:block;color:var(--ink);font-size:.8rem;margin-bottom:4px}
+.fineprint{margin-top:36px;border-left:4px solid var(--gold);padding:16px 20px;font-size:.85rem;color:var(--dim);line-height:1.7;font-style:italic}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid rgba(127,180,217,.3);display:flex;font-family:var(--mono);font-size:.62rem;color:var(--dim)}
+footer a{margin-left:auto;color:var(--dim);text-decoration:none}footer a:hover{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">⚙ CH 17 · PROTOTYPE 7 · SPINNING (POLITELY)
+    <a href="../index.html">↩ Channel Guide</a></div>
+
+  <div class="hero">
+    <div class="stamp">Ministry-approved · Not a metaphor</div>
+    <h1>Ministry of <b>Perpetual Motion</b></h1>
+    <p>Perpetual motion is real. It is simply classified. The Ministry licenses, inspects, and quietly oils what the textbooks denied. Prototype 7 is displayed here in full public view, because at this point, what are textbooks.</p>
+  </div>
+
+  <div class="engine reveal">
+    <div class="caption">PROTOTYPE 7 — GEARED ASSEMBLY, LIVE FEED</div>
+    <div class="rpms" id="rpm">0.0 REV/MIN</div>
+    <canvas id="mech" width="900" height="340"></canvas>
+    <div class="ctl"><label for="sp">Drive</label>
+      <input type="range" id="sp" min="0" max="60" step="1" value="14">
+      <label id="st">STATE: COASTING</label></div>
+  </div>
+
+  <h2 class="reveal"><small>SCHEMATIC NOTES</small>Operating parameters</h2>
+  <div class="specs">
+    <div class="spec reveal"><b>PROTOTYPE 7</b>Three interlocked brass wheels. The middle one is the important one. It is also the smug one.</div>
+    <div class="spec reveal"><b>ENERGY INPUT</b>0 watts sustained. Cold start requires a polite request (Ministry Form 8-M, "please").</div>
+    <div class="spec reveal"><b>INSPECTION CYCLE</b>Annual. Inspectors bring tea. The machine prefers jasmine. This is on file.</div>
+    <div class="spec reveal"><b>DISPERSION</b>Perpetual motion is not hidden. It is <em>zoned</em>. Check your local ordinances.</div>
+  </div>
+
+  <div class="fineprint reveal">Ministry note: early perpetual motion machines were not failures; they were <b>predecessors</b>. The 1883 ban is, per our records, a noise complaint that got out of hand.</div>
+
+  <footer>MINISTRY OF PERPETUAL MOTION · CH 17 · IT'S STILL RUNNING<a href="../index.html">↩ Channel Guide</a></footer>
+</div>
+<script>
+(function(){'use strict';
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rio.observe(el)});
+var cv=document.getElementById('mech'),cx=cv.getContext('2d'),sp=document.getElementById('sp'),rpm=document.getElementById('rpm'),st=document.getElementById('st');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var a=0,spd=14;
+function gear(x,y,r,teeth,ang,fill){cx.save();cx.translate(x,y);cx.rotate(ang);
+cx.beginPath();
+for(var i=0;i<teeth;i++){var t0=i/teeth*Math.PI*2,t1=(i+.5)/teeth*Math.PI*2;
+cx.lineTo(Math.cos(t0)*r,Math.sin(t0)*r);cx.lineTo(Math.cos(t0+.05)*r*1.14,Math.sin(t0+.05)*r*1.14);
+cx.lineTo(Math.cos(t1-.05)*r*1.14,Math.sin(t1-.05)*r*1.14);cx.lineTo(Math.cos(t1)*r,Math.sin(t1)*r)}
+cx.closePath();cx.fillStyle=fill;cx.fill();cx.strokeStyle='rgba(220,235,247,.75)';cx.lineWidth=1.4;cx.stroke();
+cx.beginPath();cx.arc(0,0,r*.34,0,7);cx.fillStyle='#082840';cx.fill();cx.stroke();
+for(var s=0;s<4;s++){cx.beginPath();cx.moveTo(0,0);var g=s/4*Math.PI*2;cx.lineTo(Math.cos(g)*r*.8,Math.sin(g)*r*.8);cx.stroke()}
+cx.restore()}
+function frame(){cx.clearRect(0,0,cv.width,cv.height);
+var w=sp.value/60;
+gear(240,170,78,18,a,'#12496f');gear(430,170,58,12,-a*1.35+ .13,'#155a88');gear(578,170,40,9,a*1.9-.09,'#1a6aa0');
+cx.strokeStyle='rgba(127,180,217,.5)';cx.setLineDash([4,6]);
+cx.beginPath();cx.moveTo(640,170);cx.lineTo(860,170);cx.lineTo(860,250);cx.lineTo(700,250);cx.stroke();cx.setLineDash([]);
+cx.font='11px Consolas,monospace';cx.fillStyle='rgba(255,210,122,.9)';cx.fillText('OUTPUT: UNBOUNDED',690,240);
+cx.fillText('GRID: UNUSED',690,262);
+rpm.textContent=(w*90).toFixed(1)+' REV/MIN';
+st.textContent=w===0?'STATE: ASLEEP (IT FORGIVES YOU)':w<.25?'STATE: COASTING':w<.6?'STATE: CONTENT':'STATE: SHOWING OFF';
+if(spd){a+=spd*.01*(.4+w*2.2)}
+requestAnimationFrame(frame)}
+if(reduce){spd=0;st.textContent='STATE: MOTION REDUCED (ON PURPOSE)'}
+sp.addEventListener('input',function(){spd=+sp.value;});
+frame();
+})();
+</script>
+</body>
+</html>

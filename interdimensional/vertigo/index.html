@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute of Applied Vertigo — CH 13</title>
+<meta name="description" content="We don't study dizziness. We employ it. Tilt your world with the accredited calibration dial.">
+<style>
+/* institute-of-applied-vertigo v=20261230a — self-contained */
+:root{--bg:#f2efe6;--ink:#1d1d1f;--dim:#66666c;--haz:#f2b705;--red:#d84343;--line:#d9d4c4;--mono:'Cascadia Code',Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Trebuchet MS',Verdana,sans-serif;min-height:100vh;overflow-x:hidden}
+#tilt{transform:rotate(1.5deg);transform-origin:50% 0;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.hazbar{height:14px;background:repeating-linear-gradient(-45deg,var(--haz) 0 22px,var(--ink) 0 44px)}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px 70px}
+.topbar{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.topbar a{margin-left:auto;color:var(--dim);text-decoration:none}.topbar a:hover{color:var(--red)}
+.hero{padding:56px 0 26px}
+.band{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:var(--ink);background:var(--haz);padding:6px 14px;border-radius:2px;text-transform:uppercase;margin-bottom:20px;font-weight:700}
+h1{font-size:clamp(2.1rem,5.5vw,3.5rem);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+h1 em{color:var(--red);font-style:normal}
+.hero p{color:var(--dim);max-width:620px;margin:20px 0 0;line-height:1.75}
+.dial{background:var(--ink);color:#eee;border-radius:12px;padding:30px;margin:36px 0 8px}
+.dial h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.dial .sub{font-family:var(--mono);font-size:.64rem;color:#9a9a9e;letter-spacing:.14em;margin-bottom:22px}
+input[type=range]{width:100%;height:26px;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#3a6ea5,var(--haz),var(--red))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink);margin-top:-9px;cursor:grab}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#3a6ea5,var(--haz),var(--red))}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:grab}
+.readout{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:#cfcfd2;margin-top:10px}
+.readout b{color:var(--haz)}
+.stairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:38px}
+.step{background:#fff;border:1px solid var(--line);border-left:6px solid var(--haz);border-radius:6px;padding:18px}
+.step .n{font-family:var(--mono);font-size:.62rem;color:var(--red);letter-spacing:.16em;margin-bottom:8px}
+.step h3{font-size:1rem;margin-bottom:6px}
+.step p{color:var(--dim);font-size:.86rem;line-height:1.6}
+h2.sec{margin:46px 0 6px;font-size:1.2rem}
+h2.sec small{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase;display:block;margin-bottom:6px}
+.quote{margin-top:22px;padding:24px 26px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:1.05rem;line-height:1.7;font-style:italic}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.12em}
+footer{margin-top:54px;padding-top:16px;border-top:1px solid var(--line);display:flex;font-family:var(--mono);font-size:.66rem;color:var(--dim)}
+footer a{margin-left:auto;color:var(--dim);text-decoration:none}footer a:hover{color:var(--red)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}#tilt{transform:none!important;transition:none}}
+</style>
+</head>
+<body>
+<div id="tilt">
+<div class="hazbar"></div>
+<div class="wrap">
+  <div class="topbar">⚠ CH 13 · ACCREDITED SINCE THE FIRST STUMBLE
+    <a href="../index.html">↩ Channel Guide</a></div>
+
+  <div class="hero">
+    <span class="band">Warning: this website is structurally level</span>
+    <h1>Institute of<br>Applied <em>Vertigo</em></h1>
+    <p>We do not study dizziness. We employ it. From ladder design to interpretive staircases, the Institute has spent 40 years making the ground a suggestion. The Institute's lobby is famous. No one can describe it.</p>
+  </div>
+
+  <div class="dial reveal">
+    <h2>Calibration Dial</h2>
+    <div class="sub">DRAG TO ADJUST THE TILT OF YOUR WORLD · CERTIFIED SAFE TO ±8°</div>
+    <input type="range" id="tiltSlider" min="-8" max="8" step="0.5" value="1.5">
+    <div class="readout"><span>LEVEL (legally fictional)</span><span>TILT: <b id="deg">1.5°</b> — <b id="dx">MILD</b></span></div>
+  </div>
+
+  <div class="stairs">
+    <div class="step reveal"><div class="n">PROGRAM 01</div><h3>Interpretive Staircases</h3><p>Stairs that ask questions. Third step is a judgment. Popular with philosophers, disliked by socks.</p></div>
+    <div class="step reveal"><div class="n">PROGRAM 02</div><h3>Ladder Auditing</h3><p>We certify ladders 1–10. Eleven is theoretical. We have one. Do not climb it at dusk.</p></div>
+    <div class="step reveal"><div class="n">PROGRAM 03</div><h3>Corridor Poetry</h3><p>Hallways that lean into your plans. Grants available for residents with strong ankles.</p></div>
+    <div class="step reveal"><div class="n">PROGRAM 04</div><h3>The Leaning Desk Program</h3><p>Your paperwork, at an angle. Productivity up 12%. Nausea: anecdotal.</p></div>
+  </div>
+
+  <h2 class="sec reveal"><small>TESTIMONY</small>From our graduates</h2>
+  <div class="quote reveal">“I completed the intermediate program and now flat sidewalks feel like a rumor. My family says I walk like a ship. I say I walk like a question.”
+    <cite>— W. TILTSON, CLASS OF '09, VOWS NEVER TO STARE AT DOORFRAMES</cite></div>
+
+  <h2 class="sec reveal"><small>SAFETY</small>Institutional advisories</h2>
+  <div class="stairs">
+    <div class="step reveal" style="border-left-color:var(--red)"><div class="n">ADVISORY 14</div><h3>On Doorframes</h3><p>Doorframes are load-bearing metaphors. The Institute accepts no liability for leaning on them.</p></div>
+    <div class="step reveal" style="border-left-color:var(--red)"><div class="n">ADVISORY 27</div><h3>On Floors</h3><p>The floor is a promise, not a contract. Check your local universes for amendments.</p></div>
+  </div>
+
+  <footer>INSTITUTE OF APPLIED VERTIGO · CH 13 · PLEASE MIND THE ANGLE<a href="../index.html">↩ Channel Guide</a></footer>
+</div>
+</div>
+<script>
+(function(){'use strict';
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){rio.observe(el)});
+var s=document.getElementById('tiltSlider'),t=document.getElementById('tilt'),deg=document.getElementById('deg'),dx=document.getElementById('dx');
+function label(v){return Math.abs(v)<1?'BARELY':Math.abs(v)<3.5?'MILD':Math.abs(v)<6?'BRISK':'CERTIFIED'}
+function upd(){var v=parseFloat(s.value);t.style.transform='rotate('+v+'deg)';deg.textContent=v.toFixed(1)+'°';dx.textContent=label(v)}
+s.addEventListener('input',upd);upd();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){t.style.transform='none';deg.textContent='0° (motion reduced)';dx.textContent='FLAT'}
+})();
+</script>
+</body>
+</html>
