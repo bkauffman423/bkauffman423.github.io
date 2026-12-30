@@ -118,6 +118,18 @@
     .soon .staticfx { position: absolute; inset: 0; opacity: .16; animation: jitter .9s steps(4) infinite; }
     @keyframes jitter { 0% { transform: translate(0,0);} 25% { transform: translate(-2px,1px);} 50% { transform: translate(2px,-1px);} 75% { transform: translate(-1px,-2px);} 100% { transform: translate(0,0);} }
 
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .ch .screen img { animation: kenburns 26s ease-in-out infinite alternate; }
+    @keyframes kenburns { from { transform: scale(1) translate(0,0); } to { transform: scale(1.08) translate(-1.5%, -2.5%); } }
+    .topbar { position: relative; overflow: hidden; }
+    .topbar::after {
+        content: ''; position: absolute; top: 0; bottom: 0; width: 90px;
+        background: linear-gradient(90deg, transparent, rgba(182,240,75,.09), transparent);
+        animation: scan 7s linear infinite;
+    }
+    @keyframes scan { from { left: -120px; } to { left: 110%; } }
+
     .notice {
         margin-top: 44px; padding: 22px 26px; border: 1px dashed rgba(255,179,71,.3); border-radius: 10px;
         display: flex; gap: 18px; align-items: center; background: rgba(255,179,71,.03);
@@ -133,6 +145,9 @@
     @media (prefers-reduced-motion: reduce) {
         .ch .ticker span, .topbar .dot, .soon .staticfx { animation: none; }
         .ch { transition: none; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .ch .screen img { animation: none; }
+        .topbar::after { animation: none; display: none; }
     }
 </style>
 </head>
@@ -211,5 +226,16 @@
         <a href="https://bkauffman423.github.io/">Return to your home universe ↩</a>
     </footer>
 </div>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+    }, { threshold: .1 });
+    document.querySelectorAll('.guide-head, .channels .ch, .notice').forEach(function (el, i) {
+        el.classList.add('reveal'); el.style.transitionDelay = (i % 4) * 90 + 'ms'; rio.observe(el);
+    });
+})();
+</script>
 </body>
 </html>

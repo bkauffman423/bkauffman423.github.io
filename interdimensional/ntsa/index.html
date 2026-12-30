@@ -36,7 +36,9 @@
         content: 'NATIONAL TRAMPOLINE SAFETY ADMINISTRATION ★';
         position: absolute; inset: 0; border-radius: 50%;
         font-size: 5.1px; letter-spacing: 1.6px; color: var(--gold); font-family: var(--sans);
+        animation: seal-spin 60s linear infinite;
     }
+    @keyframes seal-spin { to { transform: rotate(360deg); } }
     .mast .titles h1 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; letter-spacing: .01em; }
     .mast .titles .sub { font-size: .8rem; color: #b9c6da; margin-top: 3px; letter-spacing: .04em; }
     .mast .search { margin-left: auto; display: flex; }
@@ -104,6 +106,33 @@
     .adm .n { font-weight: 700; font-family: var(--serif); }
     .adm .t { font-size: .78rem; color: var(--dim); margin-top: 4px; }
 
+    /* — flair: reveal, photo bands, parallax — */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .photo-band { position: relative; margin: 34px 0 6px; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+    .photo-band img { width: 100%; display: block; transition: transform 6s ease; }
+    .photo-band:hover img { transform: scale(1.04); }
+    .photo-band figcaption {
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 22px 14px; color: #fff;
+        background: linear-gradient(transparent, rgba(17,40,77,.92)); font-size: .82rem; letter-spacing: .02em;
+    }
+    .photo-band figcaption b { color: var(--gold); }
+    .quote-band {
+        margin: 0 0 8px; border-radius: 10px; min-height: 300px; display: flex; align-items: center; justify-content: center; text-align: center;
+        background: linear-gradient(rgba(17,40,77,.55), rgba(17,40,77,.75)), url('img/ntsa-dawn.png') center/cover fixed;
+    }
+    .quote-band blockquote { max-width: 640px; padding: 30px 24px; }
+    .quote-band q { font-family: var(--serif); font-size: 1.6rem; color: #fff; line-height: 1.35; display: block; }
+    .quote-band cite { display: block; margin-top: 14px; color: var(--gold); font-style: normal; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+    .split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; align-items: start; }
+    .split .imgcard { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .split .imgcard img { width: 100%; display: block; transition: transform .8s ease; }
+    .split .imgcard:hover img { transform: scale(1.05); }
+    .split .imgcard .cap { font-size: .74rem; color: var(--dim); padding: 10px 14px; background: var(--wash); }
+    .std { transition: box-shadow .3s ease, transform .3s ease; }
+    .std:hover { box-shadow: 0 8px 22px rgba(17,40,77,.10); transform: translateY(-2px); }
+    @media (max-width: 800px) { .split { grid-template-columns: 1fr; } .quote-band { background-attachment: scroll; } }
+
     footer { background: var(--navy); color: #b9c6da; margin-top: 40px; }
     footer .in { max-width: 1100px; margin: 0 auto; padding: 40px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 26px; font-size: .84rem; }
     footer h4 { color: #fff; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
@@ -115,6 +144,11 @@
     .foot-bar a { display: inline; }
 
     @media (max-width: 640px) { .mast .search { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .seal::after { animation: none; }
+        .photo-band img, .split .imgcard img { transition: none; }
+    }
 </style>
 </head>
 <body>
@@ -162,16 +196,28 @@
         <div class="stat"><div class="n" data-n="98">0</div><div class="l">Compliance rate %</div></div>
         <div class="stat"><div class="n" data-n="0">0</div><div class="l">Unlogged bounces (2026)</div></div>
     </div>
+    <figure class="photo-band">
+        <img src="img/ntsa-dawn.png" alt="Federal inspector examining a trampoline safety net at dawn" loading="lazy">
+        <figcaption><b>FIELD OPERATIONS</b> — A certified inspector conducts the 05:40 pre-opening net check at Regional Facility 9. All inspections are completed before sunrise, per civic bouncing ordinance.</figcaption>
+    </figure>
 </section>
 
 <section id="standards">
     <div class="eyebrow">Uniform Bounce Code</div>
     <h3 class="sec">Current federal standards</h3>
     <p class="lede">Select a standard to view its summary. Full text of every standard is available in print, in triplicate, at any regional office.</p>
+    <div class="split">
+    <div>
     <div class="std"><button>Standard 114-B — Mandatory Landing Geometry <span class="plus">+</span></button><div class="body">All operators must maintain landing zones capable of receiving a flat, symmetrical contact of any body part, in any order, though feet-first remains the strongly encouraged civic norm. Landing on the trampoline is required. Landing near the trampoline is not. Landing <em>on the trampoline, technically, mostly</em> is grounds for administrative review.</div></div>
     <div class="std"><button>Standard 88-C — Spring Tension & Audible Squeak Threshold <span class="plus">+</span></button><div class="body">Springs shall be tensioned to a uniform 40–55 Hz bounce response. Springs exhibiting squeak above 62 dB shall be lubricated, replaced, or formally petitioned for exemption under the Rusty but Loyal provision (1987).</div></div>
     <div class="std"><button>Standard 201-F — Prohibited Rotations <span class="plus">+</span></button><div class="body">Full rotations are permitted only by Class-2 rated bounce operators. The term "cork" is not recognized in federal bounce nomenclature and its use on certified premises triggers a noise complaint by default.</div></div>
     <div class="std"><button>Standard 7-A — Net Enclosure Load, Optimism Included <span class="plus">+</span></button><div class="body">Enclosure nets must withstand 300 lbs of peak impact plus a reasonable allowance for optimism. Operators are reminded that nets are safety devices, not goals. Net-adjacent celebrations are covered under Standard 114-B.</div></div>
+    </div>
+    <figure class="imgcard">
+        <img src="img/ntsa-spring.png" alt="Spring under calibration in the federal metrology laboratory" loading="lazy">
+        <figcaption>SPRING 4471-C UNDER CALIBRATION — Federal Metrology Laboratory. Springs certified at 40–55 Hz are fitted with a gold tamper-evident tag; springs outside tolerance are retired with honors.</figcaption>
+    </figure>
+    </div>
 </section>
 
 <section id="lookup">
@@ -187,6 +233,11 @@
         <div id="lookup-out"></div>
     </div>
 </section>
+
+<section class="quote-band" aria-label="Administrator's quote"><blockquote>
+    <q>Gravity is a partner, not an adversary. Our job is to make sure the partnership is documented.</q>
+    <cite>Administrator H. A. Bouncefield · Address to the Bounce Corps, 2021</cite>
+</blockquote></section>
 
 <section id="bulletins">
     <div class="eyebrow">Safety Communications</div>
@@ -232,6 +283,14 @@
 <script>
 (function () {
     'use strict';
+    // scroll reveals
+    var rio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('main > section > *:not(script), main > section.quote-band blockquote').forEach(function (el) {
+        el.classList.add('reveal'); rio.observe(el);
+    });
+
     // animated counters
     var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {

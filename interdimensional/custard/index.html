@@ -117,8 +117,42 @@
     footer .in span { margin-right: auto; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; }
     footer a { text-decoration: none; } footer a:hover { color: var(--gold); }
 
-    @media (max-width: 860px) { .hero .in, .radar-wrap { grid-template-columns: 1fr; } }
-    @media (prefers-reduced-motion: reduce) { .ticker span { animation: none; } }
+    /* — flair: reveals, banners, thumbs, parallax — */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .week-banner { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 22px; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+    .week-banner img { width: 100%; display: block; transition: transform 6s ease; }
+    .week-banner:hover img { transform: scale(1.05); }
+    .week-banner .tagline {
+        position: absolute; inset: auto 0 0 0; padding: 34px 22px 14px;
+        background: linear-gradient(transparent, rgba(43,22,48,.92));
+        font-family: var(--serif); font-size: 1.05rem; color: #fff;
+    }
+    .week-banner .tagline b { color: var(--custard); }
+    .adv.with-thumb { align-items: stretch; }
+    .adv.with-thumb .thumb { flex: 0 0 110px; border-radius: 10px; overflow: hidden; align-self: center; }
+    .adv.with-thumb .thumb img { width: 100%; height: 110px; object-fit: cover; display: block; transition: transform .8s ease; }
+    .adv.with-thumb .thumb:hover img { transform: scale(1.08); }
+    .obs-band {
+        border-radius: 16px; min-height: 320px; margin-bottom: 26px; display: flex; align-items: center;
+        background: linear-gradient(90deg, rgba(43,22,48,.88), rgba(43,22,48,.25)), url('img/custard-observatory.png') center/cover fixed;
+    }
+    .obs-band .txt { max-width: 460px; padding: 34px; }
+    .obs-band .txt h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 8px; }
+    .obs-band .txt p { color: #e4d6ec; line-height: 1.7; font-size: .95rem; }
+    .sci .p { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .sci .p:hover { transform: translateY(-5px); border-color: rgba(232,180,90,.5); box-shadow: 0 16px 36px rgba(0,0,0,.4); }
+    .day:hover { box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+    .hero h1 em { background: linear-gradient(120deg, var(--custard), #fff8ea, var(--custard)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: shimmer 6s ease-in-out infinite; }
+    @keyframes shimmer { 0%,100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+
+    @media (max-width: 860px) { .hero .in, .radar-wrap { grid-template-columns: 1fr; } .adv.with-thumb { flex-direction: column; } .adv.with-thumb .thumb { flex: none; width: 100%; } .adv.with-thumb .thumb img { height: 160px; } .obs-band { background-attachment: scroll; } }
+    @media (prefers-reduced-motion: reduce) {
+        .ticker span { animation: none; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .hero h1 em { animation: none; }
+        .week-banner img, .adv.with-thumb .thumb img { transition: none; }
+    }
 </style>
 </head>
 <body>
@@ -177,6 +211,10 @@
     <div class="eyebrow">Extended Outlook</div>
     <h2 class="sec">Seven-day dessert forecast</h2>
     <p class="lede">Select a day for the full discussion from the forecasting desk.</p>
+    <figure class="week-banner">
+        <img src="img/custard-meringue.png" alt="Vast meringue cloud peaks over a coastline at golden hour" loading="lazy">
+        <figcaption class="tagline"><b>SATURDAY'S MERINGUE FRONT, PROJECTED</b> — peak fluffiness 14:00. Photography conditions: exceptional. Hair: temporary.</figcaption>
+    </figure>
     <div class="week" id="weekGrid"></div>
     <div id="daydetail"></div>
 </section>
@@ -184,7 +222,7 @@
 <section id="advisories" style="padding-top:20px;">
     <div class="eyebrow">Active Products</div>
     <h2 class="sec">Advisories, watches &amp; warnings</h2>
-    <div class="adv"><span class="sev red">WARNING</span><p><b>Soufflé Collapse Warning</b> — The northeastern ridges remain under warning for a third consecutive week. Residents are advised that the soufflé "will rise" as promised, in 1991.</p></div>
+    <div class="adv with-thumb"><span class="sev red">WARNING</span><div class="thumb"><img src="img/custard-caramel.png" alt="Close-up satellite view of a caramel cyclone" loading="lazy"></div><p><b>Soufflé Collapse Warning</b> — The northeastern ridges remain under warning for a third consecutive week. Residents are advised that the soufflé "will rise" as promised, in 1991.</p></div>
     <div class="adv"><span class="sev gold">ADVISORY</span><p><b>Caramel Advisory</b> — Southern basins will experience glazed, unforgeable surfaces after midnight. Travel with syrup-rated tires. Do not wear sandals with ambitions.</p></div>
     <div class="adv"><span class="sev mint">OUTLOOK</span><p><b>Meringue front</b> — Crossing the coast by noon with peak fluffiness at 14:00. Ideal conditions for photography, meringue, and mild elation.</p></div>
 </section>
@@ -192,6 +230,10 @@
 <section id="science" style="padding-top:20px;">
     <div class="eyebrow">The Forecasting Desk</div>
     <h2 class="sec">Our scientists</h2>
+    <div class="obs-band"><div class="txt">
+        <h3>The Port Custard Observatory</h3>
+        <p>Our brass-dish dome has maintained a continuous dessert-radar record since 1958 — every custard front, every caramel incursion, all of it logged, all of it edible in principle. Tours are offered the first Sunday of each month, weather permitting, dessert mandatory.</p>
+    </div></div>
     <div class="sci">
         <div class="p"><div class="av">🥄</div><div class="n">Dr. Beatrice Puddington</div><div class="t">Chief Meteorologist, Custard Division</div><p>Thirty-one years tracking custard fronts. Named the 2019 Warm Drizzle after her. Does not drink the forecasts.</p></div>
         <div class="p"><div class="av">🧇</div><div class="n">Prof. Amos Waffle</div><div class="t">Director, High-Pressure Gridiron Studies</div><p>Invented the waffle-iron isobar. Argues that all pressure systems are secretly breakfast. Publications in triplicate.</p></div>
@@ -222,6 +264,14 @@
 (function () {
     'use strict';
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // scroll reveals
+    var rio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('main > section > *:not(script)').forEach(function (el) {
+        el.classList.add('reveal'); rio.observe(el);
+    });
 
     /* ---------- radar canvas ---------- */
     var cv = document.getElementById('radarCanvas'), ctx = cv.getContext('2d');

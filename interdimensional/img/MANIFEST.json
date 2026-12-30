@@ -12,5 +12,40 @@
   "model": "Seedream 5.5",
   "source": "chatplayground",
   "date": "2026-12-29T18:20:34"
+ },
+ "ntsa-spring": {
+  "file": "ntsa-spring.png",
+  "prompt": "Macro documentary photograph inside a federal metrology laboratory: a gloved technician inspecting a single steel trampoline spring mounted on a brass calibration rig, calipers and gauges on a dark bench, warm focused task lighting, deep navy and gold palette, shallow depth of field, professional government brochure photography, crisp detail, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T18:36:27"
+ },
+ "ntsa-dawn": {
+  "file": "ntsa-dawn.png",
+  "prompt": "Documentary photograph at dawn: a federal safety inspector in a high-visibility vest seen from behind, clipboard in hand, examining the safety net of a large outdoor trampoline on a misty field, warm floodlight glow against a blue pre-dawn sky, long shadows, cinematic muted blue and gold palette, professional government brochure photography, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T18:36:27"
+ },
+ "custard-caramel": {
+  "file": "custard-caramel.png",
+  "prompt": "Extreme close-up satellite view of a swirling caramel cyclone: glossy amber ribbons spiraling into a clear eye, whipped cream cloud bands studded with glowing gold sparks, deep syrup-dark ocean below, dramatic rim lighting, rich appetizing dessert palette, hyper-detailed, cinematic, no text, no labels, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T18:36:28"
+ },
+ "custard-observatory": {
+  "file": "custard-observatory.png",
+  "prompt": "A grand vintage observatory dome with a polished brass radar dish, perched on a coastal cliff at golden hour, soft whipped-cream clouds in a warm amber sky, cream-colored stone walls, professional architectural photography, rich dessert-toned palette, cinematic light, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T18:36:28"
+ },
+ "custard-meringue": {
+  "file": "custard-meringue.png",
+  "prompt": "Photograph of vast white meringue cloud peaks rising over a calm coastline at golden hour, piped swirl shapes with softly toasted tips, warm sunlight, gentle sea below, hyperreal skies, dreamy and appetizing, cinematic wide composition, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T18:36:29"
  }
 }
