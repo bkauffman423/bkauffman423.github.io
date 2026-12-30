@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Trampoline Safety Administration | Official Agency of the Bureau of Civic Recreation</title>
+<meta name="description" content="The federal authority on recreational vertical oscillation. Certification, standards, bulletins, and public safety resources.">
+<style>
+    /* NTSA v=20261229a — official federal design language, self-contained */
+    :root {
+        --navy: #11284d; --navy-2: #1b3a66; --red: #b31942;
+        --ink: #1c2330; --dim: #56606f; --paper: #ffffff; --wash: #f4f6f9; --line: #d8dee7;
+        --gold: #c9a227;
+        --serif: Georgia, 'Times New Roman', serif;
+        --sans: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+
+    /* official banner */
+    .gov-banner { background: var(--wash); font-size: .78rem; color: var(--dim); padding: 7px 22px; border-bottom: 1px solid var(--line); }
+    .gov-banner .in { max-width: 1100px; margin: 0 auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .gov-banner b { color: var(--ink); font-weight: 600; }
+
+    header.mast { background: var(--navy); color: #fff; }
+    .mast .in { max-width: 1100px; margin: 0 auto; padding: 22px; display: flex; align-items: center; gap: 18px; }
+    .seal {
+        width: 66px; height: 66px; border-radius: 50%; flex: 0 0 auto; position: relative;
+        background: radial-gradient(circle, var(--navy-2) 58%, var(--gold) 58% 66%, var(--navy-2) 66% 72%, var(--gold) 72% 76%, transparent 76%);
+        border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,.18);
+        display: flex; align-items: center; justify-content: center;
+    }
+    .seal::before { content: '⭑'; color: var(--gold); font-size: 1.5rem; }
+    .seal::after {
+        content: 'NATIONAL TRAMPOLINE SAFETY ADMINISTRATION ★';
+        position: absolute; inset: 0; border-radius: 50%;
+        font-size: 5.1px; letter-spacing: 1.6px; color: var(--gold); font-family: var(--sans);
+    }
+    .mast .titles h1 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; letter-spacing: .01em; }
+    .mast .titles .sub { font-size: .8rem; color: #b9c6da; margin-top: 3px; letter-spacing: .04em; }
+    .mast .search { margin-left: auto; display: flex; }
+    .mast .search input { padding: 9px 12px; border: 1px solid #47608a; border-right: 0; border-radius: 4px 0 0 4px; font-size: .85rem; width: 210px; background: #17325c; color: #fff; }
+    .mast .search input::placeholder { color: #8fa3c2; }
+    .mast .search button { padding: 9px 14px; background: var(--gold); color: var(--navy); border: 0; border-radius: 0 4px 4px 0; font-weight: 700; cursor: pointer; }
+
+    nav.main { background: var(--navy-2); border-top: 1px solid #2c4d7e; }
+    nav.main .in { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; }
+    nav.main a { color: #dbe4f0; text-decoration: none; padding: 13px 18px; font-size: .86rem; font-weight: 600; letter-spacing: .02em; border-bottom: 3px solid transparent; }
+    nav.main a:hover, nav.main a.hl { border-bottom-color: var(--gold); color: #fff; background: rgba(255,255,255,.05); }
+
+    .hero { background: linear-gradient(rgba(17,40,77,.82), rgba(17,40,77,.9)), url('img/ntsa-hero.png') center/cover; color: #fff; padding: 74px 22px; text-align: center; }
+    .hero .in { max-width: 800px; margin: 0 auto; }
+    .hero h2 { font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.2; }
+    .hero p { color: #c8d4e6; margin: 18px auto 30px; max-width: 640px; line-height: 1.7; }
+    .hero .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 26px; border-radius: 4px; font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .btn.gold { background: var(--gold); color: var(--navy); }
+    .btn.ghost { border: 1.5px solid #92a7c7; color: #fff; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .18em; color: var(--red); text-transform: uppercase; margin-bottom: 10px; }
+    h3.sec { font-family: var(--serif); font-size: 1.7rem; margin-bottom: 8px; }
+    .lede { color: var(--dim); max-width: 720px; line-height: 1.7; margin-bottom: 30px; }
+
+    /* stat strip */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; }
+    .stat { background: var(--wash); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 6px; padding: 20px 18px; text-align: center; }
+    .stat .n { font-family: var(--serif); font-size: 2rem; color: var(--navy); font-weight: 700; }
+    .stat .l { font-size: .78rem; color: var(--dim); margin-top: 6px; letter-spacing: .04em; text-transform: uppercase; }
+
+    /* standards accordion */
+    .std { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; overflow: hidden; }
+    .std > button { width: 100%; text-align: left; background: #fff; border: 0; padding: 16px 18px; font-size: .95rem; font-weight: 700; color: var(--navy); cursor: pointer; display: flex; align-items: center; gap: 12px; font-family: var(--sans); }
+    .std > button::before { content: '§'; color: var(--gold); font-family: var(--serif); font-size: 1.1rem; }
+    .std > button .plus { margin-left: auto; color: var(--dim); font-weight: 400; }
+    .std .body { display: none; padding: 0 18px 18px; color: var(--dim); font-size: .9rem; line-height: 1.75; }
+    .std.open .body { display: block; }
+    .std.open > button { background: var(--wash); }
+
+    /* lookup tool */
+    .lookup { background: var(--wash); border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
+    .lookup label { font-weight: 700; font-size: .9rem; display: block; margin-bottom: 8px; }
+    .lookup .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .lookup input { flex: 1; min-width: 220px; padding: 11px 14px; border: 1px solid #b8c2d0; border-radius: 4px; font-size: .92rem; }
+    .lookup button { padding: 11px 22px; background: var(--navy); color: #fff; border: 0; border-radius: 4px; font-weight: 700; cursor: pointer; }
+    #lookup-out { margin-top: 16px; font-size: .9rem; }
+    .rec { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 14px 16px; margin-top: 10px; }
+    .rec .id { font-size: .72rem; color: var(--dim); font-family: Consolas, monospace; }
+    .rec b { color: var(--navy); }
+    .rec .ok { color: #1a7a3c; font-weight: 700; } .rec .exp { color: var(--red); font-weight: 700; }
+
+    /* bulletins */
+    .bulletin { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--line); align-items: baseline; }
+    .bulletin .code { font-family: Consolas, monospace; font-size: .74rem; color: #fff; background: var(--red); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+    .bulletin .code.info { background: var(--navy); }
+    .bulletin p { color: var(--dim); font-size: .9rem; line-height: 1.6; }
+    .bulletin b { color: var(--ink); }
+
+    .adm { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+    .adm .p { text-align: center; padding: 18px 12px; }
+    .adm .av { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 12px; background: var(--wash); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+    .adm .n { font-weight: 700; font-family: var(--serif); }
+    .adm .t { font-size: .78rem; color: var(--dim); margin-top: 4px; }
+
+    footer { background: var(--navy); color: #b9c6da; margin-top: 40px; }
+    footer .in { max-width: 1100px; margin: 0 auto; padding: 40px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 26px; font-size: .84rem; }
+    footer h4 { color: #fff; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+    footer a { color: #b9c6da; text-decoration: none; display: block; padding: 3px 0; }
+    footer a:hover { color: var(--gold); }
+    .foot-bar { border-top: 1px solid #2c4d7e; font-size: .76rem; }
+    .foot-bar .in { padding: 16px 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .foot-bar .in span { margin-right: auto; }
+    .foot-bar a { display: inline; }
+
+    @media (max-width: 640px) { .mast .search { display: none; } }
+</style>
+</head>
+<body>
+<div class="gov-banner"><div class="in">
+    🏛 An official website of the <b>Bureau of Civic Recreation</b>. All bounces are monitored, logged, and respected.
+</div></div>
+
+<header class="mast">
+    <div class="in">
+        <div class="seal"></div>
+        <div class="titles">
+            <h1>National Trampoline Safety Administration</h1>
+            <div class="sub">BUREAU OF CIVIC RECREATION · EST. 1971 · "ALWAYS LAND FLAT"</div>
+        </div>
+        <form class="search" onsubmit="return false"><input placeholder="Search ntsa.gov" aria-label="Search"><button>Search</button></form>
+    </div>
+</header>
+
+<nav class="main"><div class="in">
+    <a href="#mission">Mission</a>
+    <a href="#standards">Standards</a>
+    <a href="#lookup">Certification Lookup</a>
+    <a href="#bulletins">Bulletins</a>
+    <a href="#leadership">Leadership</a>
+    <a class="hl" href="#report">Report a Bounce</a>
+</div></nav>
+
+<div class="hero"><div class="in">
+    <h2>Recreational Vertical Oscillation,<br>Safely Supervised</h2>
+    <p>The NTSA sets and enforces the federal standards governing all trampolines, mini-trampolines, competition rigs, and municipal bounce surfaces — because gravity is unregulated, and someone has to balance the equation.</p>
+    <div class="btns">
+        <a class="btn gold" href="#lookup">Verify a Certified Operator</a>
+        <a class="btn ghost" href="#standards">Read Standard 114-B</a>
+    </div>
+</div></div>
+
+<main>
+<section id="mission">
+    <div class="eyebrow">Our Mission</div>
+    <h3 class="sec">Every bounce, accounted for.</h3>
+    <p class="lede">Since 1971, the NTSA has certified operators, inspected surfaces, and published the Uniform Bounce Code — the world's most thoroughly footnoted document. We do not oppose bouncing. We oppose <em>unmeasured</em> bouncing.</p>
+    <div class="stats">
+        <div class="stat"><div class="n" data-n="41208">0</div><div class="l">Certified operators</div></div>
+        <div class="stat"><div class="n" data-n="1207441">0</div><div class="l">Springs inspected</div></div>
+        <div class="stat"><div class="n" data-n="98">0</div><div class="l">Compliance rate %</div></div>
+        <div class="stat"><div class="n" data-n="0">0</div><div class="l">Unlogged bounces (2026)</div></div>
+    </div>
+</section>
+
+<section id="standards">
+    <div class="eyebrow">Uniform Bounce Code</div>
+    <h3 class="sec">Current federal standards</h3>
+    <p class="lede">Select a standard to view its summary. Full text of every standard is available in print, in triplicate, at any regional office.</p>
+    <div class="std"><button>Standard 114-B — Mandatory Landing Geometry <span class="plus">+</span></button><div class="body">All operators must maintain landing zones capable of receiving a flat, symmetrical contact of any body part, in any order, though feet-first remains the strongly encouraged civic norm. Landing on the trampoline is required. Landing near the trampoline is not. Landing <em>on the trampoline, technically, mostly</em> is grounds for administrative review.</div></div>
+    <div class="std"><button>Standard 88-C — Spring Tension & Audible Squeak Threshold <span class="plus">+</span></button><div class="body">Springs shall be tensioned to a uniform 40–55 Hz bounce response. Springs exhibiting squeak above 62 dB shall be lubricated, replaced, or formally petitioned for exemption under the Rusty but Loyal provision (1987).</div></div>
+    <div class="std"><button>Standard 201-F — Prohibited Rotations <span class="plus">+</span></button><div class="body">Full rotations are permitted only by Class-2 rated bounce operators. The term "cork" is not recognized in federal bounce nomenclature and its use on certified premises triggers a noise complaint by default.</div></div>
+    <div class="std"><button>Standard 7-A — Net Enclosure Load, Optimism Included <span class="plus">+</span></button><div class="body">Enclosure nets must withstand 300 lbs of peak impact plus a reasonable allowance for optimism. Operators are reminded that nets are safety devices, not goals. Net-adjacent celebrations are covered under Standard 114-B.</div></div>
+</section>
+
+<section id="lookup">
+    <div class="eyebrow">Public Registry</div>
+    <h3 class="sec">Certified operator lookup</h3>
+    <p class="lede">Search the national registry of certified bounce operators by name, city, or certificate number.</p>
+    <div class="lookup">
+        <label for="opsearch">Search the registry</label>
+        <div class="row">
+            <input id="opsearch" placeholder='Try: "Sunnyvale", "H. A. Bouncefield", "NTSA-4471"'>
+            <button id="opgo">Search</button>
+        </div>
+        <div id="lookup-out"></div>
+    </div>
+</section>
+
+<section id="bulletins">
+    <div class="eyebrow">Safety Communications</div>
+    <h3 class="sec">Recent bulletins</h3>
+    <div class="bulletin"><span class="code">24-19</span><p><b>Spring Tension Advisory.</b> Operators in the Central Basin report humidity-driven squeak exceedances. Lubrication stations have been deployed to 40 regional offices. Bring your own spring; we provide the solemnity.</p></div>
+    <div class="bulletin"><span class="code info">24-17</span><p><b>New certification cycle opens spring.</b> The written exam now includes the section on Net Adjacent Celebrations. Study materials are printed on trampoline-grade paper and will not bounce.</p></div>
+    <div class="bulletin"><span class="code info">24-12</span><p><b>Nomenclature reminder.</b> "Bounce" (verb/noun) remains the approved federal term. "Yeet," "airplane," and "the floor is lava" are not recognized in inspection reports and are grounds for raised eyebrow.</p></div>
+    <div class="bulletin"><span class="code">24-04</span><p><b>Multi-bounce incident review.</b> A review of 1,207 synchronized bounce events confirms perfect synchronization in 0 cases. Synchronization is therefore classified as aspirational and is not, repeat, <b>not</b> a safety standard.</p></div>
+</section>
+
+<section id="leadership">
+    <div class="eyebrow">Agency Leadership</div>
+    <h3 class="sec">Office of the Administrator</h3>
+    <div class="adm">
+        <div class="p"><div class="av">🪂</div><div class="n">H. A. Bouncefield</div><div class="t">Administrator, appointed 2019<br>"Gravity is a partner, not an adversary."</div></div>
+        <div class="p"><div class="av">📐</div><div class="n">Dr. Lena Platform</div><div class="t">Chief of Standards<br>Author, Uniform Bounce Code, 3rd ed.</div></div>
+        <div class="p"><div class="av">🔔</div><div class="n">O. M. Squeakworth</div><div class="t">Director, Spring Acoustics<br>Retains 4,000 spring recordings for court.</div></div>
+        <div class="p"><div class="av">🗂️</div><div class="n">The Filing Clerk</div><div class="t">Position permanent, name withheld<br>Processes all Form 114-B/7 in triplicate.</div></div>
+    </div>
+</section>
+
+<section id="report" style="border-bottom:none;">
+    <div class="eyebrow">Public Participation</div>
+    <h3 class="sec">Report a bounce</h3>
+    <p class="lede">Witnessed an uncertified bounce, a prohibited rotation, or a spring of suspicious quietness? All reports are reviewed within 14 business days and answered in triplicate.</p>
+    <a class="btn gold" href="#" onclick="document.getElementById('lookup').scrollIntoView();return false;">File Form 114-R (online intake)</a>
+</section>
+</main>
+
+<footer>
+    <div class="in">
+        <div><h4>About NTSA</h4><a href="#mission">Mission</a><a href="#leadership">Leadership</a><a href="#">Budget &amp; Triplicate</a><a href="#">Careers (feet-first)</a></div>
+        <div><h4>Standards</h4><a href="#standards">Uniform Bounce Code</a><a href="#lookup">Operator Registry</a><a href="#bulletins">Bulletins</a><a href="#">Squeak Exemptions</a></div>
+        <div><h4>Public</h4><a href="#report">Report a Bounce</a><a href="#">Certification Exam</a><a href="#">Regional Offices</a><a href="#">FOIA (spring records)</a></div>
+        <div><h4>Network</h4><a href="../../">Neon Nexus</a><a href="../">Interdimensional Internet</a></div>
+    </div>
+    <div class="foot-bar"><div class="in">
+        <span>© Bureau of Civic Recreation · An official website of Universe 312-C</span>
+        <a href="#">Accessibility</a><a href="#">Plain Bounce</a><a href="#">Privacy (logged)</a>
+    </div></div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+    // animated counters
+    var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var el = e.target, target = +el.dataset.n, t0 = null;
+            function step(t) {
+                if (!t0) t0 = t;
+                var k = Math.min(1, (t - t0) / 1400);
+                el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString();
+                if (k < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            io.unobserve(el);
+        });
+    }, { threshold: .4 });
+    document.querySelectorAll('.stat .n').forEach(function (n) { io.observe(n); });
+
+    // accordions
+    document.querySelectorAll('.std > button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var s = b.parentElement, open = s.classList.contains('open');
+            document.querySelectorAll('.std.open').forEach(function (o) { o.classList.remove('open'); o.querySelector('.plus').textContent = '+'; });
+            if (!open) { s.classList.add('open'); b.querySelector('.plus').textContent = '–'; }
+        });
+    });
+
+    // registry lookup
+    var OPS = [
+        { id: 'NTSA-4471', name: 'H. A. Bouncefield Bounce Emporium', city: 'Sacramento, 312-C', status: 'Certified', exp: '2028-04-01' },
+        { id: 'NTSA-1140', name: 'Sunnyvale Recreation & Spring Co.', city: 'Sunnyvale, 312-C', status: 'Certified', exp: '2027-11-15' },
+        { id: 'NTSA-8802', name: 'Little Bouncers of the Southern Basin', city: 'Port Custard, 312-C', status: 'Expired', exp: '2025-06-30' },
+        { id: 'NTSA-2019', name: 'Competitive Oscillation Club No. 9', city: 'Denver Annex, 312-C', status: 'Certified', exp: '2029-01-20' },
+        { id: 'NTSA-6634', name: 'Grandma Platform\u2019s Backyard (Provisional)', city: 'Undisclosed', status: 'Certified', exp: '2027-08-08' }
+    ];
+    function render(list) {
+        var out = document.getElementById('lookup-out');
+        if (!list.length) { out.innerHTML = '<div class="rec">No operators match. The Administration regrets this. Try a broader query, or file Form 114-Q in triplicate.</div>'; return; }
+        out.innerHTML = list.map(function (o) {
+            return '<div class="rec"><span class="' + (o.status === 'Certified' ? 'ok' : 'exp') + '">' + (o.status === 'Certified' ? '● CERTIFIED' : '● EXPIRED') + '</span> — <b>' + o.name + '</b><br>' + o.city + ' · expires ' + o.exp + ' <span class="id">' + o.id + '</span></div>';
+        }).join('');
+    }
+    document.getElementById('opgo').addEventListener('click', function () {
+        var q = document.getElementById('opsearch').value.trim().toLowerCase();
+        render(!q ? OPS : OPS.filter(function (o) { return (o.name + ' ' + o.city + ' ' + o.id).toLowerCase().indexOf(q) > -1; }));
+    });
+    document.getElementById('opsearch').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('opgo').click(); });
+    render([]);
+})();
+</script>
+</body>
+</html>

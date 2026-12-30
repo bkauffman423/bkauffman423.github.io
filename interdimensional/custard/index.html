@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Custard Weather Service — Forecasting Dessert Atmospheres Since 1958</title>
+<meta name="description" content="The continent's premier forecasting institute for dessert meteorology: waffle highs, custard fronts, meringue advisories, and caramel emergencies.">
+<style>
+    /* CCWS v=20261229a — dessert meteorology institute, self-contained */
+    :root {
+        --plum: #2b1630; --plum-2: #3a1f42; --ink: #f2e9f5;
+        --cream: #fdf6ec; --cream-ink: #3d2b45;
+        --gold: #e8b45a; --caramel: #c97b3d; --custard: #f5d08a; --berry: #d4527e; --mint: #7fd1ae;
+        --line: rgba(232, 180, 90, .18);
+        --serif: 'Iowan Old Style', Georgia, serif;
+        --sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+        --mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--plum); color: var(--ink); }
+    a { color: inherit; }
+
+    /* advisory ticker */
+    .ticker { background: var(--caramel); color: #2b1630; font-size: .78rem; font-weight: 700; letter-spacing: .04em; padding: 8px 0; overflow: hidden; white-space: nowrap; }
+    .ticker span { display: inline-block; animation: crawl 34s linear infinite; }
+    @keyframes crawl { from { transform: translateX(30vw); } to { transform: translateX(-110%); } }
+
+    header { position: sticky; top: 0; z-index: 30; background: rgba(43,22,48,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    header .in { max-width: 1120px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; gap: 14px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 1.08rem; letter-spacing: .02em; text-decoration: none; }
+    .logo .mk { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--custard), var(--caramel) 70%); box-shadow: 0 0 14px rgba(232,180,90,.35); position: relative; }
+    .logo .mk::after { content: ''; position: absolute; inset: -6px -14px auto 6px; top: -4px; width: 26px; height: 12px; border-radius: 50%; background: rgba(253,246,236,.85); }
+    .logo small { display: block; font-family: var(--mono); font-size: .58rem; color: var(--gold); letter-spacing: .22em; font-weight: 400; }
+    nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a { text-decoration: none; font-size: .84rem; padding: 8px 12px; border-radius: 6px; color: #d9c7e2; }
+    nav a:hover { background: rgba(232,180,90,.12); color: var(--gold); }
+
+    .hero { position: relative; overflow: hidden; }
+    .hero .bg { position: absolute; inset: 0; background: linear-gradient(rgba(43,22,48,.75), rgba(43,22,48,.94)), url('img/custard-hero.png') center/cover; }
+    .hero .in { position: relative; max-width: 1120px; margin: 0 auto; padding: 84px 22px 70px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+    .hero .kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .26em; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.12; font-weight: 700; }
+    .hero h1 em { color: var(--custard); font-style: italic; }
+    .hero p { color: #d9c7e2; margin: 20px 0 30px; line-height: 1.75; max-width: 520px; }
+
+    /* today card */
+    .today { background: rgba(253,246,236,.05); border: 1px solid var(--line); border-radius: 16px; padding: 26px; backdrop-filter: blur(6px); }
+    .today .lab { font-family: var(--mono); font-size: .68rem; letter-spacing: .2em; color: var(--gold); }
+    .today .temp { font-family: var(--serif); font-size: 3.4rem; line-height: 1; margin: 8px 0 2px; }
+    .today .cond { color: var(--custard); font-weight: 600; }
+    .today .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 18px; font-size: .84rem; }
+    .today .grid div { border-top: 1px solid var(--line); padding-top: 8px; }
+    .today .grid .k { color: #b9a4c4; font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; }
+    .today .grid .v { font-family: var(--mono); margin-top: 2px; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 64px 0; }
+    .eyebrow { font-family: var(--mono); font-size: .7rem; letter-spacing: .26em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+    h2.sec { font-family: var(--serif); font-size: 1.9rem; margin-bottom: 6px; }
+    .lede { color: #cbb8d4; max-width: 680px; line-height: 1.7; margin-bottom: 30px; }
+
+    /* radar */
+    .radar-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    .radar { position: relative; border: 1px solid var(--line); border-radius: 16px; background: #200f24; overflow: hidden; aspect-ratio: 1; }
+    .radar canvas { width: 100%; height: 100%; display: block; }
+    .radar .cap { position: absolute; bottom: 10px; left: 12px; font-family: var(--mono); font-size: .66rem; color: var(--gold); letter-spacing: .12em; }
+    .radar .sweepnote { position: absolute; top: 10px; right: 12px; font-family: var(--mono); font-size: .62rem; color: #b9a4c4; }
+    .legend { background: rgba(253,246,236,.04); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+    .legend h3 { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 14px; }
+    .legend .row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: .88rem; }
+    .legend .row:last-child { border-bottom: 0; }
+    .legend .sw { width: 26px; height: 12px; border-radius: 6px; flex: 0 0 auto; }
+    .legend .row b { color: var(--custard); }
+    .legend .row .r { margin-left: auto; font-family: var(--mono); font-size: .74rem; color: #b9a4c4; }
+
+    /* 7-day */
+    .week { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; }
+    .day { background: rgba(253,246,236,.045); border: 1px solid var(--line); border-radius: 12px; padding: 16px 12px; text-align: center; cursor: pointer; transition: transform .25s ease, border-color .25s; }
+    .day:hover { transform: translateY(-4px); border-color: rgba(232,180,90,.5); }
+    .day.sel { border-color: var(--gold); background: rgba(232,180,90,.1); }
+    .day .d { font-family: var(--mono); font-size: .72rem; color: #b9a4c4; letter-spacing: .1em; }
+    .day .i { font-size: 1.7rem; margin: 8px 0; }
+    .day .c { font-size: .78rem; color: var(--custard); min-height: 2.4em; }
+    .day .h { font-family: var(--serif); font-size: 1.05rem; margin-top: 6px; }
+    #daydetail { margin-top: 22px; background: rgba(253,246,236,.045); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: 20px 24px; line-height: 1.75; color: #e4d6ec; font-size: .95rem; }
+    #daydetail b { color: var(--custard); }
+
+    /* advisories */
+    .adv { border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; display: flex; gap: 16px; align-items: baseline; }
+    .adv .sev { font-family: var(--mono); font-size: .64rem; letter-spacing: .14em; padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+    .sev.red { background: rgba(212,82,126,.18); color: var(--berry); border: 1px solid rgba(212,82,126,.4); }
+    .sev.gold { background: rgba(232,180,90,.14); color: var(--gold); border: 1px solid rgba(232,180,90,.4); }
+    .sev.mint { background: rgba(127,209,174,.12); color: var(--mint); border: 1px solid rgba(127,209,174,.35); }
+    .adv p { color: #cbb8d4; font-size: .9rem; line-height: 1.65; }
+    .adv b { color: var(--ink); }
+
+    /* scientists */
+    .sci { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .sci .p { background: rgba(253,246,236,.045); border: 1px solid var(--line); border-radius: 12px; padding: 22px 20px; }
+    .sci .av { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--plum-2), #5a2f66); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px; }
+    .sci .n { font-family: var(--serif); font-weight: 700; }
+    .sci .t { font-size: .78rem; color: var(--gold); margin: 4px 0 10px; }
+    .sci p { font-size: .82rem; color: #cbb8d4; line-height: 1.6; }
+
+    /* signup */
+    .signup { background: linear-gradient(135deg, rgba(232,180,90,.12), rgba(201,123,61,.08)); border: 1px solid rgba(232,180,90,.35); border-radius: 18px; padding: 40px 34px; text-align: center; }
+    .signup h2 { font-family: var(--serif); font-size: 1.7rem; margin-bottom: 8px; }
+    .signup p { color: #d9c7e2; margin-bottom: 22px; }
+    .signup .row { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+    .signup input { flex: 1; min-width: 220px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--line); background: rgba(43,22,48,.6); color: var(--ink); font-size: .9rem; }
+    .signup button { padding: 12px 26px; border: 0; border-radius: 8px; background: var(--gold); color: var(--plum); font-weight: 800; cursor: pointer; }
+    #sigmsg { margin-top: 14px; font-size: .85rem; color: var(--mint); min-height: 1.2em; }
+
+    footer { border-top: 1px solid var(--line); margin-top: 40px; }
+    footer .in { max-width: 1120px; margin: 0 auto; padding: 34px 22px; display: flex; flex-wrap: wrap; gap: 12px 30px; font-size: .8rem; color: #b9a4c4; }
+    footer .in span { margin-right: auto; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; }
+    footer a { text-decoration: none; } footer a:hover { color: var(--gold); }
+
+    @media (max-width: 860px) { .hero .in, .radar-wrap { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .ticker span { animation: none; } }
+</style>
+</head>
+<body>
+<div class="ticker"><span>CARAMEL ADVISORY · SOUTHERN BASINS UNTIL 21:00 — SURFACES EXPECTED TO BECOME GLAZED AND UNFORGIVING ▪▪ WAFFLE HIGH 31.98 INCHES AND RISING ▪▪ MERINGUE FRONT CROSSING THE COAST BY NOON, PEAK FLUFFINESS 14:00 ▪▪ BREAD PUDDLE WATCH REMAINS IN EFFECT FOR LOW-LYING CITIES ▪▪</span></div>
+
+<header><div class="in">
+    <a class="logo" href="#"><span class="mk"></span><span>Cloud Custard Weather Service<small>DESSERT METEOROLOGY · EST. 1958</small></span></a>
+    <nav>
+        <a href="#radar">Radar</a><a href="#week">7-Day</a><a href="#advisories">Advisories</a><a href="#science">Science</a><a href="#signup">Forecasts by Pastry</a>
+    </nav>
+</div></header>
+
+<div class="hero"><div class="bg"></div><div class="in">
+    <div>
+        <div class="kicker">Institute of Applied Dessert Atmospheres</div>
+        <h1>The weather is <em>delicious</em> today, and we have the papers to prove it.</h1>
+        <p>For sixty-eight years the Cloud Custard Weather Service has forecast the continent's dessert atmospheres with peer-reviewed precision — from delicate powdered-sugar drizzle to the catastrophic Soufflé Collapse events of '91.</p>
+    </div>
+    <div class="today">
+        <div class="lab">CURRENT CONDITIONS · PORT CUSTARD OBSERVATORY</div>
+        <div class="temp">72°<span style="font-size:1.2rem;color:#b9a4c4;"> warm &amp; flammable</span></div>
+        <div class="cond">Waffle high pressure · light custard drifting from the west</div>
+        <div class="grid">
+            <div><div class="k">Pastry index</div><div class="v">4.2 / 10 (buttery)</div></div>
+            <div><div class="k">Fronts</div><div class="v">Meringue, 40 km NE</div></div>
+            <div><div class="k">Glaze risk</div><div class="v">Low · 6%</div></div>
+            <div><div class="k">Crumb visibility</div><div class="v">9.5 km</div></div>
+        </div>
+    </div>
+</div></div>
+
+<main>
+<section id="radar">
+    <div class="eyebrow">Live Composite</div>
+    <h2 class="sec">Dessertradar®</h2>
+    <p class="lede">Our flagship composite scans the continent every 90 seconds, distinguishing custard density, caramel depth, and meringue fluffiness across nine dessert bands.</p>
+    <div class="radar-wrap">
+        <div class="radar">
+            <canvas id="radarCanvas"></canvas>
+            <span class="cap">CCWS DESSERTRADAR® · COMPOSITE · UNIVERSE 208-M</span>
+            <span class="sweepnote" id="sweepnote">sweep 0%</span>
+        </div>
+        <div class="legend">
+            <h3>Reflectivity by dessert band</h3>
+            <div class="row"><span class="sw" style="background:var(--custard)"></span><span><b>Custard</b> — light, drifting, nourishing</span><span class="r">18 dBs</span></div>
+            <div class="row"><span class="sw" style="background:var(--caramel)"></span><span><b>Caramel</b> — sticky; surfaces hazardous</span><span class="r">42 dBs</span></div>
+            <div class="row"><span class="sw" style="background:var(--berry)"></span><span><b>Berry glaze</b> — staining, photogenic</span><span class="r">57 dBs</span></div>
+            <div class="row"><span class="sw" style="background:var(--mint)"></span><span><b>Mint drizzle</b> — cool, advisory-level</span><span class="r">31 dBs</span></div>
+            <div class="row"><span class="sw" style="background:rgba(253,246,236,.85)"></span><span><b>Powdered sugar</b> — visibility concerns</span><span class="r">9 dBs</span></div>
+            <div class="row"><span class="sw" style="background:#5a2f66"></span><span><b>Bread pudding</b> — heavy; lowlands only</span><span class="r">66 dBs</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="week" style="padding-top:20px;">
+    <div class="eyebrow">Extended Outlook</div>
+    <h2 class="sec">Seven-day dessert forecast</h2>
+    <p class="lede">Select a day for the full discussion from the forecasting desk.</p>
+    <div class="week" id="weekGrid"></div>
+    <div id="daydetail"></div>
+</section>
+
+<section id="advisories" style="padding-top:20px;">
+    <div class="eyebrow">Active Products</div>
+    <h2 class="sec">Advisories, watches &amp; warnings</h2>
+    <div class="adv"><span class="sev red">WARNING</span><p><b>Soufflé Collapse Warning</b> — The northeastern ridges remain under warning for a third consecutive week. Residents are advised that the soufflé "will rise" as promised, in 1991.</p></div>
+    <div class="adv"><span class="sev gold">ADVISORY</span><p><b>Caramel Advisory</b> — Southern basins will experience glazed, unforgeable surfaces after midnight. Travel with syrup-rated tires. Do not wear sandals with ambitions.</p></div>
+    <div class="adv"><span class="sev mint">OUTLOOK</span><p><b>Meringue front</b> — Crossing the coast by noon with peak fluffiness at 14:00. Ideal conditions for photography, meringue, and mild elation.</p></div>
+</section>
+
+<section id="science" style="padding-top:20px;">
+    <div class="eyebrow">The Forecasting Desk</div>
+    <h2 class="sec">Our scientists</h2>
+    <div class="sci">
+        <div class="p"><div class="av">🥄</div><div class="n">Dr. Beatrice Puddington</div><div class="t">Chief Meteorologist, Custard Division</div><p>Thirty-one years tracking custard fronts. Named the 2019 Warm Drizzle after her. Does not drink the forecasts.</p></div>
+        <div class="p"><div class="av">🧇</div><div class="n">Prof. Amos Waffle</div><div class="t">Director, High-Pressure Gridiron Studies</div><p>Invented the waffle-iron isobar. Argues that all pressure systems are secretly breakfast. Publications in triplicate.</p></div>
+        <div class="p"><div class="av">🍮</div><div class="n">Dr. Constance Flan</div><div class="t">Senior Analyst, Structural Pudding</div><p>Specialist in bread-puddle hydrodynamics and the famous 1991 Soufflé Collapse, which she has never been asked about at parties.</p></div>
+    </div>
+</section>
+
+<section id="signup" style="padding-top:20px;">
+    <div class="signup">
+        <h2>Forecasts by Pastry™</h2>
+        <p>Receive a daily forecast personalized to your favorite pastry. Crullers receive priority during glaze events.</p>
+        <div class="row">
+            <input id="sigmail" placeholder="you@universe.example" aria-label="Email">
+            <button id="sigbtn">Subscribe free</button>
+        </div>
+        <div id="sigmsg"></div>
+    </div>
+</section>
+</main>
+
+<footer><div class="in">
+    <span>© CCWS · INSTITUTE OF APPLIED DESSERT ATMOSPHERES · UNIVERSE 208-M</span>
+    <a href="#radar">Radar</a><a href="#week">Forecast</a><a href="#advisories">Advisories</a>
+    <a href="../../">Neon Nexus</a><a href="../">Interdimensional Internet</a>
+</div></footer>
+
+<script>
+(function () {
+    'use strict';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- radar canvas ---------- */
+    var cv = document.getElementById('radarCanvas'), ctx = cv.getContext('2d');
+    function size() {
+        var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = r.width * d; cv.height = r.height * d;
+    }
+    size(); window.addEventListener('resize', size);
+
+    // deterministic-ish dessert blobs
+    var blobs = [];
+    function seed() {
+        blobs = [];
+        var rnd = mulberry(2088);
+        for (var i = 0; i < 9; i++) {
+            blobs.push({
+                x: .18 + rnd() * .64, y: .18 + rnd() * .64,
+                r: .06 + rnd() * .16,
+                c: ['#f5d08a', '#c97b3d', '#d4527e', '#7fd1ae', 'rgba(253,246,236,.8)', '#5a2f66'][i % 6],
+                a: .20 + rnd() * .3,
+                vx: (rnd() - .5) * .00022, vy: (rnd() - .5) * .00022,
+                pulse: rnd() * 6.28
+            });
+        }
+    }
+    function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    seed();
+
+    var ang = 0, last = 0, note = document.getElementById('sweepnote');
+    function draw(t) {
+        var w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, R = Math.min(w, h) * .47;
+        ctx.clearRect(0, 0, w, h);
+        // rings
+        ctx.strokeStyle = 'rgba(232,180,90,.16)'; ctx.lineWidth = 1;
+        for (var i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(cx, cy, R * i / 4, 0, 6.2832); ctx.stroke(); }
+        ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+        // blobs
+        var dt = t - last; last = t;
+        blobs.forEach(function (b) {
+            if (!reduce) { b.x += b.vx * dt * 60; b.y += b.vy * dt * 60; if (b.x < .05 || b.x > .95) b.vx *= -1; if (b.y < .05 || b.y > .95) b.vy *= -1; b.pulse += dt * .0012; }
+            var rr = b.r * R * (1 + Math.sin(b.pulse) * .07);
+            var g = ctx.createRadialGradient(b.x * w, b.y * h, 0, b.x * w, b.y * h, rr);
+            g.addColorStop(0, hexa(b.c, b.a)); g.addColorStop(1, hexa(b.c, 0));
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(b.x * w, b.y * h, rr, 0, 6.2832); ctx.fill();
+        });
+        // sweep
+        if (!reduce) ang = (ang + dt * .0009) % 6.2832;
+        var sg = ctx.createConicGradient ? ctx.createConicGradient(ang, cx, cy) : null;
+        if (sg) {
+            sg.addColorStop(0, 'rgba(232,180,90,.32)'); sg.addColorStop(.08, 'rgba(232,180,90,0)'); sg.addColorStop(1, 'rgba(232,180,90,0)');
+            ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(232,180,90,.6)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R); ctx.stroke();
+        note.textContent = 'sweep ' + Math.round(ang / 6.2832 * 100) + '% · ' + blobs.length + ' returns';
+        if (!reduce) requestAnimationFrame(draw);
+    }
+    function hexa(c, a) {
+        if (c.indexOf('rgba') === 0) return c;
+        var n = parseInt(c.slice(1), 16);
+        return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+    requestAnimationFrame(draw);
+
+    /* ---------- 7-day ---------- */
+    var DAYS = [
+        { d: 'TUE', i: '🧇', c: 'Waffle high; custard drifting', h: '72°', p: 'The waffle high keeps skies grid-patterned and morale high. Light custard drifting in from the west after 15:00 — carry a spoon, not an umbrella. Peak butteriness 16:00–18:00.' },
+        { d: 'WED', i: '🍮', c: 'Custard showers, heavy by noon', h: '68°', p: 'Custard on the rise. Showers begin near the coast at 09:00, heavy by noon in the basins. Roadway glazing likely. The forecasting desk recommends the traditional custard boots.' },
+        { d: 'THU', i: '🍓', c: 'Berry glaze storms', h: '65°', p: 'A berry glaze system moves inland. Staining conditions, photogenic skies, and the annual question of whether the town fountain "counts as a catchment." It counts.' },
+        { d: 'FRI', i: '🍬', c: 'Powdered sugar haze', h: '70°', p: 'Fine powdered sugar aloft reduces crumb visibility to 2 km. A soft, sweet, slightly alarming day. Baking conditions rated magnificent.' },
+        { d: 'SAT', i: '🍨', c: 'Meringue front, peak fluffiness', h: '74°', p: 'The marquee event of the week. Meringue front arrives 11:00, peak fluffiness 14:00. Outdoor meringue assemblies permitted with permit. Do not bring a hairdryer.' },
+        { d: 'SUN', i: '🍞', c: 'Bread pudding lowlands', h: '66°', p: 'Heavy bread-puddle formation in the lowlands, deep and slow. Higher elevations stay crisp. The 07:00 custard watch continues at the desk\u2019s discretion and is always granted.' },
+        { d: 'MON', i: '🥐', c: 'Croissant winds, flaky', h: '71°', p: 'Croissant winds from the north bring flaky, layered skies. Outlook favorable for pastry-based optimism entering the work week.' }
+    ];
+    var grid = document.getElementById('weekGrid');
+    DAYS.forEach(function (D, i) {
+        var el = document.createElement('div');
+        el.className = 'day' + (i === 0 ? ' sel' : '');
+        el.innerHTML = '<div class="d">' + D.d + '</div><div class="i">' + D.i + '</div><div class="c">' + D.c + '</div><div class="h">' + D.h + '</div>';
+        el.addEventListener('click', function () {
+            document.querySelectorAll('.day.sel').forEach(function (s) { s.classList.remove('sel'); });
+            el.classList.add('sel');
+            document.getElementById('daydetail').innerHTML = '<b>' + D.d + ' — ' + D.c + ' · high ' + D.h + '.</b> ' + D.p;
+        });
+        grid.appendChild(el);
+    });
+    document.getElementById('daydetail').innerHTML = '<b>TUE — Waffle high; custard drifting · high 72°.</b> ' + DAYS[0].p;
+
+    /* ---------- signup ---------- */
+    document.getElementById('sigbtn').addEventListener('click', function () {
+        var v = document.getElementById('sigmail').value.trim();
+        var m = document.getElementById('sigmsg');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.style.color = 'var(--berry)'; m.textContent = 'That address did not pass the crumb test. Please try again.'; return; }
+        m.style.color = 'var(--mint)';
+        m.textContent = 'Subscribed. Your first forecast by pastry arrives tomorrow at dawn, splayed on a warm plate. Crullers receive priority.';
+    });
+})();
+</script>
+</body>
+</html>

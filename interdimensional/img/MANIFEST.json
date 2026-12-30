@@ -1,0 +1,16 @@
+{
+ "ntsa-hero": {
+  "file": "ntsa-hero.png",
+  "prompt": "Aerial drone photograph at dusk of a vast federal trampoline inspection facility: dozens of regulation competition trampolines arranged in perfect geometric grids on an open field, taut safety netting, a few small distant ground crew, deep navy sky with early stars, warm floodlights glowing amber, professional government-brochure photography, crisp detail, cinematic wide angle, muted blue and gold palette, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T18:20:33"
+ },
+ "custard-hero": {
+  "file": "custard-hero.png",
+  "prompt": "Dramatic satellite weather-map visualization of a fictional continent, dessert-themed meteorology: swirling golden custard fronts, deep amber caramel pressure systems, rose-pink berry glaze storms, white meringue cloud bands over a dark navy ocean, glowing amber isobar contour lines, green radar sweep overlay, professional broadcast meteorology aesthetic, rich and appetizing, topographic detail, no text, no labels, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T18:20:34"
+ }
+}
