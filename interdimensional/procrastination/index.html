@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute for Advanced Procrastination Studies — Deferral, Understood</title>
+<meta name="description" content="The world's leading academic body for the scholarly study of putting things off. Peer-reviewed. Eventually.">
+<style>
+    /* IAPS v=20261229a — ivory academic, old-book serifs */
+    :root {
+        --ivory: #f3eee2; --paper: #faf6ec; --ink: #35301f; --dim: #7d745c;
+        --mahogany: #6d3a24; --mahogany-2: #55301e; --amber: #b8862f; --green: #3e5c46;
+        --serif: Georgia, 'Times New Roman', serif;
+        --mono: 'Courier New', monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--ivory); color: var(--ink); font-family: var(--serif); line-height: 1.7; }
+    .toprule { height: 4px; background: linear-gradient(90deg, var(--mahogany), var(--amber), var(--mahogany)); }
+    header { text-align: center; padding: 56px 22px 34px; }
+    .crest { font-size: 2.6rem; }
+    .motto { font-family: var(--mono); font-size: .72rem; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; margin: 14px 0 18px; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); color: var(--mahogany-2); }
+    header .sub { font-style: italic; color: var(--dim); margin-top: 12px; }
+    main { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+    .hero-img { margin: 30px 0 0; border: 1px solid #cfc6ac; box-shadow: 0 12px 30px rgba(53,48,31,.18); }
+    .hero-img img { width: 100%; display: block; }
+    .hero-img figcaption { font-family: var(--mono); font-size: .74rem; color: var(--dim); padding: 12px 16px; background: var(--paper); border-top: 1px solid #cfc6ac; }
+    section { margin: 54px 0; }
+    h2 { font-size: 1.7rem; color: var(--mahogany-2); margin-bottom: 4px; }
+    .dropcap::first-letter { font-size: 3.4em; float: left; line-height: .8; padding: 6px 10px 0 0; color: var(--mahogany); }
+    .rule { border: 0; border-top: 1px solid #cfc6ac; margin: 14px 0 20px; }
+    /* gauge */
+    .gauge-card { background: var(--paper); border: 1px solid #cfc6ac; padding: 30px; box-shadow: 0 10px 26px rgba(53,48,31,.12); }
+    .gauge-card .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .gauge-card input[type=date] { padding: 9px 12px; border: 1px solid #bfb597; background: #fff; font-family: var(--serif); font-size: 1rem; }
+    .gauge-card button { padding: 10px 22px; background: var(--mahogany); color: var(--ivory); border: 0; font-family: var(--serif); font-size: .95rem; cursor: pointer; }
+    .gauge-wrap { margin-top: 26px; display: none; }
+    .meter { position: relative; height: 26px; background: #e4dccb; border: 1px solid #bfb597; }
+    .meter .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--green), var(--amber), #a33b2a); width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+    .meter .zones { position: absolute; inset: 0; display: flex; font-family: var(--mono); font-size: .58rem; color: var(--dim); }
+    .meter .zones span { flex: 1; border-right: 1px dashed #bfb597; padding: 3px 4px; }
+    .meter .zones span:last-child { border-right: 0; }
+    #verdict { margin-top: 18px; font-size: 1.05rem; }
+    #verdict b { color: var(--mahogany); }
+    #advice { font-family: var(--mono); font-size: .8rem; color: var(--dim); margin-top: 8px; }
+    /* papers */
+    .paper { padding: 18px 0; border-bottom: 1px solid #d8cfb8; }
+    .paper h3 { font-size: 1.08rem; }
+    .paper h3 a { color: var(--mahogany-2); text-decoration: none; border-bottom: 1px dotted var(--mahogany); }
+    .paper .meta { font-family: var(--mono); font-size: .72rem; color: var(--dim); margin-top: 6px; }
+    .paper .cite { font-family: var(--mono); font-size: .68rem; color: var(--amber); }
+    .fellows { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+    .fellow { background: var(--paper); border: 1px solid #cfc6ac; padding: 20px; text-align: center; }
+    .fellow .av { font-size: 1.9rem; }
+    .fellow .n { margin-top: 8px; font-weight: 700; }
+    .fellow .t { font-size: .8rem; color: var(--dim); font-style: italic; margin-top: 4px; }
+    footer { text-align: center; padding: 34px 22px; border-top: 1px solid #cfc6ac; font-family: var(--mono); font-size: .72rem; color: var(--dim); margin-top: 60px; }
+    footer a { color: var(--mahogany); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .meter .fill { transition: none; } }
+</style>
+</head>
+<body>
+<div class="toprule"></div>
+<header>
+    <div class="crest">🦉📚</div>
+    <div class="motto">SAPIENS IN CRASTINUM · THE WISE PLAN FOR TOMORROW</div>
+    <h1>Institute for Advanced Procrastination Studies</h1>
+    <div class="sub">Deferral, understood. Founded 1887 · Endowment growing (we haven't spent it yet)</div>
+</header>
+<main>
+<figure class="hero-img reveal">
+    <img src="../img/procrastination-hero.png" alt="Sunlit library reading room with an unread open book and a stopped pocket watch">
+    <figcaption>THE READING ROOM, 4:40 PM — The open book has been "about to be read" since 1962. The Institute considers it a long-term study in progress. The pocket watch is the study.</figcaption>
+</figure>
+
+<section class="reveal">
+    <h2>Purpose</h2>
+    <hr class="rule">
+    <p class="dropcap">The Institute holds that procrastination is not a failure of will but a highly sophisticated temporal strategy, executed with remarkable consistency. Our researchers do not meet deadlines; they outlive them. Our lab meetings begin when everyone has arrived, which our instrumentation has confirmed occurs "soon."</p>
+</section>
+
+<section class="reveal">
+    <h2>The Deadline Proximity Gauge™</h2>
+    <hr class="rule">
+    <div class="gauge-card">
+        <div class="row">
+            <label for="dl" style="font-style:italic">When is the thing due?</label>
+            <input type="date" id="dl">
+            <button id="dlgo">Assess peril</button>
+        </div>
+        <div class="gauge-wrap" id="gw">
+            <div class="meter"><div class="fill" id="fill"></div><div class="zones"><span>serene</span><span>aware</span><span>brisk</span><span>legendary</span></div></div>
+            <div id="verdict"></div>
+            <div id="advice"></div>
+        </div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2>Recent publications</h2>
+    <hr class="rule">
+    <div class="paper"><h3><a href="#">On the Superiority of Last-Minute Cognition: A Longitudinal Self-Study</a></h3><div class="meta">Dr. E. L. Later, Prof. S.oom Tomorrow · J. Applied Deferral, Vol. 41 <span class="cite">(submitted: forthcoming)</span></div></div>
+    <div class="paper"><h3><a href="#">The Inbox as a Temporal Burial Ground: Quantifying the Email We Will "Get To"</a></h3><div class="meta">Dr. R. Rushmore · Proc. Royal Society of Soon <span class="cite">(in review since 2019; in review is the point)</span></div></div>
+    <div class="paper"><h3><a href="#">Naps as Information Processing: Evidence from the Reading Room Armchair</a></h3><div class="meta">The Armchair (Emeritus) · Nature, Later <span class="cite">(accepted)</span></div></div>
+    <div class="paper"><h3><a href="#">Why Is Tomorrow Better? A Field Study of Mondays Who Never Stood a Chance</a></h3><div class="meta">Prof. A. Fterlunch · Institute Press <span class="cite">(due next year, on time)</span></div></div>
+</section>
+
+<section class="reveal">
+    <h2>Resident fellows</h2>
+    <hr class="rule">
+    <div class="fellows">
+        <div class="fellow"><div class="av">🦉</div><div class="n">Dr. E. L. Later</div><div class="t">Director. Will finish this bio shortly.</div></div>
+        <div class="fellow"><div class="av">🫖</div><div class="n">Prof. S.oom Tomorrow</div><div class="t">Chair of Tomorrow Studies. Believes today is a phase.</div></div>
+        <div class="fellow"><div class="av">🛋️</div><div class="n">The Armchair</div><div class="t">Emeritus. Has never left. Has never needed to.</div></div>
+    </div>
+</section>
+</main>
+<footer>INSTITUTE FOR ADVANCED PROCRASTINATION STUDIES · UNIVERSE 312-C · THIS FOOTER WAS WRITTEN YESTERDAY, PUBLISHED LAZILY, PERFECTLY<br><a href="../">Interdimensional Internet</a> · <a href="https://bkauffman423.github.io/">Neon Nexus</a></footer>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    var d = new Date(); d.setDate(d.getDate() + 9);
+    document.getElementById('dl').value = d.toISOString().slice(0, 10);
+
+    document.getElementById('dlgo').addEventListener('click', function () {
+        var v = document.getElementById('dl').value;
+        if (!v) return;
+        var days = (new Date(v) - new Date()) / 864e5;
+        document.getElementById('gw').style.display = 'block';
+        var pct = Math.max(2, Math.min(100, 100 - Math.min(days, 30) / 30 * 100));
+        document.getElementById('fill').style.width = pct + '%';
+        var verd, adv;
+        if (days > 21) { verd = '<b>Verdict: serene.</b> You have time. You will not use it, and this is fine, it is our subject.'; adv = 'ADVICE: do nothing, deliberately, with a citation.'; }
+        else if (days > 7) { verd = '<b>Verdict: aware.</b> The deadline is visible on the horizon like weather over a hill.'; adv = 'ADVICE: open the document. Stare at it. Establish dominance. Close it. Progress.'; }
+        else if (days > 2) { verd = '<b>Verdict: brisk.</b> Productivity becomes possible, as it does in a storm.'; adv = 'ADVICE: tea. One tab. The Institute endorses controlled panic.'; }
+        else if (days > 0) { verd = '<b>Verdict: LEGENDARY.</b> You are now operating in the Institute\'s premier research zone.'; adv = 'ADVICE: go. The gods favor the last-minute and the results are, per our data, magnificent.'; }
+        else { verd = '<b>Verdict: it is over.</b> The deadline has passed, as all deadlines do, victorious.'; adv = 'ADVICE: claim it was "a work in progress at the time of submission." Per our records, this is true.'; }
+        document.getElementById('verdict').innerHTML = verd;
+        document.getElementById('advice').textContent = adv;
+    });
+})();
+</script>
+</body>
+</html>

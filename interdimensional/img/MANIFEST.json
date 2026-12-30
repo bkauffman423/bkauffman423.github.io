@@ -47,5 +47,61 @@
   "model": "Seedream 5.5",
   "source": "chatplayground",
   "date": "2026-12-29T18:36:29"
+ },
+ "tuesdays-hero": {
+  "file": "tuesdays-hero.png",
+  "prompt": "A vast government lost-and-found warehouse under buzzing fluorescent lights: endless shelves of labeled cardboard boxes and filing cabinets, one box on a pedestal glowing with soft golden light, cinematic wide shot, muted 1970s palette of manila, olive and cream, film grain, no text, no lettering, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:43"
+ },
+ "lighthouse-hero": {
+  "file": "lighthouse-hero.png",
+  "prompt": "Moody maritime oil painting of a lighthouse on a storm-battered cliff, dramatic rotating beam of light through rain, deep navy and cream palette with polished brass accents, classical 19th century painting texture, ominous beautiful sea, no text, no signature, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:43"
+ },
+ "concrete-hero": {
+  "file": "concrete-hero.png",
+  "prompt": "Brutalist luxury showroom: a single perfectly polished concrete monolith slab displayed on a black pedestal under one warm spotlight in a minimalist gallery, dramatic long shadows, high-end architectural photography, quiet gray and warm ivory palette, museum silence, no people, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:44"
+ },
+ "procrastination-hero": {
+  "file": "procrastination-hero.png",
+  "prompt": "Dusty university library reading room in late afternoon light: towering mahogany bookshelves, green bankers lamps, one armchair desk with an open book that nobody is reading, a pocket watch resting on the page, warm amber and mahogany palette, cozy scholarly silence, gentle dust motes in sunbeams, no people, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:44"
+ },
+ "sourdough-hero": {
+  "file": "sourdough-hero.png",
+  "prompt": "A round artisan sourdough loaf on a dark velvet table under a single golden spotlight, steam rising from its scored crust curling into the shape of a crescent moon, candlelight glow, deep purple and gold palette, mystical occult atmosphere, painterly chiaroscuro, no text, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:44"
+ },
+ "mondays-hero": {
+  "file": "mondays-hero.png",
+  "prompt": "Vintage constructivist propaganda poster illustration: a bold geometric sun rising triumphantly over stylized office buildings, dynamic diagonal red rays, cream black and red flat shapes, strong vector geometry, 1930s poster texture with subtle grain, triumphant energy, no text, no lettering, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:45"
+ },
+ "deepspace-hero": {
+  "file": "deepspace-hero.png",
+  "prompt": "Retro-futuristic 1970s spacecraft cabin illustrated like a vintage airline safety card: clean flat vector style, a calm row of window seats facing a huge window revealing serene deep space with stars and a distant planet, orange cream and navy palette, reassuring deadpan composition, no text, no lettering, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:45"
+ },
+ "inconveniences-hero": {
+  "file": "inconveniences-hero.png",
+  "prompt": "A beige government waiting room with a red ticket dispenser mounted on the wall, one flickering fluorescent light, rows of connected plastic chairs, a small potted plant giving up on life, muted olive and cream 1990s office palette, deadpan minimalist photographic composition, no people, no text, no signage, no watermark",
+  "model": "Seedream 5.5",
+  "source": "chatplayground",
+  "date": "2026-12-29T19:05:46"
  }
 }

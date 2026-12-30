@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Committee for the Abolition of Mondays — The Week Is Nine Days Short</title>
+<meta name="description" content="Official organ of the Committee. Petition, propaganda, and mandatory joy. Mondays are a policy choice.">
+<style>
+    /* CAM v=20261229a — constructivist: red, black, cream, diagonals */
+    :root {
+        --red: #c62b1f; --red-2: #9e1f16; --black: #191512; --cream: #f0e7d4; --sand: #d9cba8;
+        --sans: 'Arial Black', 'Segoe UI Black', Impact, sans-serif;
+        --body: 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--black); font-family: var(--body); }
+    .rays { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: repeating-conic-gradient(from 210deg at 85% -10%, rgba(198,43,31,.05) 0 6deg, transparent 6deg 14deg); }
+    .wrap { position: relative; z-index: 1; }
+    header { background: var(--red); color: var(--cream); padding: 70px 22px 50px; text-align: center; position: relative; overflow: hidden; }
+    header::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 26px, rgba(25,21,18,.09) 26px 30px); }
+    h1 { font-family: var(--sans); font-size: clamp(2.2rem, 7vw, 4.6rem); text-transform: uppercase; letter-spacing: .01em; line-height: 1; transform: skewY(-2deg); }
+    h1 .l2 { display: block; color: var(--black); }
+    .slogan { display: inline-block; margin-top: 24px; background: var(--black); color: var(--cream); font-family: var(--sans); text-transform: uppercase; padding: 10px 22px; transform: rotate(-2deg); font-size: .95rem; letter-spacing: .06em; }
+    .heroimg { border-bottom: 10px solid var(--black); }
+    .heroimg img { width: 100%; max-width: 1000px; display: block; margin: 0 auto; }
+    main { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+    section { margin: 56px 0; }
+    h2 { font-family: var(--sans); text-transform: uppercase; font-size: 1.7rem; color: var(--red); border-bottom: 6px solid var(--black); padding-bottom: 8px; margin-bottom: 22px; }
+    .demands { list-style: none; counter-reset: d; }
+    .demands li { counter-increment: d; display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dashed var(--sand); align-items: baseline; }
+    .demands li::before { content: counter(d, decimal-leading-zero); font-family: var(--sans); font-size: 1.7rem; color: var(--red); }
+    .demands b { text-transform: uppercase; font-family: var(--sans); letter-spacing: .02em; }
+    .demands p { font-size: .9rem; color: #443c33; margin-top: 4px; }
+    /* petition */
+    .petition { background: var(--black); color: var(--cream); padding: 38px 32px; }
+    .petition h2 { color: var(--cream); border-bottom-color: var(--red); }
+    .petition .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .petition input { flex: 1; min-width: 220px; padding: 13px 15px; border: 3px solid var(--cream); background: var(--black); color: var(--cream); font-size: 1rem; font-family: var(--body); }
+    .petition button { padding: 13px 26px; background: var(--red); color: var(--cream); border: 0; font-family: var(--sans); text-transform: uppercase; font-size: .95rem; cursor: pointer; letter-spacing: .04em; }
+    .petition button:hover { background: var(--red-2); }
+    #petout { margin-top: 20px; display: none; }
+    .stamp { display: inline-block; border: 3px solid var(--red); color: var(--red); font-family: var(--sans); text-transform: uppercase; padding: 8px 18px; transform: rotate(-3deg); letter-spacing: .1em; }
+    .count { margin-top: 18px; font-family: var(--sans); font-size: 2.2rem; color: var(--red); }
+    .count small { font-family: var(--body); color: var(--sand); font-size: .8rem; display: block; letter-spacing: .14em; text-transform: uppercase; }
+    /* joy meter */
+    .joy { background: var(--sand); border: 6px solid var(--black); padding: 30px; }
+    .joybar { height: 34px; border: 3px solid var(--black); background: repeating-linear-gradient(90deg, var(--cream) 0 22px, #e6dcc2 22px 24px); position: relative; overflow: hidden; }
+    .joybar .fill { position: absolute; inset: 0 auto 0 0; width: 12%; background: var(--red); transition: width 1s cubic-bezier(.3,1.4,.4,1); }
+    .joy .labels { display: flex; justify-content: space-between; font-family: var(--sans); font-size: .6rem; text-transform: uppercase; margin-top: 6px; letter-spacing: .08em; }
+    #joymsg { margin-top: 14px; font-size: .95rem; }
+    #joymsg b { color: var(--red); text-transform: uppercase; font-family: var(--sans); }
+    footer { background: var(--black); color: var(--sand); text-align: center; padding: 32px 22px; font-size: .8rem; margin-top: 60px; }
+    footer a { color: var(--red); text-decoration: none; font-family: var(--sans); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+    .reveal.in { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .joybar .fill { transition: none; } }
+</style>
+</head>
+<body>
+<div class="rays"></div>
+<div class="wrap">
+<header>
+    <h1>COMMITTEE FOR THE<span class="l2">ABOLITION OF MONDAYS</span></h1>
+    <div class="slogan">★ THE WEEK IS ONE DAY TOO LONG ★</div>
+</header>
+<figure class="heroimg"><img src="../img/mondays-hero.png" alt="Constructivist poster: red sun rising over office blocks"></figure>
+<main>
+<section class="reveal">
+    <h2>The demands</h2>
+    <ol class="demands">
+        <li><div><b>Six is enough.</b><p>The five-day week was a bargaining position. It became a lifestyle. The Committee proposes the week begin, as all good weeks should, on a Tuesday.</p></div></li>
+        <li><div><b>Language reform.</b><p>Per Committee Decree 3: all uses of "Monday" shall be read as "the day the week apologizes for." The word will be phased out in the usual way — that is, never, but loudly.</p></div></li>
+        <li><div><b>Alarm amnesty.</b><p>Every alarm set for a Monday morning will be legally required to apologize upon ringing. Snoozing is hereby reclassified as "peaceful reform."</p></div></li>
+        <li><div><b>Archive the day.</b><p>Upon abolition, Mondays will be transferred, intact, to the Bureau of Unclaimed Tuesdays (a friendly agency), where they will be kept with the other retired ideas.</p></div></li>
+    </ol>
+</section>
+
+<section class="petition reveal">
+    <h2>Sign the petition</h2>
+    <div class="row">
+        <input id="pname" placeholder="Your name, in print, defiantly">
+        <button id="psign">Add my signature</button>
+    </div>
+    <div id="petout"></div>
+    <div class="count"><span id="pcount">1,204,771</span><small>signatures and climbing · zero of them on a Monday</small></div>
+</section>
+
+<section class="joy reveal">
+    <h2>Mandatory joy meter</h2>
+    <div class="joy">
+        <div class="joybar"><div class="fill" id="joyfill"></div></div>
+        <div class="labels"><span>Mundane</span><span>Acceptable</span><span>Suspicious</span><span>Abolition-Grade</span></div>
+        <div id="joymsg"></div>
+    </div>
+</section>
+</main>
+<footer>COMMITTEE FOR THE ABOLITION OF MONDAYS · ORGAN OF THE SEVEN-DAY REVOLUTION · UNIVERSE 611-A<br>NEXT MEETING: TUESDAY · EVERY MEETING: TUESDAY<br><a href="../">Interdimensional Internet</a> · <a href="https://bkauffman423.github.io/">Neon Nexus</a></footer>
+</div>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    var sigs = 1204771;
+    document.getElementById('psign').addEventListener('click', function () {
+        var n = document.getElementById('pname').value.trim() || 'A Person With Plans';
+        sigs += 1;
+        document.getElementById('pcount').textContent = sigs.toLocaleString();
+        var out = document.getElementById('petout');
+        out.style.display = 'block';
+        out.innerHTML = '<span class="stamp">Signed · ' + n + '</span><br><span style="color:var(--sand);font-size:.85rem;display:inline-block;margin-top:12px">Your signature is now on file with the Committee, the Bureau of Unclaimed Tuesdays, and (for reasons of tradition) one lighthouse. Effective date of abolition: the first Tuesday after the last Monday. This is always next week.</span>';
+    });
+
+    var M = [
+        [12, 'Current joy level: <b>mundane.</b> You are safe, and the week is too long. Sign the petition.'],
+        [44, 'Joy rising. The Committee notes you have <b>plans for Tuesday.</b> Good. All plans are for Tuesday.'],
+        [71, 'Joy is <b>suspicious.</b> This is how abolition begins: a person, smiling, before 10:00 AM, having skipped a whole day of the week in their heart.'],
+        [96, '<b>Abolition-grade joy.</b> The meter cannot go higher; it has orders. You are now a member. Welcome, comrade. Meeting is Tuesday.']
+    ];
+    var i = 0;
+    document.getElementById('joyfill').style.width = M[0][0] + '%';
+    document.getElementById('joymsg').innerHTML = M[0][1];
+    document.querySelector('.joybar').addEventListener('click', function () {
+        i = (i + 1) % M.length;
+        document.getElementById('joyfill').style.width = M[i][0] + '%';
+        document.getElementById('joymsg').innerHTML = M[i][1];
+    });
+    document.getElementById('joymsg').innerHTML += ' <em style="color:#6b6155">(click the meter to advance the revolution)</em>';
+})();
+</script>
+</body>
+</html>

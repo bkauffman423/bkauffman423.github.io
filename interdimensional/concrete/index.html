@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRANDPA'S CONCRETE EMPORIUM — Wet Sand, Dry Sand, That's Sand</title>
+<meta name="description" content="A boutique concrete house. Slabs with provenance. Finishes: board, broom, whisper. Delivered by gravity.">
+<style>
+    /* GCE v=20261229a — brutalist luxury, giant type */
+    :root {
+        --gray: #8d8d88; --gray-2: #6e6e69; --dark: #2e2e2c; --darker: #1d1d1c;
+        --ivory: #efece4; --paper: #e4e1d8; --rust: #a0522d;
+        --sans: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+        --mono: 'Courier New', monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--dark); font-family: var(--sans); }
+    header { background: var(--darker); color: var(--ivory); padding: 70px 22px 54px; text-align: center; position: relative; overflow: hidden; }
+    header::before { content: 'CONCRETE CONCRETE CONCRETE CONCRETE CONCRETE CONCRETE'; position: absolute; top: 12px; left: 0; white-space: nowrap; font-size: 1.5rem; letter-spacing: .3em; color: rgba(239,236,228,.06); }
+    header::after { content: 'CONCRETE CONCRETE CONCRETE CONCRETE CONCRETE CONCRETE'; position: absolute; bottom: 12px; left: 0; white-space: nowrap; font-size: 1.5rem; letter-spacing: .3em; color: rgba(239,236,228,.06); }
+    .kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .5em; color: var(--gray); text-transform: uppercase; margin-bottom: 22px; }
+    h1 { font-size: clamp(2.6rem, 9vw, 6.4rem); font-weight: 900; letter-spacing: -.01em; line-height: .95; text-transform: uppercase; }
+    h1 span { color: var(--rust); }
+    header .sub { margin-top: 24px; font-family: var(--mono); font-size: .85rem; color: #b9b6ac; letter-spacing: .1em; }
+    main { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+    section { margin: 64px 0; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-transform: uppercase; font-weight: 900; letter-spacing: .01em; border-left: 14px solid var(--rust); padding-left: 18px; margin-bottom: 26px; }
+    .hero-img { border: 1px solid var(--gray-2); }
+    .hero-img img { width: 100%; display: block; filter: grayscale(.25) contrast(1.05); }
+    .hero-img figcaption { font-family: var(--mono); font-size: .76rem; background: var(--darker); color: #b9b6ac; padding: 12px 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: var(--gray-2); border: 1px solid var(--gray-2); }
+    .tile { background: var(--paper); padding: 26px 22px; transition: background .3s, color .3s; }
+    .tile:hover { background: var(--darker); color: var(--ivory); }
+    .tile .n { font-family: var(--mono); font-size: .7rem; letter-spacing: .2em; }
+    .tile h3 { font-size: 1.35rem; text-transform: uppercase; margin: 8px 0 10px; }
+    .tile p { font-size: .86rem; line-height: 1.6; opacity: .85; }
+    .tile .price { font-family: var(--mono); margin-top: 12px; font-size: .9rem; }
+    /* configurator */
+    .config { background: var(--darker); color: var(--ivory); padding: 40px 34px; }
+    .config h2 { border-left-color: var(--ivory); }
+    .config .cols { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; }
+    .config label { display: block; font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: #b9b6ac; margin: 18px 0 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opts button { padding: 9px 16px; background: transparent; border: 1px solid #55554f; color: #cfccc2; font-family: var(--mono); font-size: .8rem; cursor: pointer; letter-spacing: .05em; }
+    .opts button.on { background: var(--ivory); color: var(--darker); border-color: var(--ivory); font-weight: 700; }
+    .config input[type=range] { width: 100%; accent-color: var(--rust); }
+    .slabout { background: #262624; border-left: 10px solid var(--rust); padding: 26px; font-family: var(--mono); align-self: start; }
+    .slabout .spec { font-size: .8rem; color: #b9b6ac; line-height: 2.1; }
+    .slabout .price { font-size: 2.4rem; font-weight: 700; color: var(--ivory); margin: 10px 0 4px; }
+    .slabout .weight { font-size: .84rem; color: var(--rust); }
+    .slabout .cert { margin-top: 18px; font-size: .72rem; color: #8b8880; border-top: 1px dashed #55554f; padding-top: 14px; line-height: 1.8; }
+    .creed { font-size: clamp(1.2rem, 3vw, 1.9rem); line-height: 1.5; font-weight: 900; text-transform: uppercase; max-width: 780px; }
+    .creed em { color: var(--rust); font-style: normal; }
+    footer { background: var(--darker); color: #8b8880; text-align: center; padding: 34px 22px; font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; margin-top: 70px; }
+    footer a { color: var(--ivory); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; }
+    @media (max-width: 760px) { .config .cols { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<header>
+    <div class="kicker">Est. Grandpa · A Family Business</div>
+    <h1>Grandpa's<br><span>Concrete</span><br>Emporium</h1>
+    <div class="sub">WET SAND · DRY SAND · THAT'S SAND · SLABS WITH PROVENANCE</div>
+</header>
+<main>
+<figure class="hero-img reveal">
+    <img src="../img/concrete-hero.png" alt="A single polished concrete monolith on a pedestal in a minimalist gallery">
+    <figcaption>LOT 001 — "The Quiet." Polished board-formed monolith, 2.1 tonnes. Viewing by appointment. Photography encouraged. Touching, quietly discouraged.</figcaption>
+</figure>
+
+<section class="reveal">
+    <h2>The Creed</h2>
+    <p class="creed">Wood warps. Steel rusts. Stone fashions itself into cathedrals without asking anyone. <em>Concrete sits.</em> We sell sitting.</p>
+</section>
+
+<section class="reveal">
+    <h2>The Inventory</h2>
+    <div class="grid">
+        <div class="tile"><div class="n">LOT 001</div><h3>The Quiet</h3><p>Board-formed monolith. The gallery floor has opinions about it. Excellent in a courtyard; devastating in a foyer.</p><div class="price">from 1,240 shells</div></div>
+        <div class="tile"><div class="n">LOT 002</div><h3>The Opinion</h3><p>Broom-finished slab with visible aggregate. Tells you what it thinks, once, correctly.</p><div class="price">from 860 shells</div></div>
+        <div class="tile"><div class="n">LOT 003</div><h3>The Whisper</h3><p>Poured in place, polished to a low sheen. Reflects furniture, moods, and full moonlight.</p><div class="price">from 2,100 shells</div></div>
+        <div class="tile"><div class="n">LOT 004</div><h3>The Heirloom</h3><p>1962 original. Foundation of a demolished school. Comes with the school's opinions.</p><div class="price">POA · serious inquiries</div></div>
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="config">
+        <h2>Commission a Slab</h2>
+        <div class="cols">
+            <div>
+                <label>Finish</label>
+                <div class="opts" id="fin">
+                    <button data-p="1" data-w="1" class="on">Board-formed</button>
+                    <button data-p="1.25" data-w="1.1">Broom</button>
+                    <button data-p="1.6" data-w="1.2">Polished</button>
+                    <button data-p="2.2" data-w="1.35">Honed to a mirror</button>
+                </div>
+                <label>Aggregate</label>
+                <div class="opts" id="agg">
+                    <button data-p="1" class="on">Local river (shy)</button>
+                    <button data-p="1.15">Quartz (loud)</button>
+                    <button data-p="1.4">Crushed heirloom crockery</button>
+                </div>
+                <label>Footprint (feet square) <span id="dimv" style="color:var(--ivory)">8</span></label>
+                <input type="range" id="dim" min="2" max="30" value="8">
+            </div>
+            <div class="slabout">
+                <div class="spec">SPEC: <span id="spec">BOARD-FORMED · RIVER AGG.</span></div>
+                <div class="price" id="price">1,240</div>
+                <div style="font-family:var(--mono);font-size:.74rem;color:#8b8880">SHELLS, DELIVERED BY GRAVITY</div>
+                <div class="weight">EMOTIONAL WEIGHT: <span id="ew">340</span> KG</div>
+                <div class="cert">Every slab ships with a certificate of pouring, signed by the foreman, the foreman's father, and a notary who is also the father. Delivery windows are honored. The slab is never late. The slab cannot be late. Gravity does not traffic.</div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+<footer>GRANDPA'S CONCRETE EMPORIUM · UNIVERSE 404-G · CALL ONE DAY AND LET IT SETTLE<br><a href="../">Interdimensional Internet</a> · <a href="https://bkauffman423.github.io/">Neon Nexus</a></footer>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    var pF = 1, pA = 1, wF = 1, finTxt = 'BOARD-FORMED', aggTxt = 'RIVER AGG.';
+    var dim = document.getElementById('dim');
+    function wire(id, cb) {
+        document.getElementById(id).addEventListener('click', function (e) {
+            if (e.target.tagName !== 'BUTTON') return;
+            document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.classList.remove('on'); });
+            e.target.classList.add('on'); cb(e.target); recalc();
+        });
+    }
+    wire('fin', function (b) { pF = +b.dataset.p; wF = +b.dataset.w; finTxt = b.textContent.toUpperCase(); });
+    wire('agg', function (b) { pA = +b.dataset.p; aggTxt = b.textContent.split('(')[0].toUpperCase().trim() + ' AGG.'; });
+    function recalc() {
+        var d = +dim.value;
+        document.getElementById('dimv').textContent = d;
+        var price = Math.round(1240 * (d / 8) * pF * pA / 10) * 10;
+        var weight = Math.round(340 * Math.pow(d / 8, 2) * wF);
+        document.getElementById('price').textContent = price.toLocaleString();
+        document.getElementById('ew').textContent = weight.toLocaleString();
+        document.getElementById('spec').textContent = finTxt + ' · ' + aggTxt + ' · ' + d + '×' + d + ' FT';
+    }
+    dim.addEventListener('input', recalc);
+    recalc();
+})();
+</script>
+</body>
+</html>

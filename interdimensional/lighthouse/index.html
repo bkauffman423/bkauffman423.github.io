@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Association of Lighthouse Insurance Adjusters — Cover for Every Beam</title>
+<meta name="description" content="Marine lighthouse coverage, adjudicated by the only body that understands both the sea and the light. Quote your beam in minutes.">
+<style>
+    /* ALIA v=20261229a — maritime navy & brass */
+    :root {
+        --navy: #10203a; --navy-2: #1a3050; --cream: #f1e9d6; --brass: #c8963e; --brass-2: #a87c2f;
+        --ink: #23344e; --sea: #24466e; --foam: #dfe8f0;
+        --serif: 'Palatino Linotype', Palatino, Georgia, serif;
+        --sans: 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    .rope { height: 6px; background: repeating-linear-gradient(115deg, var(--brass) 0 8px, var(--brass-2) 8px 16px); }
+    header.hero { background: linear-gradient(rgba(16,32,58,.72), rgba(16,32,58,.92)), url('../img/lighthouse-hero.png') center/cover; color: var(--cream); text-align: center; padding: 84px 22px 64px; position: relative; overflow: hidden; }
+    .beam { position: absolute; top: -40px; left: 50%; width: 160%; height: 190px; background: conic-gradient(from 250deg at 50% 0, transparent 0 14deg, rgba(241,233,214,.14) 18deg 26deg, transparent 30deg 360deg); transform-origin: 50% 0; animation: sweep 9s ease-in-out infinite alternate; pointer-events: none; }
+    @keyframes sweep { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+    .crest { font-size: 2.4rem; }
+    header.hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4.6vw, 2.9rem); letter-spacing: .04em; margin-top: 12px; }
+    header.hero .est { font-family: var(--serif); font-style: italic; color: var(--brass); margin-top: 10px; font-size: 1.05rem; }
+    header.hero p { max-width: 640px; margin: 20px auto 0; line-height: 1.75; color: #d8e2ee; }
+    main { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+    section { margin: 52px 0; }
+    h2 { font-family: var(--serif); font-size: 1.6rem; color: var(--navy); margin-bottom: 6px; }
+    .rule { width: 70px; height: 3px; background: var(--brass); margin: 10px 0 22px; }
+    .lead { max-width: 700px; line-height: 1.75; color: #45566f; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #d8cdb4; border-top: 4px solid var(--brass); border-radius: 4px; padding: 22px 20px; box-shadow: 0 8px 22px rgba(16,32,58,.08); transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(16,32,58,.14); }
+    .card .ic { font-size: 1.7rem; }
+    .card h3 { font-family: var(--serif); font-size: 1.06rem; margin: 10px 0 8px; color: var(--navy); }
+    .card p { font-size: .86rem; line-height: 1.65; color: #51637c; }
+    /* quote calculator */
+    .quote { background: var(--navy); color: var(--cream); border-radius: 8px; padding: 32px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; }
+    .quote h3 { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 18px; color: var(--brass); }
+    .quote .field { margin-bottom: 18px; }
+    .quote label { display: flex; justify-content: space-between; font-size: .82rem; margin-bottom: 6px; }
+    .quote label b { color: var(--brass); font-family: monospace; }
+    .quote input[type=range] { width: 100%; accent-color: var(--brass); }
+    .quote .pol { display: flex; gap: 8px; flex-wrap: wrap; }
+    .quote .pol button { padding: 7px 14px; border: 1px solid var(--brass); background: transparent; color: var(--cream); border-radius: 3px; font-size: .78rem; cursor: pointer; }
+    .quote .pol button.on { background: var(--brass); color: var(--navy); font-weight: 700; }
+    .tally { background: var(--navy-2); border-radius: 6px; padding: 24px; align-self: start; font-family: Georgia, serif; }
+    .tally .pre { font-family: var(--sans); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #9fb4cc; }
+    .tally .amt { font-size: 2.7rem; color: var(--brass); margin: 8px 0 2px; }
+    .tally .per { color: #9fb4cc; font-size: .8rem; }
+    .tally ul { list-style: none; margin-top: 16px; font-family: var(--sans); font-size: .82rem; }
+    .tally li { padding: 7px 0; border-top: 1px solid rgba(200,150,62,.25); display: flex; justify-content: space-between; }
+    .tally li span { color: var(--brass); }
+    .ledger { border: 1px solid #d8cdb4; background: #fff; border-radius: 4px; overflow: hidden; }
+    .ledger .row { display: grid; grid-template-columns: 90px 1fr 120px; gap: 10px; padding: 13px 18px; font-size: .85rem; border-bottom: 1px solid #eee4cf; }
+    .ledger .row:first-child { background: var(--navy); color: var(--cream); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .ledger .ok { color: #2c7a4c; font-weight: 700; } .ledger .rev { color: #a8452f; font-weight: 700; }
+    footer { background: var(--navy); color: #9fb4cc; padding: 30px 22px; text-align: center; font-size: .8rem; margin-top: 60px; }
+    footer a { color: var(--brass); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; }
+    @media (max-width: 760px) { .quote { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .beam { animation: none; } }
+</style>
+</head>
+<body>
+<div class="rope"></div>
+<header class="hero">
+    <div class="beam"></div>
+    <div class="crest">🗼⚓</div>
+    <h1>Association of Lighthouse Insurance Adjusters</h1>
+    <div class="est">Founded by lamplight · Incorporated by storm · MMXVI</div>
+    <p>Between the sea's appetite and the light's duty stands one organization: us. We appraise beams, adjudicate gull incidents, and settle darkness claims with a steady hand and a dry ledger.</p>
+</header>
+<main>
+<section class="reveal">
+    <h2>Our standing</h2>
+    <div class="rule"></div>
+    <div class="cards">
+        <div class="card"><div class="ic">🔦</div><h3>Beam Liability</h3><p>Comprehensive coverage for rotation stalls, over-sweeping, and illumination of unwarranted ships. Every lighthouse has a favorite ship. We insure all of them.</p></div>
+        <div class="card"><div class="ic">🕊️</div><h3>Gull &amp; Fog Peril</h3><p>Standard endorsement covering avian loitering, fog of a philosophical nature, and one (1) seagull per policy who "thinks he owns the gallery."</p></div>
+        <div class="card"><div class="ic">🌀</div><h3>Spiral Stair Accidents</h3><p>Knees are a lighthouse keeper's dearest and most litigable possession. Coverage begins at step one and does not end at the lamp room.</p></div>
+        <div class="card"><div class="ic">🌑</div><h3>Total Darkness Claims</h3><p>When the light fails, the claim begins. Our adjusters arrive by the first boat that is honest about the tide tables.</p></div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2>Quote your beam</h2>
+    <div class="rule"></div>
+    <p class="lead">Real adjusters, real forms, entirely fictional risk. Sliders are honest; the sea is not.</p>
+    <div class="quote" style="margin-top:24px">
+        <div>
+            <h3>Rate your lighthouse</h3>
+            <div class="field"><label>Beams (you have how many on the premises?) <b id="v1">1</b></label><input type="range" id="s1" min="1" max="4" value="1"></div>
+            <div class="field"><label>Cliff proximity (feet from the edge) <b id="v2">60</b></label><input type="range" id="s2" min="5" max="300" value="60"></div>
+            <div class="field"><label>Resident gulls (confirmed, with opinions) <b id="v3">3</b></label><input type="range" id="s3" min="0" max="40" value="3"></div>
+            <div class="field"><label>Keeper temperament</label>
+                <div class="pol" id="temper">
+                    <button data-m="1" class="on">Steady</button><button data-m="1.35">Pensive</button><button data-m="1.7">Poetic</button><button data-m="2.1">"Talks to the fog"</button>
+                </div>
+            </div>
+        </div>
+        <div class="tally">
+            <div class="pre">Indicative premium</div>
+            <div class="amt" id="prem">412</div>
+            <div class="per">brass doubloons / quarter</div>
+            <ul>
+                <li>Beam liability <span id="t1">included</span></li>
+                <li>Gull peril <span id="t2">std. 3</span></li>
+                <li>Cliff surcharge <span id="t3">—</span></li>
+                <li>Temperament rider <span id="t4">Steady</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2>Recent adjudications</h2>
+    <div class="rule"></div>
+    <div class="ledger">
+        <div class="row"><div>Claim</div><div>Incident</div><div>Disposition</div></div>
+        <div class="row"><div>№ 2201</div><div>Beam swept a ship that had "always been given the right of the light." Ship was 400 miles inland.</div><div class="ok">Denied</div></div>
+        <div class="row"><div>№ 2177</div><div>Fog of a philosophical nature. Keeper insured. Sea unhelpful.</div><div class="ok">Paid</div></div>
+        <div class="row"><div>№ 2140</div><div>Knee. Spiral stair, step 47. Keeper's account consistent; stair's account, silent.</div><div class="ok">Paid</div></div>
+        <div class="row"><div>№ 2099</div><div>Gull demanded tribute from the gallery. Policy covers one gull. This was the fourth.</div><div class="rev">Denied</div></div>
+    </div>
+</section>
+</main>
+<footer>ASSOCIATION OF Lighthouse INSURANCE ADJUSTERS · UNIVERSE 208-M · ADJUSTED BY LAMPLIGHT SINCE MMXVI<br><a href="../">Interdimensional Internet</a> · <a href="https://bkauffman423.github.io/">Neon Nexus</a></footer>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    var s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3');
+    var mult = 1;
+    function recalc() {
+        var beams = +s1.value, cliff = +s2.value, gulls = +s3.value;
+        document.getElementById('v1').textContent = beams;
+        document.getElementById('v2').textContent = cliff;
+        document.getElementById('v3').textContent = gulls;
+        var base = 180 * beams;
+        var cliffSur = cliff < 40 ? 220 : cliff < 90 ? 90 : 0;
+        var gullSur = gulls * 22;
+        var prem = Math.round((base + cliffSur + gullSur) * mult / 4) * 4;
+        document.getElementById('prem').textContent = prem.toLocaleString();
+        document.getElementById('t1').textContent = beams + (beams > 1 ? ' beams' : ' beam');
+        document.getElementById('t2').textContent = 'gulls: ' + gulls + (gulls > 10 ? ' (herd)' : gulls > 3 ? ' (gang)' : '');
+        document.getElementById('t3').textContent = cliffSur ? '+' + cliffSur : '—';
+        document.getElementById('t4').textContent = document.querySelector('#temper .on').textContent;
+    }
+    [s1, s2, s3].forEach(function (s) { s.addEventListener('input', recalc); });
+    document.getElementById('temper').addEventListener('click', function (e) {
+        if (e.target.tagName !== 'BUTTON') return;
+        document.querySelectorAll('#temper button').forEach(function (b) { b.classList.remove('on'); });
+        e.target.classList.add('on'); mult = +e.target.dataset.m; recalc();
+    });
+    recalc();
+})();
+</script>
+</body>
+</html>

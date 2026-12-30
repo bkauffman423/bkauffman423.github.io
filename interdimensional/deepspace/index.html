@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Space Loss Prevention Office — Safety Card for the Void</title>
+<meta name="description" content="You are insured, you are briefed, you are calm. Mandatory safety orientation for passengers of the far black.">
+<style>
+    /* DSLPO v=20261229a — 1970s safety card: orange, cream, navy, flat vector */
+    :root {
+        --orange: #e2701f; --orange-2: #c25d14; --cream: #f5ead6; --navy: #22335c; --navy-2: #17264a;
+        --ink: #1c2434;
+        --sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    .stripes { display: flex; height: 14px; }
+    .stripes i { flex: 1; }
+    .stripes i:nth-child(1) { background: var(--navy); }
+    .stripes i:nth-child(2) { background: var(--orange); }
+    .stripes i:nth-child(3) { background: var(--navy-2); }
+    .stripes i:nth-child(4) { background: var(--orange-2); }
+    header { text-align: center; padding: 44px 22px 10px; }
+    .badge { display: inline-block; background: var(--navy); color: var(--cream); font-size: .7rem; letter-spacing: .34em; text-transform: uppercase; padding: 8px 18px; margin-bottom: 18px; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); color: var(--navy); letter-spacing: .01em; }
+    header .sub { color: var(--orange-2); font-weight: 700; margin-top: 10px; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; }
+    main { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+    .hero-img { margin: 26px 0 0; border: 4px solid var(--navy); }
+    .hero-img img { width: 100%; display: block; }
+    section { margin: 50px 0; }
+    h2 { background: var(--orange); color: var(--cream); display: inline-block; padding: 8px 18px; font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 22px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 18px; }
+    .sc { border: 3px solid var(--navy); background: #fff; padding: 18px; position: relative; transition: transform .25s, box-shadow .25s; }
+    .sc:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: 8px 10px 0 rgba(34,51,92,.16); }
+    .sc .num { position: absolute; top: -14px; left: 14px; background: var(--navy); color: var(--cream); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .sc svg { width: 100%; height: 84px; margin: 8px 0 10px; }
+    .sc h3 { font-size: .92rem; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    .sc p { font-size: .8rem; line-height: 1.55; color: #43506a; }
+    /* checklist */
+    .brief { background: var(--navy); color: var(--cream); padding: 34px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; }
+    .brief h2 { background: var(--cream); color: var(--navy); }
+    .brief label { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px dashed rgba(245,234,214,.25); font-size: .9rem; cursor: pointer; }
+    .brief input { margin-top: 3px; accent-color: var(--orange); width: 17px; height: 17px; }
+    .brief .done { font-family: var(--sans); }
+    .gauge { align-self: start; border: 3px solid var(--cream); padding: 24px; text-align: center; }
+    .gauge .k { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: #b9c6de; }
+    .gauge .big { font-size: 3rem; font-weight: 800; color: var(--orange); margin: 8px 0; }
+    .gauge .msg { font-size: .85rem; line-height: 1.6; }
+    .gauge .go { margin-top: 16px; display: inline-block; background: var(--orange); color: var(--cream); padding: 10px 24px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .35; }
+    .gauge .go.ready { opacity: 1; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(226,112,31,.25); } }
+    .fine { font-size: .78rem; color: #5d6a84; border-left: 5px solid var(--orange); padding-left: 16px; line-height: 1.8; max-width: 760px; }
+    footer { margin-top: 60px; }
+    footer .in { text-align: center; padding: 26px 22px; font-size: .76rem; color: #5d6a84; }
+    footer a { color: var(--orange-2); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; }
+    @media (max-width: 780px) { .brief { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .gauge .go.ready { animation: none; } }
+</style>
+</head>
+<body>
+<div class="stripes"><i></i><i></i><i></i><i></i></div>
+<header>
+    <div class="badge">Office of the Undersecretary for Calm</div>
+    <h1>Deep Space Loss Prevention Office</h1>
+    <div class="sub">Mandatory safety orientation · Card DS-∞ · Read before launch, laugh after</div>
+</header>
+<figure class="hero-img reveal"><img src="../img/deepspace-hero.png" alt="Retro spacecraft cabin facing a window onto serene deep space"></figure>
+<main>
+<section class="reveal">
+    <h2>Your cabin</h2>
+    <div class="cards">
+        <div class="sc"><div class="num">1</div>
+            <svg viewBox="0 0 100 60"><rect x="8" y="14" width="84" height="32" rx="6" fill="#22335c"/><circle cx="50" cy="30" r="11" fill="#f5ead6"/><circle cx="50" cy="30" r="5" fill="#e2701f"/><path d="M20 22h8M20 38h8M72 22h8M72 38h8" stroke="#f5ead6" stroke-width="2"/></svg>
+            <h3>Windows</h3><p>Windows are double-paned, triple-hoped, and rated for "all reasonable infinities." In case of a crack, remain seated. The void is patient; the cabin is not leaving.</p></div>
+        <div class="sc"><div class="num">2</div>
+            <svg viewBox="0 0 100 60"><rect x="30" y="8" width="40" height="44" rx="4" fill="#e2701f"/><rect x="38" y="16" width="24" height="14" fill="#f5ead6"/><path d="M50 36v10M45 41h10" stroke="#f5ead6" stroke-width="3"/></svg>
+            <h3>Emergency oxygen</h3><p>Masks deploy automatically, politely, and slightly before you need them. Breathe normally. Space breathing is a trend we do not endorse.</p></div>
+        <div class="sc"><div class="num">3</div>
+            <svg viewBox="0 0 100 60"><circle cx="50" cy="30" r="20" fill="none" stroke="#22335c" stroke-width="4"/><path d="M50 14v16l11 7" stroke="#e2701f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            <h3>Time dilation</h3><p>Your watch is not broken. Lunch is served according to ship time, which the Office considers the only official time. Calls home may arrive "early" or "fondly."</p></div>
+        <div class="sc"><div class="num">4</div>
+            <svg viewBox="0 0 100 60"><circle cx="50" cy="30" r="14" fill="#e2701f"/><ellipse cx="50" cy="30" rx="26" ry="7" fill="none" stroke="#22335c" stroke-width="3" transform="rotate(-18 50 30)"/></svg>
+            <h3>Lost belongings</h3><p>Items lost in transit are recoverable at any station. Items lost in transit <em>of the void</em> are recoverable at the Bureau of Unclaimed Tuesdays, which has, somehow, been expecting your umbrella.</p></div>
+    </div>
+</section>
+
+<section class="brief reveal">
+    <div>
+        <h2>Pre-launch briefing</h2>
+        <label><input type="checkbox" class="ck"> I know where my mask is (politely early).</label>
+        <label><input type="checkbox" class="ck"> I accept that "somewhere" is a destination the Office insures.</label>
+        <label><input type="checkbox" class="ck"> I will not tap the window at the void. The void does not tap back, but the Office prefers you seated.</label>
+        <label><input type="checkbox" class="ck"> I understand the word "loss" in the Office's name is a legal term, not a prophecy.</label>
+        <label><input type="checkbox" class="ck"> I have read the card. I have laughed. I am boarding.</label>
+    </div>
+    <div class="gauge">
+        <div class="k">Passenger readiness</div>
+        <div class="big"><span id="rdy">0</span>%</div>
+        <div class="msg" id="rdymsg">Begin the briefing. The Office is in no rush; we have measured the void, and it waits.</div>
+        <div class="go" id="gogo">Cleared for calm</div>
+    </div>
+</section>
+
+<section class="reveal">
+    <p class="fine">In the event of a total-loss scenario, the Office pays beneficiaries in currency, memories, and one (1) returned photograph, developed. The Office has paid 214 claims and returned 214 photographs, each one showing the exact view from the window at the moment of calm. You will receive yours at the gate. Do not open it before launch. The Office asks this sincerely, not legally.</p>
+</section>
+</main>
+<footer><div class="stripes"><i></i><i></i><i></i><i></i></div>
+    <div class="in">DEEP SPACE LOSS PREVENTION OFFICE · UNIVERSE 808-S · CARD DS-∞ · "YOU ARE INSURED, YOU ARE BRIEFED, YOU ARE CALM"<br><a href="../">Interdimensional Internet</a> · <a href="https://bkauffman423.github.io/">Neon Nexus</a></div>
+</footer>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    var MSGS = [
+        'Begin the briefing. The Office is in no rush; we have measured the void, and it waits.',
+        'Awareness achieved. The mask is above the seat. The seat is above the void. This is the order of things.',
+        'Half briefed. The Office notes your composure with professional warmth.',
+        'Nearly there. One more checkbox and your seat becomes a policy.',
+        'The void is aware you are coming. It has been briefed about you. You seem fine, it says.',
+        'BRIEFING COMPLETE. The Office clears you for calm. Board. Wave at nothing. Nothing waves back, per regulation.'
+    ];
+    var cks = document.querySelectorAll('.ck');
+    cks.forEach(function (c) { c.addEventListener('change', function () {
+        var n = document.querySelectorAll('.ck:checked').length;
+        document.getElementById('rdy').textContent = Math.round(n / cks.length * 100);
+        document.getElementById('rdymsg').textContent = MSGS[n];
+        document.getElementById('gogo').classList.toggle('ready', n === cks.length);
+    }); });
+})();
+</script>
+</body>
+</html>

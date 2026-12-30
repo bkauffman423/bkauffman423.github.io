@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sourdough Oracle — Crumb Readings &amp; Levained Fortunes</title>
+<meta name="description" content="The loaf knows. Submit a question, watch the crumb fall, receive the reading. Cash, card, or starter.">
+<style>
+    /* SO v=20261229a — occult bakery: purple, gold, candlelight */
+    :root {
+        --void: #17091f; --purple: #2c1138; --purple-2: #3d1b4c; --gold: #d9a441; --gold-2: #b8862f;
+        --cream: #f0e3c8; --dim: #a48bb5; --crust: #8a5a30;
+        --serif: 'Iowan Old Style', Georgia, serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(ellipse 80% 55% at 50% 0%, #35184400, var(--void)), var(--void); color: var(--cream); font-family: var(--serif); }
+    header { text-align: center; padding: 64px 22px 26px; }
+    .orn { color: var(--gold); letter-spacing: 1.2em; font-size: .9rem; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); color: var(--gold); text-shadow: 0 0 34px rgba(217,164,65,.35); }
+    header .sub { font-style: italic; color: var(--dim); margin-top: 14px; }
+    main { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+    section { margin: 54px 0; }
+    h2 { font-size: 1.5rem; color: var(--gold); margin-bottom: 16px; text-align: center; }
+    .fl { width: 60px; height: 1px; background: var(--gold-2); margin: 12px auto 26px; position: relative; }
+    .fl::after { content: '✦'; position: absolute; left: 50%; top: -9px; transform: translateX(-50%); color: var(--gold); font-size: .8rem; background: var(--void); padding: 0 8px; }
+    /* oracle */
+    .oracle { text-align: center; }
+    .loaf { width: 230px; height: 170px; margin: 0 auto; cursor: pointer; position: relative; transition: transform .3s; filter: drop-shadow(0 0 30px rgba(217,164,65,.25)); }
+    .loaf:hover { transform: scale(1.05); }
+    .loaf:active { transform: scale(.97); }
+    .loaf svg { width: 100%; height: 100%; }
+    .loaf .hint { position: absolute; bottom: -34px; left: 0; right: 0; font-size: .82rem; color: var(--dim); font-style: italic; }
+    #reading { margin-top: 60px; display: none; }
+    #crumbs { display: block; margin: 0 auto; }
+    #fortunes { max-width: 560px; margin: 26px auto 0; text-align: left; }
+    #fortunes .line { border-left: 2px solid var(--gold-2); padding: 6px 0 6px 18px; margin: 14px 0; font-size: 1.05rem; line-height: 1.6; font-style: italic; opacity: 0; transform: translateY(10px); transition: opacity .9s, transform .9s; }
+    #fortunes .line.show { opacity: 1; transform: none; }
+    #fortunes .line b { color: var(--gold); font-style: normal; font-size: .72rem; letter-spacing: .18em; display: block; margin-bottom: 4px; font-family: Georgia, serif; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .m { border: 1px solid #4a2b5c; background: rgba(61,27,76,.35); padding: 22px 20px; text-align: center; transition: border-color .3s, transform .3s; }
+    .m:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .m .ic { font-size: 1.7rem; }
+    .m h3 { margin: 10px 0 6px; font-size: 1.05rem; color: var(--gold); }
+    .m p { font-size: .84rem; color: var(--dim); line-height: 1.6; }
+    .m .price { margin-top: 10px; font-size: .8rem; color: var(--cream); }
+    .fine { text-align: center; font-size: .82rem; color: var(--dim); font-style: italic; max-width: 620px; margin: 0 auto; }
+    footer { text-align: center; padding: 40px 22px; color: var(--dim); font-size: .78rem; border-top: 1px solid #3a1f4a; margin-top: 60px; }
+    footer a { color: var(--gold); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } #fortunes .line { transition: none; opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<header>
+    <div class="orn">✦ ✦ ✦</div>
+    <h1>The Sourdough Oracle</h1>
+    <div class="sub">The loaf knows. It has been fermenting since 1901 and has thoughts.</div>
+</header>
+<main>
+<section class="oracle reveal">
+    <h2>Request a reading</h2>
+    <div class="fl"></div>
+    <div class="loaf" id="loaf" role="button" aria-label="Tap the loaf to receive a reading" tabindex="0">
+        <svg viewBox="0 0 230 170">
+            <ellipse cx="115" cy="150" rx="95" ry="12" fill="rgba(0,0,0,.5)"/>
+            <ellipse cx="115" cy="95" rx="100" ry="62" fill="#8a5a30"/>
+            <ellipse cx="115" cy="88" rx="96" ry="56" fill="#a86d38"/>
+            <ellipse cx="115" cy="84" rx="86" ry="46" fill="#b97a41"/>
+            <path d="M40 78 Q75 60 110 76 Q145 92 190 70" stroke="#7a4c26" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M52 100 Q90 88 128 100 Q160 110 184 98" stroke="#7a4c26" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+            <path d="M60 66 Q58 56 66 50 M96 60 Q92 50 100 42 M136 62 Q132 52 140 46" stroke="#d9a441" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".65"/>
+        </svg>
+        <div class="hint">— tap the loaf —</div>
+    </div>
+    <div id="reading">
+        <canvas id="crumbs" width="560" height="150"></canvas>
+        <div id="fortunes"></div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2>The Menu</h2>
+    <div class="fl"></div>
+    <div class="menu">
+        <div class="m"><div class="ic">🥖</div><h3>Crumb Reading</h3><p>A single question, answered by the fall of the crumb. Three lines, no refunds, one truth.</p><div class="price">9 silver, or a healthy starter</div></div>
+        <div class="m"><div class="ic">🥐</div><h3>Full Spread</h3><p>For crossroads and leases. The Oracle consults the lamination — every layer a decade.</p><div class="price">22 silver</div></div>
+        <div class="m"><div class="ic">🍞</div><h3>Bread Basket Séance</h3><p>Group reading. Seven loaves, seven answers, one of which is for the empty chair.</p><div class="price">60 silver, per chair</div></div>
+        <div class="m"><div class="ic">🫓</div><h3>Unleavened Consult</h3><p>When you need an answer before your starter rises. Flat, blunt, and fast.</p><div class="price">5 silver · no chaser</div></div>
+    </div>
+</section>
+
+<section class="reveal">
+    <p class="fine">The Oracle answers questions about the future, the sour, and the arrangement of furniture. The Oracle does not answer questions about the origin of the 1901 starter, the fire of 1923, or the name on the back room door. Visitors who ask these questions receive, consistently, a loaf and a very kind look. This is the answer.</p>
+</section>
+</main>
+<footer>THE SOURDOUGH ORACLE · UNIVERSE 501-V · OPEN AT DUSK, CLOSED AT THE FIRST HUNGER<br><a href="../">Interdimensional Internet</a> · <a href="https://bkauffman423.github.io/">Neon Nexus</a></footer>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    var F = [
+        ['THE CRUST', 'What is tight today is the crust, not the pot. The loaf opens on its own schedule. Yours does too.'],
+        ['THE CRUMB', 'A large hole in the center. Something you have planned is already planned better by the year.'],
+        ['THE EAR', 'The loaf sang in the oven. It is on key. Begin the thing you keep beginning.'],
+        ['THE STARTER', 'Feed it and it asks nothing of you. The Oracle recommends becoming one person\'s starter.'],
+        ['THE SCORE', 'The blade only follows where the dough is weakest. Where you are weakest, that is where to open.'],
+        ['THE PROOF', 'It proofed in the cold, slowly, in the dark. So did your best idea. It is ready on a Tuesday.'],
+        ['THE BURN', 'One side dark. The Oracle reads this as: leave one thing unfinished, on purpose, this month.'],
+        ['THE FLOUR', 'A handprint not yours is in the flour. Someone is thinking about you at their kitchen table.'],
+        ['THE SALT', 'The balance is right. The decision you keep seasoning is already seasoned. Serve it.'],
+        ['THE EMPTY CHAIR', 'The basket faces the empty chair as always. Today the Oracle says: that chair is yours. Sit. Eat first, decide second.']
+    ];
+    var used = [];
+    function reading() {
+        document.getElementById('reading').style.display = 'block';
+        var f1 = F[Math.floor(Math.random() * F.length)];
+        var f2 = F[Math.floor(Math.random() * F.length)];
+        if (f2 === f1) f2 = F[(F.indexOf(f1) + 3) % F.length];
+        var f3 = F[(F.indexOf(f2) + 7) % F.length];
+        var box = document.getElementById('fortunes');
+        box.innerHTML = '';
+        [f1, f2, f3].forEach(function (f, i) {
+            var d = document.createElement('div');
+            d.className = 'line';
+            d.innerHTML = '<b>' + f[0] + '</b>' + f[1];
+            box.appendChild(d);
+            setTimeout(function () { d.classList.add('show'); }, 500 + i * 1100);
+        });
+        scatter();
+        document.getElementById('reading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    /* crumb scatter animation */
+    var cv = document.getElementById('crumbs'), ctx = cv.getContext('2d');
+    var pts = [];
+    function scatter() {
+        pts = [];
+        for (var i = 0; i < 46; i++) pts.push({ x: 280 + (Math.random() - .5) * 20, y: 12, vy: 1 + Math.random() * 3.4, vx: (Math.random() - .5) * 5, r: 1 + Math.random() * 2.6, a: 1, t: Math.random() * 6.28 });
+        if (!raf) step();
+    }
+    var raf = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step() {
+        ctx.clearRect(0, 0, 560, 150);
+        var live = false;
+        pts.forEach(function (p) {
+            if (p.a <= 0) return;
+            live = true;
+            if (!reduce) {
+                p.vy += .12; p.x += p.vx; p.y += p.vy; p.t += .3;
+                p.vx *= .985;
+                if (p.y > 128) { p.y = 128; p.vy *= -.32; p.vx *= .6; p.a -= .028; }
+            } else { p.y = 128; p.a = .8; }
+            ctx.fillStyle = 'rgba(217,164,65,' + p.a + ')';
+            ctx.beginPath(); ctx.arc(p.x + Math.sin(p.t) * 1.5, p.y, p.r, 0, 6.2832); ctx.fill();
+        });
+        // plate line
+        ctx.strokeStyle = 'rgba(217,164,65,.3)';
+        ctx.beginPath(); ctx.ellipse(280, 132, 150, 8, 0, 0, 6.2832); ctx.stroke();
+        raf = live ? requestAnimationFrame(step) : null;
+    }
+    document.getElementById('loaf').addEventListener('click', reading);
+    document.getElementById('loaf').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reading(); } });
+})();
+</script>
+</body>
+</html>

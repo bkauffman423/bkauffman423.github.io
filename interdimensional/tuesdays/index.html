@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bureau of Unclaimed Tuesdays — Lost &amp; Found for Wasted Time</title>
+<meta name="description" content="Federal repository of abandoned Tuesdays. File a claim, recover a weekend, enquire about the Glow.">
+<style>
+    /* B_UT v=20261229a — 1970s manila bureaucracy */
+    :root {
+        --manila: #e8dcc0; --manila-2: #f4ecd8; --ink: #3d3427; --dim: #7a6c53;
+        --olive: #6b6b3e; --olive-2: #55552f; --stamp: #a33b2a; --gold: #c99b3f;
+        --mono: 'Cascadia Mono', 'Courier New', monospace;
+        --serif: Georgia, serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--manila); color: var(--ink); font-family: var(--serif); }
+    .band { background: var(--olive-2); color: var(--manila-2); font-family: var(--mono); font-size: .72rem; letter-spacing: .2em; text-align: center; padding: 8px; text-transform: uppercase; }
+    header { padding: 34px 22px 0; text-align: center; }
+    .seal { width: 88px; height: 88px; margin: 0 auto 18px; border: 3px double var(--olive-2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: var(--olive-2); position: relative; transform: rotate(-8deg); }
+    .seal::after { content: 'FORM 2-T · VOID ON RECOVERY'; position: absolute; inset: 8px; border: 1px solid var(--stamp); border-radius: 50%; color: var(--stamp); font-family: var(--mono); font-size: 6.2px; letter-spacing: 2.1px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: .02em; }
+    .tag { font-family: var(--mono); color: var(--dim); font-size: .85rem; margin-top: 10px; letter-spacing: .06em; }
+    main { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+    section { margin: 46px 0; }
+    .hero-img { margin: 36px 0 0; border: 1px solid #c9bd9f; box-shadow: 8px 8px 0 rgba(61,52,39,.14); }
+    .hero-img img { width: 100%; display: block; }
+    .hero-img figcaption { font-family: var(--mono); font-size: .74rem; color: var(--dim); padding: 10px 14px; background: var(--manila-2); border-top: 1px solid #c9bd9f; }
+    h2 { font-size: 1.5rem; border-bottom: 3px double var(--olive); padding-bottom: 8px; margin-bottom: 18px; }
+    h2 .no { font-family: var(--mono); font-size: .8rem; color: var(--stamp); vertical-align: middle; margin-left: 12px; }
+    p.lead { line-height: 1.8; max-width: 700px; }
+    .formbox { background: var(--manila-2); border: 1px solid #c9bd9f; padding: 26px; box-shadow: 6px 6px 0 rgba(61,52,39,.12); }
+    .formbox label { display: block; font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; margin: 14px 0 4px; text-transform: uppercase; }
+    .formbox label:first-child { margin-top: 0; }
+    .formbox input, .formbox select, .formbox textarea { width: 100%; max-width: 480px; padding: 9px 11px; border: 1px solid #b3a684; background: #fffdf6; font-family: var(--mono); font-size: .9rem; color: var(--ink); }
+    .formbox button { margin-top: 20px; padding: 11px 26px; background: var(--olive-2); color: var(--manila-2); border: 0; font-family: var(--mono); font-size: .85rem; letter-spacing: .1em; cursor: pointer; text-transform: uppercase; }
+    .formbox button:hover { background: var(--olive); }
+    #claimout { margin-top: 18px; font-family: var(--mono); font-size: .84rem; display: none; }
+    #claimout .stamp { display: inline-block; border: 2px solid var(--stamp); color: var(--stamp); padding: 6px 14px; transform: rotate(-3deg); font-weight: 700; letter-spacing: .12em; }
+    .calc { display: grid; gap: 14px; }
+    .calc .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .calc input[type=number] { width: 110px; }
+    .calc .result { margin-top: 10px; font-family: var(--mono); font-size: .9rem; background: #fffdf6; border: 1px dashed var(--stamp); padding: 16px; line-height: 1.8; }
+    .calc .result b { color: var(--stamp); }
+    .lockers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .locker { background: var(--olive); color: var(--manila-2); font-family: var(--mono); font-size: .72rem; padding: 14px; text-align: center; border: 1px solid var(--olive-2); transition: transform .2s; }
+    .locker:hover { transform: translateY(-3px); }
+    .locker b { display: block; font-size: 1.15rem; margin-bottom: 6px; }
+    .locker.hot { background: var(--gold); color: #3d3427; animation: glowpulse 2.6s ease-in-out infinite; }
+    @keyframes glowpulse { 50% { box-shadow: 0 0 22px rgba(201,155,63,.75); } }
+    .fine { font-family: var(--mono); font-size: .7rem; color: var(--dim); line-height: 1.9; }
+    footer { margin-top: 60px; border-top: 3px double var(--olive); padding: 22px; text-align: center; font-family: var(--mono); font-size: .72rem; color: var(--dim); }
+    footer a { color: var(--olive-2); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+    .reveal.in { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .locker.hot { animation: none; } }
+</style>
+</head>
+<body>
+<div class="band">Bureau of Unclaimed Tuesdays · Repository 7 · Est. a Tuesday, obviously · Occupancy 91.4%</div>
+<header>
+    <div class="seal">◔</div>
+    <h1>Bureau of Unclaimed Tuesdays</h1>
+    <div class="tag">LOST &amp; FOUND FOR WASTED TIME — RECLAIM · REPORT · REMEMBER (SOFTLY)</div>
+</header>
+<main>
+<figure class="hero-img reveal">
+    <img src="../img/tuesdays-hero.png" alt="Endless shelves of boxes; one box glows at the end of the aisle">
+    <figcaption>AISLE 12, SUB-LEVEL 2 — The Glow was logged in 1974 as "box, glowing; unclaimed; do not open before noon." The Bureau has honored this request for 52 years.</figcaption>
+</figure>
+
+<section class="reveal">
+    <h2>What we do <span class="no">§1</span></h2>
+    <p class="lead">Every year, millions of Tuesdays go unclaimed — abandoned at the end of long weekends, surrendered to waiting rooms, simply misplaced. The Bureau receives, catalogs, and safeguards these Tuesdays indefinitely. Most are retrieved within a decade. Some become part of the collection.</p>
+</section>
+
+<section class="reveal">
+    <h2>File a claim <span class="no">§2</span></h2>
+    <div class="formbox">
+        <label for="f-name">Claimant name (as it appeared on the day in question)</label>
+        <input id="f-name" placeholder="e.g. The You of Last March">
+        <label for="f-when">Approximate Tuesday surrendered</label>
+        <select id="f-when"><option>Last spring (large inventory)</option><option>Last autumn (premium stock)</option><option>A leap-year Tuesday (climate-controlled)</option><option>Unknown — describe below</option></select>
+        <label for="f-desc">Distinguishing marks (rain, dread, unexpected productivity)</label>
+        <textarea id="f-desc" rows="3" placeholder="It rained the whole day and I was fine about it."></textarea>
+        <button id="f-go">Submit Form 2-T</button>
+        <div id="claimout"></div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2>Tuesday audit <span class="no">§3</span></h2>
+    <div class="formbox calc">
+        <div class="row"><label style="margin:0" for="a-n">Tuesdays you have described as "dead":</label><input type="number" id="a-n" value="3" min="1" max="52"></div>
+        <div class="row"><label style="margin:0" for="a-y">…for how many years?</label><input type="number" id="a-y" value="10" min="1" max="99"></div>
+        <div class="row"><button id="a-go" style="margin:0">Run audit</button></div>
+        <div class="result" id="a-out" hidden></div>
+    </div>
+</section>
+
+<section class="reveal">
+    <h2>Collection highlights <span class="no">§4</span></h2>
+    <div class="lockers">
+        <div class="locker"><b>№ 7741</b>Feb 29 annex<br>crisp, unspoiled</div>
+        <div class="locker"><b>№ 1203</b>the Long Surrender<br>queue-scented</div>
+        <div class="locker hot"><b>№ 0001</b>THE GLOW<br>sealed · 1974</div>
+        <div class="locker"><b>№ 4410</b>Productive Tuesday<br>rare · counterfeit?</div>
+        <div class="locker"><b>№ 9908</b>Rain, all day, fine<br>excellent condition</div>
+        <div class="locker"><b>№ 6612</b>Pre-holiday eve<br>partially claimed</div>
+    </div>
+</section>
+
+<section class="reveal">
+    <p class="fine">NOTICE 2-T: The Bureau is not responsible for Tuesdays recovered with memories intact. Recovery may cause: sudden appreciation of midweek, déjà vu of mild quality, and the irrevocable knowledge that Thursdays are not, repeat, NOT, "basically Tuesdays with plans." All Tuesdays are returned exactly as surrendered, including the dread.</p>
+</section>
+</main>
+<footer>BUREAU OF UNCLAIMED TUESDAYS · UNIVERSE 711-K · <a href="../">Interdimensional Internet</a> · <a href="https://bkauffman423.github.io/">Neon Nexus</a></footer>
+<script>
+(function () {
+    'use strict';
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+    document.getElementById('f-go').addEventListener('click', function () {
+        var n = document.getElementById('f-name').value.trim() || 'The You of Last March';
+        var num = 'T-' + Math.floor(1e6 + Math.random() * 9e6);
+        var out = document.getElementById('claimout');
+        out.style.display = 'block';
+        out.innerHTML = 'FORM 2-T RECEIVED — <b>' + n + '</b><br>CLAIM № <b>' + num + '</b> · QUEUE POSITION: ' + Math.floor(Math.random() * 40 + 3) + '<br><span class="stamp">ESTIMATED PROCESSING: 3–5 TUESDAYS*</span><br><span style="color:var(--dim);font-size:.72rem">*Unpaid Tuesdays. The Bureau takes delivery in the currency it understands.</span>';
+    });
+
+    document.getElementById('a-go').addEventListener('click', function () {
+        var n = +document.getElementById('a-n').value || 0, y = +document.getElementById('a-y').value || 0;
+        var total = n * 52 * y / 7; // Tuesdays per year = 52/7
+        var h = total * 24;
+        document.getElementById('a-out').hidden = false;
+        document.getElementById('a-out').innerHTML =
+            'AUDIT RESULT — You have voluntarily surrendered approximately <b>' + Math.round(total).toLocaleString() + ' Tuesdays</b> (' + Math.round(h).toLocaleString() + ' hours of midweek).<br>' +
+            'At current Bureau rates, this qualifies you for <b>Priority Reclaim Status</b>.<br>' +
+            'Recommended action: <b>one (1) recovered Tuesday, taken slowly, with tea.</b>';
+    });
+})();
+</script>
+</body>
+</html>
